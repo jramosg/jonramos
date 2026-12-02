@@ -43,6 +43,48 @@ const {
   noindex = false,
 } = Astro.props;
 
+const analyticsId = (
+  process.env.UMAMI_WEBSITE_ID ??
+  import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ??
+  ''
+).trim();
+
+const umamiLoaderScript = `(function () {
+  var cur = document.currentScript;
+  var id = cur && cur.getAttribute('data-umami-id');
+  if (!id) return;
+  var loaded = false;
+  var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    for (var i = 0; i < events.length; i++) {
+      window.removeEventListener(events[i], load);
+    }
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = '/u/s.js';
+    s.setAttribute('data-website-id', id);
+    s.setAttribute('data-host-url', location.origin + '/u');
+    s.setAttribute('data-domains', 'jonramos.dev,www.jonramos.dev');
+    document.head.appendChild(s);
+  }
+  function schedule() {
+    setTimeout(function () {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(load, { timeout: 2000 });
+      } else {
+        load();
+      }
+    }, 2500);
+  }
+  for (var i = 0; i < events.length; i++) {
+    window.addEventListener(events[i], load, { passive: true, once: true });
+  }
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule, { once: true });
+})();`;
+
 // Absolute URLs always use the public origin (astro.config `site`), never
 // the host the request came in on, and drop query strings and trailing
 // slashes so every page has exactly one canonical address.
@@ -284,6 +326,13 @@ const page = isHome
   <body>
     <a href="#main-content" class="skip-link">{skipLabel[lang]}</a>
     <slot />
+    {analyticsId && !noindex && (
+      <script
+        is:inline
+        data-umami-id={analyticsId}
+        set:html={umamiLoaderScript}
+      />
+    )}
   </body>
   <ThemeProvider />
 </html>
