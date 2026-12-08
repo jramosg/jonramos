@@ -16,7 +16,8 @@ RUN pnpm install --frozen-lockfile
 
 FROM build-deps AS build
 COPY . .
-RUN pnpm run build
+# Type checking runs in the Code Quality Checks workflow.
+RUN pnpm exec astro build
 
 FROM node:26-alpine AS runtime
 WORKDIR /app
