@@ -2,3 +2,7 @@
 allowBuilds:
   esbuild: true
   sharp: true
+
+# Patch GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr in transitive domutils.
+overrides:
+  domutils: '>=4.1.0'
