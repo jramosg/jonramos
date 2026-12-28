@@ -11,6 +11,7 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY}
       CONTACT_EMAIL: ${CONTACT_EMAIL}
       UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-0}
     ports:
       - '127.0.0.1:${PORT:-4321}:${PORT:-4321}'
     volumes:
