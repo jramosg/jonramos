@@ -23,10 +23,12 @@ export async function sendContactEmail(data: {
     const emailHtml = await render(<ContactEmail {...data} />);
     const plainText = toPlainText(emailHtml);
 
+    const safeName = data.name.replace(/[\r\n]+/g, ' ').trim();
+
     const result = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev',
       to: process.env.CONTACT_EMAIL || 'jon@example.com', // Replace with actual destination
-      subject: `New Contact Message from ${data.name}`,
+      subject: `New Contact Message from ${safeName}`,
       replyTo: data.email,
       html: emailHtml,
       text: plainText,
