@@ -8,7 +8,7 @@ export const languages = {
 
 export const ui = {
   en: {
-    'meta.title': 'Jon Ramos — Software engineer and web developer in Gipuzkoa',
+    'meta.title': 'Jon Ramos - Software engineer and web developer in Gipuzkoa',
     'meta.description':
       'Software engineer in Urnieta, Gipuzkoa. Fast websites for local businesses around Donostia, and web applications in Clojure and ClojureScript.',
 
@@ -39,7 +39,7 @@ export const ui = {
     'experience.ubikare_desc':
       'Developing Naiha, a healthcare platform built with Clojure, ClojureScript, and Datomic. Focusing on building robust, data-driven applications for the healthcare sector.',
     'experience.highlight1':
-      'Building Naiha end to end — from the data model to the user interface.',
+      'Building Naiha end to end: from the data model to the user interface.',
     'experience.highlight2':
       'Designing robust, data-driven systems for the healthcare sector.',
     'experience.highlight3':
@@ -69,7 +69,7 @@ export const ui = {
     'projects.norwegian_singles_desc':
       'A high-performance training plan generator based on the Norwegian Singles methodology. Built with Astro and React.',
     'projects.newton_desc':
-      'Educational deep-dive into polynomial interpolation — Newton, Lagrange, barycentric and cubic splines in Python, with an interactive Newton demo in JavaScript. Explores Chebyshev nodes, the Runge phenomenon and benchmarks.',
+      'Educational deep-dive into polynomial interpolation: Newton, Lagrange, barycentric and cubic splines in Python, with an interactive Newton demo in JavaScript. Explores Chebyshev nodes, the Runge phenomenon and benchmarks.',
 
     'contact.title': 'Get in touch',
     'contact.text':
@@ -84,7 +84,7 @@ export const ui = {
     'contact.form.description':
       "Got a question or proposal? Fill out the form and I'll get back to you shortly.",
     'contact.form.send': 'Send Message',
-    'contact.form.sending': 'Sending…',
+    'contact.form.sending': 'Sending...',
     'contact.form.success': 'Message sent successfully!',
     'contact.form.error': 'Error sending message. Please try again.',
 
@@ -120,7 +120,7 @@ export const ui = {
     'contributions.card.repository': 'Repository',
     'contributions.card.website': 'Website',
     'contributions.card.viewPR': 'View Pull Request',
-    'contributions.timeline.viewPR': 'View PR →',
+    'contributions.timeline.viewPR': 'View PR',
     'contributions.home.viewAll': 'View All Contributions',
     'contributions.stats.contributions': 'Contributions',
     'contributions.filter.all': 'All Projects',
@@ -129,7 +129,7 @@ export const ui = {
     'contributions.card.showLess': 'Show less',
   },
   es: {
-    'meta.title': 'Jon Ramos — Programador y desarrollador web en Gipuzkoa',
+    'meta.title': 'Jon Ramos - Programador y desarrollador web en Gipuzkoa',
     'meta.description':
       'Programador en Urnieta (Gipuzkoa). Páginas web rápidas para negocios de Donostia y alrededores, y aplicaciones web en Clojure y ClojureScript.',
 
@@ -205,7 +205,7 @@ export const ui = {
     'contact.form.description':
       '¿Tienes una pregunta o propuesta? Completa el formulario y te responderé pronto.',
     'contact.form.send': 'Enviar mensaje',
-    'contact.form.sending': 'Enviando…',
+    'contact.form.sending': 'Enviando...',
     'contact.form.success': '¡Mensaje enviado correctamente!',
     'contact.form.error':
       'Error al enviar el mensaje. Por favor, inténtalo de nuevo.',
@@ -244,7 +244,7 @@ export const ui = {
     'contributions.card.repository': 'Repositorio',
     'contributions.card.website': 'Sitio Web',
     'contributions.card.viewPR': 'Ver Pull Request',
-    'contributions.timeline.viewPR': 'Ver PR →',
+    'contributions.timeline.viewPR': 'Ver PR',
     'contributions.home.viewAll': 'Ver Todas las Contribuciones',
     'contributions.stats.contributions': 'Contribuciones',
     'contributions.filter.all': 'Todos los Proyectos',
@@ -253,7 +253,7 @@ export const ui = {
     'contributions.card.showLess': 'Ver menos',
   },
   eu: {
-    'meta.title': 'Jon Ramos — Programatzailea eta web garatzailea Gipuzkoan',
+    'meta.title': 'Jon Ramos - Programatzailea eta web garatzailea Gipuzkoan',
     'meta.description':
       'Programatzailea Urnietan (Gipuzkoa). Web orri azkarrak Donostia inguruko negozioentzat, eta web aplikazioak Clojure eta ClojureScript-en.',
 
@@ -329,7 +329,7 @@ export const ui = {
     'contact.form.description':
       'Galdera edo proposamenik? Bete formularioa eta laster erantzungo dizut.',
     'contact.form.send': 'Bidali mezua',
-    'contact.form.sending': 'Bidaltzen…',
+    'contact.form.sending': 'Bidaltzen...',
     'contact.form.success': 'Mezua ondo bidali da!',
     'contact.form.error': 'Errorea mezua bidaltzean. Saiatu berriro.',
 
@@ -367,7 +367,7 @@ export const ui = {
     'contributions.card.repository': 'Biltegia',
     'contributions.card.website': 'Webgunea',
     'contributions.card.viewPR': 'Pull Request-a Ikusi',
-    'contributions.timeline.viewPR': 'PR-a ikusi →',
+    'contributions.timeline.viewPR': 'PR-a ikusi',
     'contributions.home.viewAll': 'Ekarpen Guztiak Ikusi',
     'contributions.stats.contributions': 'Ekarpenak',
     'contributions.filter.all': 'Proiektu Guztiak',

@@ -47,7 +47,7 @@ export const projects: Project[] = [
         description:
           'Introduced a new linter `:if-x-x-y` that suggests replacing `(if x x y)` with `(or x y)` when the condition is a simple symbol. Disabled by default; ships with documentation, configuration entry, and tests covering the pattern as well as false-positive guards. Resolves #2062.',
         impact:
-          'Surfaces an idiomatic-Clojure simplification across codebases — turning a common defensive `(if x x default)` pattern into the equivalent but clearer `(or x default)`',
+          'Surfaces an idiomatic-Clojure simplification across codebases, turning a common defensive `(if x x default)` pattern into the equivalent but clearer `(or x default)`',
         prLink: 'https://github.com/clj-kondo/clj-kondo/pull/2831',
         date: '2026-05-21',
         tags: ['linter', 'new-feature', 'idiomatic-clojure'],
@@ -80,7 +80,7 @@ export const projects: Project[] = [
         description:
           'Fixed a false positive where `:refer-clojure :exclude` combined with a `:refer` `:rename` would incorrectly flag the excluded var as unused. The referred-vars map keys by the renamed name while `:name` keeps the original, so the excluded symbol never appeared in the used-vars set. Resolves #2813.',
         impact:
-          'Eliminates spurious warnings when shadowing a core var via :exclude and reintroducing it under a different name via :refer + :rename — a common pattern for working around core/library name clashes',
+          'Eliminates spurious warnings when shadowing a core var via :exclude and reintroducing it under a different name via :refer + :rename, a common pattern for working around core/library name clashes',
         prLink: 'https://github.com/clj-kondo/clj-kondo/pull/2816',
         date: '2026-04-18',
         tags: ['bugfix', 'linter', 'refer-rename', 'false-positive'],
