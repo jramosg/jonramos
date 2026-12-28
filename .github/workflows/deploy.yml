@@ -54,6 +54,8 @@ jobs:
       - name: Deploy through the restricted CI gate
         # The key can only run `deploy jonramos` on the server; compose
         # and .env there are admin-managed (see vps-ops/ci-deploy).
+        # The image runs as UID/GID 1000 (node): ensure the host logs
+        # bind mount is writable by 1000:1000 before deploying.
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           SERVER_HOST: ${{ secrets.SERVER_HOST }}
