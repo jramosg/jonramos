@@ -11,10 +11,14 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY}
       CONTACT_EMAIL: ${CONTACT_EMAIL}
       UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
     ports:
       - '127.0.0.1:${PORT:-4321}:${PORT:-4321}'
-    volumes:
-      - ./logs:/app/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '5'
     restart: unless-stopped
     healthcheck:
       test:
