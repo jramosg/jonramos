@@ -95,6 +95,14 @@ const publications = [
                 <span itemprop="name">{publication.journal}</span>
               </span>
               <span class="assoc">{t('publications.association')}</span>
+              <a
+                href={publication.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="u-link"
+              >
+                {t('publications.link')}
+              </a>
             </p>
             <meta itemprop="contributor" content="Jon Ramos" />
           </div>

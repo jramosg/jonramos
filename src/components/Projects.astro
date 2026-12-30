@@ -5,66 +5,117 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const projects = [
+const projectGroups = [
   {
-    title: 'Naiha',
-    description: t('projects.naiha_desc'),
-    href: 'https://www.naiha.io/',
-    tags: ['Clojure', 'ClojureScript', 'Datomic'],
-  },
-  {
-    title: 'Laguntza Fisioterapia',
-    description: t('projects.laguntza_desc'),
-    href: 'https://laguntzafisioterapia.com/',
-    tags: ['Astro', 'GSAP', 'Typescript'],
-  },
-  {
-    title: 'Norwegian Singles',
-    description: t('projects.norwegian_singles_desc'),
-    href: 'https://norwegian-singles.app',
-    tags: ['Astro', 'React', 'Typescript'],
-  },
-  {
-    title: 'Besaide Mendizale Elkartea',
-    description: t('projects.besaide_desc'),
-    href: 'https://besaide.eus',
-    tags: ['Astro', 'Typescript', 'Keystatic'],
-  },
-  {
-    title: 'Polynomial Interpolation',
-    description: t('projects.newton_desc'),
-    href: 'https://jonramos.dev/newton-lagrange-interpolation-python/',
-    tags: ['Python', 'JavaScript', 'NumPy', 'SciPy'],
-  },
-  {
-    title: 'color-tools',
-    description: t('projects.colortools_desc'),
-    href: 'https://github.com/jramosg/color-tools',
-    tags: ['Clojure', 'ClojureScript', 'Library', 'Open Source'],
-    demos: [
+    id: 'client-work',
+    heading: t('projects.group.client'),
+    projects: [
       {
-        label: 'color-tools.jonramos.dev',
-        href: 'https://color-tools.jonramos.dev/',
+        title: 'Naiha',
+        description: t('projects.naiha_desc'),
+        href: 'https://www.naiha.io/',
+        tags: ['Clojure', 'ClojureScript', 'Datomic'],
+      },
+      {
+        title: 'Laguntza Fisioterapia',
+        description: t('projects.laguntza_desc'),
+        href: 'https://laguntzafisioterapia.com/',
+        tags: ['Astro', 'GSAP', 'Typescript'],
+      },
+      {
+        title: 'Besaide Mendizale Elkartea',
+        description: t('projects.besaide_desc'),
+        href: 'https://besaide.eus',
+        tags: ['Astro', 'Typescript', 'Keystatic'],
+      },
+      {
+        title: 'Norwegian Singles',
+        description: t('projects.norwegian_singles_desc'),
+        href: 'https://norwegian-singles.app',
+        tags: ['Astro', 'React', 'Typescript'],
       },
     ],
   },
   {
-    title: 'reagent-mui-nested-menu',
-    description: t('projects.jon_nested_menu_desc'),
-    href: 'https://github.com/jramosg/jon-nested-menu',
-    tags: ['ClojureScript', 'React', 'MUI', 'Library'],
-    demos: [
+    id: 'open-source',
+    heading: t('projects.group.oss'),
+    projects: [
       {
-        label: 'React',
-        href: 'https://jonramos.dev/demos/jon-nested-menu/react/',
+        title: 'color-tools',
+        description: t('projects.colortools_desc'),
+        href: 'https://github.com/jramosg/color-tools',
+        tags: ['Clojure', 'ClojureScript', 'Library', 'Open Source'],
+        demos: [
+          {
+            label: 'color-tools.jonramos.dev',
+            href: 'https://color-tools.jonramos.dev/',
+          },
+        ],
+        packages: [
+          {
+            label: 'Clojars',
+            href: 'https://clojars.org/com.github.jramosg/color-tools',
+          },
+          {
+            label: 'cljdoc',
+            href: 'https://cljdoc.org/d/com.github.jramosg/color-tools',
+          },
+        ],
+        installs: ['com.github.jramosg/color-tools {:mvn/version "1.5.0"}'],
       },
       {
-        label: 'CLJS',
-        href: 'https://jonramos.dev/demos/jon-nested-menu/cljs/',
+        title: 'reagent-mui-nested-menu',
+        description: t('projects.jon_nested_menu_desc'),
+        href: 'https://github.com/jramosg/jon-nested-menu',
+        tags: ['ClojureScript', 'React', 'MUI', 'Library'],
+        demos: [
+          {
+            label: 'React',
+            href: 'https://jonramos.dev/demos/jon-nested-menu/react/',
+          },
+          {
+            label: 'CLJS',
+            href: 'https://jonramos.dev/demos/jon-nested-menu/cljs/',
+          },
+        ],
+        packages: [
+          {
+            label: 'Clojars',
+            href: 'https://clojars.org/io.github.jramosg/reagent-mui-nested-menu',
+          },
+          {
+            label: 'npm',
+            href: 'https://www.npmjs.com/package/@jramosg/reagent-mui-nested-menu',
+          },
+          {
+            label: 'cljdoc',
+            href: 'https://cljdoc.org/d/io.github.jramosg/reagent-mui-nested-menu',
+          },
+        ],
+        installs: [
+          'io.github.jramosg/reagent-mui-nested-menu {:mvn/version "0.1.0"}',
+          'npm install @jramosg/reagent-mui-nested-menu',
+        ],
+      },
+      {
+        title: 'Polynomial Interpolation',
+        description: t('projects.newton_desc'),
+        href: 'https://jonramos.dev/newton-lagrange-interpolation-python/',
+        tags: ['Python', 'JavaScript', 'NumPy', 'SciPy'],
       },
     ],
   },
 ];
+
+let positionCounter = 0;
+const groupedProjects = projectGroups.map((group) => ({
+  ...group,
+  projects: group.projects.map((project) => ({
+    ...project,
+    position: ++positionCounter,
+  })),
+}));
+const totalProjects = positionCounter;
 ---
 
 <section
@@ -80,23 +131,43 @@ const projects = [
         {t('projects.title')}
       </h2>
       <p class="sub">{t('projects.subtitle')}</p>
-      <meta itemprop="numberOfItems" content={String(projects.length)} />
+      <meta itemprop="numberOfItems" content={String(totalProjects)} />
     </header>
 
-    <ol class="list">
-      {projects.map((project, index) => <li
-        itemprop="itemListElement"
-        itemscope
-        itemtype="https://schema.org/ListItem"
-      >
-        <meta itemprop="position" content={String(index + 1)} />
-        <ProjectCard {...project} />
-      </li>)}
-    </ol>
+    {groupedProjects.map((group) => <div class="project-group">
+      <h3 class="group-heading" id={`projects-${group.id}`}>
+        {group.heading}
+      </h3>
+      <ol class="list" aria-labelledby={`projects-${group.id}`}>
+        {group.projects.map(({ position, ...project }) => <li
+          itemprop="itemListElement"
+          itemscope
+          itemtype="https://schema.org/ListItem"
+        >
+          <meta itemprop="position" content={String(position)} />
+          <ProjectCard {...project} headingLevel="h4" />
+        </li>)}
+      </ol>
+    </div>)}
   </div>
 </section>
 
 <style>
+  .project-group + .project-group {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .group-heading {
+    margin: 0 0 0.65rem;
+    font-size: var(--text-2xs);
+    font-weight: 650;
+    font-stretch: 100%;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+  }
+
   .list {
     margin: 0;
     padding: 0;

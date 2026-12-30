@@ -56,6 +56,12 @@ export const ui = {
     'projects.subtitle':
       "A selection of projects I've built and contributed to",
     'projects.featured': 'Featured',
+    'projects.group.client': 'Client & Production Work',
+    'projects.group.oss': 'Open-Source Libraries & Tools',
+    'projects.demo': 'Demo',
+    'projects.packages': 'Packages',
+    'projects.copy': 'Copy',
+    'projects.copied': 'Copied',
     'projects.naiha_desc':
       "The healthcare platform I build at Ubikare: the application itself, in Clojure, ClojureScript and Datomic. naiha.io is the product's website, made by the company.",
     'projects.laguntza_desc':
@@ -177,6 +183,12 @@ export const ui = {
     'projects.subtitle':
       'Una selección de proyectos que he construido y en los que he contribuido',
     'projects.featured': 'Destacado',
+    'projects.group.client': 'Trabajo para clientes y producción',
+    'projects.group.oss': 'Librerías y herramientas open source',
+    'projects.demo': 'Demo',
+    'projects.packages': 'Paquetes',
+    'projects.copy': 'Copiar',
+    'projects.copied': 'Copiado',
     'projects.naiha_desc':
       'La plataforma sanitaria que desarrollo en Ubikare: la aplicación en sí, con Clojure, ClojureScript y Datomic. naiha.io es la web del producto, hecha por la empresa.',
     'projects.laguntza_desc':
@@ -301,6 +313,12 @@ export const ui = {
     'projects.title': 'Nire proiektuak',
     'projects.subtitle': 'Eraiki eta lagundu ditudan proiektuen aukeraketa bat',
     'projects.featured': 'Nabarmendua',
+    'projects.group.client': 'Bezeroen eta produkzioko lanak',
+    'projects.group.oss': 'Kode irekiko liburutegiak eta tresnak',
+    'projects.demo': 'Demoa',
+    'projects.packages': 'Paketeak',
+    'projects.copy': 'Kopiatu',
+    'projects.copied': 'Kopiatuta',
     'projects.naiha_desc':
       'Ubikaren garatzen dudan osasun plataforma: aplikazioa bera, Clojure, ClojureScript eta Datomic-ekin. naiha.io produktuaren webgunea da, enpresak egina.',
     'projects.laguntza_desc':
