@@ -22,8 +22,14 @@ interface Score {
   lcp: string | null;
 }
 
+type ResponseResult = {
+  body: Score | { error: string };
+  status: number;
+};
+
 const hits = new Map<string, number[]>();
 const cache = new Map<string, { at: number; body: Score }>();
+const inFlight = new Map<string, Promise<ResponseResult>>();
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -50,12 +56,49 @@ function publicUrl(raw: string): URL | null {
   return url;
 }
 
+function pruneHits(now: number): void {
+  for (const [key, timestamps] of hits) {
+    if (!timestamps.some((t) => now - t < WINDOW_MS)) {
+      hits.delete(key);
+    }
+  }
+  while (hits.size >= MAX_ENTRIES) {
+    const oldest = hits.keys().next().value;
+    if (oldest === undefined) break;
+    hits.delete(oldest);
+  }
+}
+
+function pruneCache(now: number): void {
+  for (const [key, entry] of cache) {
+    if (now - entry.at >= CACHE_MS) {
+      cache.delete(key);
+    }
+  }
+  while (cache.size >= MAX_ENTRIES) {
+    const oldest = cache.keys().next().value;
+    if (oldest === undefined) break;
+    cache.delete(oldest);
+  }
+}
+
+function setCache(target: string, body: Score, now: number): void {
+  cache.delete(target);
+  if (cache.size >= MAX_ENTRIES) {
+    pruneCache(now);
+  }
+  cache.set(target, { at: now, body });
+}
+
 function allowed(ip: string, now: number): boolean {
-  if (hits.size > MAX_ENTRIES) hits.clear();
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  hits.delete(ip);
   if (recent.length >= PER_IP) {
     hits.set(ip, recent);
     return false;
+  }
+  if (hits.size >= MAX_ENTRIES) {
+    pruneHits(now);
   }
   hits.set(ip, [...recent, now]);
   return true;
@@ -71,21 +114,11 @@ function clientIp(context: APIContext): string {
   }
 }
 
-export async function POST(context: APIContext) {
-  const key = process.env.PSI_API_KEY ?? import.meta.env.PSI_API_KEY;
-  if (!key) return json({ error: 'unavailable' }, 503);
-
-  const body = await context.request.json().catch(() => null);
-  const url = publicUrl(typeof body?.url === 'string' ? body.url : '');
-  if (!url) return json({ error: 'invalid' }, 400);
-
-  const now = Date.now();
-  const target = `${url.origin}${url.pathname}`;
-  const cached = cache.get(target);
-  if (cached && now - cached.at < CACHE_MS) return json(cached.body);
-
-  if (!allowed(clientIp(context), now)) return json({ error: 'busy' }, 429);
-
+async function fetchScore(
+  target: string,
+  hostname: string,
+  key: string,
+): Promise<ResponseResult> {
   const query = new URLSearchParams({
     url: target,
     strategy: 'mobile',
@@ -106,17 +139,48 @@ export async function POST(context: APIContext) {
       if (!unreachable) {
         logger.warn('PageSpeed request failed: %O', { status: res.status });
       }
-      return json({ error: unreachable ? 'invalid' : 'busy' }, 502);
+      return { body: { error: unreachable ? 'invalid' : 'busy' }, status: 502 };
     }
     const score: Score = {
-      host: url.hostname.replace(/^www\./, ''),
+      host: hostname.replace(/^www\./, ''),
       score: Math.round(perf * 100),
       lcp: result.audits?.['largest-contentful-paint']?.displayValue ?? null,
     };
-    if (cache.size > MAX_ENTRIES) cache.clear();
-    cache.set(target, { at: now, body: score });
-    return json(score);
+    setCache(target, score, Date.now());
+    return { body: score, status: 200 };
   } catch {
-    return json({ error: 'busy' }, 504);
+    return { body: { error: 'busy' }, status: 504 };
   }
+}
+
+export async function POST(context: APIContext) {
+  const key = process.env.PSI_API_KEY ?? import.meta.env.PSI_API_KEY;
+  if (!key) return json({ error: 'unavailable' }, 503);
+
+  const body = await context.request.json().catch(() => null);
+  const url = publicUrl(typeof body?.url === 'string' ? body.url : '');
+  if (!url) return json({ error: 'invalid' }, 400);
+
+  const now = Date.now();
+  const target = `${url.origin}${url.pathname}`;
+  const cached = cache.get(target);
+  if (cached) {
+    if (now - cached.at < CACHE_MS) return json(cached.body);
+    cache.delete(target);
+  }
+
+  if (!allowed(clientIp(context), now)) return json({ error: 'busy' }, 429);
+
+  let pending = inFlight.get(target);
+  if (!pending) {
+    pending = fetchScore(target, url.hostname, key).finally(() => {
+      if (inFlight.get(target) === pending) {
+        inFlight.delete(target);
+      }
+    });
+    inFlight.set(target, pending);
+  }
+
+  const result = await pending;
+  return json(result.body, result.status);
 }
