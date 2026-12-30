@@ -808,7 +808,7 @@ const faqLd = {
     height: 4px;
     background: linear-gradient(var(--line), var(--line)) no-repeat 0 0 / 30%
       100%;
-    animation: walk 1.4s var(--ease-in-out) infinite alternate;
+    animation: walk 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
   }
 
   @keyframes walk {
