@@ -125,6 +125,13 @@ export const ui = {
     'contributions.stats.contributions': 'Contributions',
     'contributions.filter.all': 'All Projects',
     'contributions.filter.search': 'Search contributions...',
+    'contributions.filter.count': 'Showing {visible} of {total} contributions',
+    'contributions.filter.clear': 'Clear filters',
+    'contributions.empty.title': 'No matching contributions',
+    'contributions.empty.description':
+      'No contributions match "{query}" in {project}. Try a different keyword or reset your filters.',
+    'contributions.empty.descriptionNoQuery':
+      'No contributions found for the current filters. Try a different selection or reset your filters.',
     'contributions.card.showMore': 'Show {count} more',
     'contributions.card.showLess': 'Show less',
   },
@@ -249,6 +256,14 @@ export const ui = {
     'contributions.stats.contributions': 'Contribuciones',
     'contributions.filter.all': 'Todos los Proyectos',
     'contributions.filter.search': 'Buscar contribuciones...',
+    'contributions.filter.count':
+      'Mostrando {visible} de {total} contribuciones',
+    'contributions.filter.clear': 'Limpiar filtros',
+    'contributions.empty.title': 'No hay contribuciones coincidentes',
+    'contributions.empty.description':
+      'No hay contribuciones que coincidan con "{query}" en {project}. Prueba con otra palabra clave o restablece los filtros.',
+    'contributions.empty.descriptionNoQuery':
+      'No se encontraron contribuciones para los filtros actuales. Prueba otra selección o restablece los filtros.',
     'contributions.card.showMore': 'Ver {count} más',
     'contributions.card.showLess': 'Ver menos',
   },
@@ -372,6 +387,13 @@ export const ui = {
     'contributions.stats.contributions': 'Ekarpenak',
     'contributions.filter.all': 'Proiektu Guztiak',
     'contributions.filter.search': 'Bilatu ekarpenak...',
+    'contributions.filter.count': '{total} ekarpenetik {visible} erakusten',
+    'contributions.filter.clear': 'Garbitu iragazkiak',
+    'contributions.empty.title': 'Ez dago bat datorren ekarpenik',
+    'contributions.empty.description':
+      'Ez dago "{query}" bilaketarekin bat datorren ekarpenik {project} atalean. Saiatu beste hitz batekin edo garbitu iragazkiak.',
+    'contributions.empty.descriptionNoQuery':
+      'Ez da ekarpenik aurkitu uneko iragazkiekin. Saiatu beste aukera batekin edo garbitu iragazkiak.',
     'contributions.card.showMore': 'Ikusi {count} gehiago',
     'contributions.card.showLess': 'Ikusi gutxiago',
   },
