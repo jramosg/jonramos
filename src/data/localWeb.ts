@@ -144,7 +144,7 @@ export const localCopy: Record<Langs, LocalCopy> = {
       placeholder: 'tunegocio.com',
       button: 'Medir',
       loading:
-        'Google está abriendo tu web en un móvil. Tarda unos 20 segundos…',
+        'Google está abriendo tu web en un móvil. Tarda unos 20 segundos...',
       resultLabel: 'Velocidad en el móvil',
       verdicts: [
         'Tu web va lenta en el móvil. Ahí se pierden clientes antes de ver nada.',
@@ -159,7 +159,7 @@ export const localCopy: Record<Langs, LocalCopy> = {
         'Mi web actual es {url} y saca {score} de 100 en velocidad en el móvil.',
     },
     barLabel: 'Cuéntame tu negocio en una línea',
-    barPlaceholder: 'Tengo una panadería en Hernani y quiero…',
+    barPlaceholder: 'Tengo una panadería en Hernani y quiero...',
     barButton: 'Seguir',
     speedTitle: 'Webs que cargan al momento',
     speedBody:
@@ -290,7 +290,7 @@ export const localCopy: Record<Langs, LocalCopy> = {
       placeholder: 'zurenegozioa.eus',
       button: 'Neurtu',
       loading:
-        'Google zure weba mugikor batean irekitzen ari da. 20 segundo inguru behar ditu…',
+        'Google zure weba mugikor batean irekitzen ari da. 20 segundo inguru behar ditu...',
       resultLabel: 'Abiadura mugikorrean',
       verdicts: [
         'Zure weba motel dabil mugikorrean. Hor galtzen dira bezeroak, ezer ikusi aurretik.',
@@ -305,7 +305,7 @@ export const localCopy: Record<Langs, LocalCopy> = {
         'Nire oraingo weba {url} da eta 100etik {score} ateratzen du mugikorreko abiaduran.',
     },
     barLabel: 'Kontatu zure negozioa lerro batean',
-    barPlaceholder: 'Okindegi bat dut Hernanin eta…',
+    barPlaceholder: 'Okindegi bat dut Hernanin eta...',
     barButton: 'Jarraitu',
     speedTitle: 'Berehala kargatzen diren webak',
     speedBody:
@@ -436,7 +436,7 @@ export const localCopy: Record<Langs, LocalCopy> = {
       placeholder: 'yourbusiness.com',
       button: 'Measure',
       loading:
-        'Google is opening your site on a phone. It takes about 20 seconds…',
+        'Google is opening your site on a phone. It takes about 20 seconds...',
       resultLabel: 'Speed on a phone',
       verdicts: [
         'Your site is slow on phones. That is where customers leave before seeing anything.',
@@ -450,7 +450,7 @@ export const localCopy: Record<Langs, LocalCopy> = {
         'My current website is {url} and it scores {score} out of 100 for speed on phones.',
     },
     barLabel: 'Tell me about your business in one line',
-    barPlaceholder: 'I run a bakery in Hernani and I want…',
+    barPlaceholder: 'I run a bakery in Hernani and I want...',
     barButton: 'Continue',
     speedTitle: 'Websites that load instantly',
     speedBody:
