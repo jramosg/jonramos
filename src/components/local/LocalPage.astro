@@ -757,6 +757,7 @@ const faqLd = {
 
   .test-row {
     display: flex;
+    min-width: 0;
     border: 3px solid var(--ink);
     background: var(--ground-raised);
   }
@@ -772,7 +773,7 @@ const faqLd = {
     border: 0;
   }
 
-  .test-row input:focus {
+  .test-row input:focus:not(:focus-visible) {
     outline: none;
   }
 
@@ -784,6 +785,23 @@ const faqLd = {
     border: 0;
     border-left: 3px solid var(--ink);
     border-radius: 0;
+  }
+
+  @media (max-width: 480px) {
+    .test-row {
+      flex-direction: column;
+    }
+
+    .test-row input {
+      width: 100%;
+    }
+
+    .test-row .btn {
+      width: 100%;
+      justify-content: center;
+      border-left: 0;
+      border-top: 3px solid var(--ink);
+    }
   }
 
   .test-row .btn:disabled {
@@ -1246,7 +1264,7 @@ const faqLd = {
     .towns-grid,
     .faq,
     .contact-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .work-item:nth-child(even) .shot {
