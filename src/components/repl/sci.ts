@@ -10,6 +10,8 @@ const scittleUrl = '/vendor/scittle-0.8.33.js';
 export interface SiteBridge {
   scroll: (id: string) => void;
   theme: (name?: string) => string;
+  clear: () => void;
+  helpLines: string[];
 }
 
 export interface SciResult {
@@ -66,26 +68,36 @@ function evaluate(core: ScittleCore, src: string): SciResult {
 
 /**
  * Load Scittle once, then evaluate site.cljs. Resolves to null when
- * either can't load (offline, blocked…), so the caller can fall back.
+ * either can't load (offline, blocked…), resetting cached state so a
+ * subsequent call can retry.
  */
 export function loadSci(site: SiteBridge): Promise<SciEval | null> {
-  loading ??= new Promise((resolve) => {
-    const tag = document.querySelector(SITE_TAG);
-    if (!tag) return resolve(null);
+  if (loading) return loading;
+
+  const tag = document.querySelector(SITE_TAG);
+  if (!tag) return Promise.resolve(null);
+
+  const promise = new Promise<SciEval | null>((resolve) => {
+    let settled = false;
+    let script: HTMLScriptElement | null = null;
+
+    const finish = (value: SciEval | null) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (value === null) {
+        if (loading === promise) loading = null;
+        script?.remove();
+      }
+      resolve(value);
+    };
 
     // eval_script_tags fetches site.cljs asynchronously with no
     // completion or error callback, so site.cljs signals ready itself
     // and a timeout covers the case where it never does.
-    const timer = setTimeout(() => resolve(null), READY_TIMEOUT_MS);
-    const finish = (value: SciEval | null) => {
-      clearTimeout(timer);
-      resolve(value);
-    };
+    const timer = setTimeout(() => finish(null), READY_TIMEOUT_MS);
 
-    const script = document.createElement('script');
-    script.src = scittleUrl;
-    script.async = true;
-    script.onload = () => {
+    const bootstrap = () => {
       const core = window.scittle?.core;
       if (!core) return finish(null);
       window.__jrSite = {
@@ -94,8 +106,20 @@ export function loadSci(site: SiteBridge): Promise<SciEval | null> {
       };
       core.eval_script_tags(tag);
     };
+
+    if (window.scittle?.core) {
+      bootstrap();
+      return;
+    }
+
+    script = document.createElement('script');
+    script.src = scittleUrl;
+    script.async = true;
+    script.onload = bootstrap;
     script.onerror = () => finish(null);
     document.head.append(script);
   });
-  return loading;
+
+  loading = promise;
+  return promise;
 }

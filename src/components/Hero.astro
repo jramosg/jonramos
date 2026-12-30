@@ -7,6 +7,15 @@ import { localPath } from '@/data/localSlugs';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+const replPresets = [
+  '(help)',
+  '(skills)',
+  '(experience)',
+  '(projects)',
+  '(theme :dark)',
+  '(frequencies "txirimiri")',
+];
 ---
 
 <section
@@ -78,24 +87,57 @@ const t = useTranslations(lang);
   </div>
 
   <div class="container">
-    <div class="repl">
+    <div
+      class="repl"
+      data-repl-help={t('hero.replHelp')}
+      data-repl-loading={t('hero.replLoading')}
+    >
       <!-- REPL site commands. Browsers skip this type; Scittle evaluates
-           it only after the visitor focuses the REPL (see repl/sci.ts). -->
+           it only after the visitor interacts with the REPL (see repl/sci.ts). -->
       <script
         is:inline
         type="application/x-scittle"
         src="/repl/site.cljs"
         data-repl-site
       ></script>
-      <p class="repl-hint">{t('hero.replHint')}</p>
-      <p class="repl-line" aria-hidden="true">
-        <span class="repl-prompt">user=&gt;</span>
-        <span class="repl-expr">(def jon (software-engineer))</span>
-      </p>
-      <p class="repl-line repl-result" aria-hidden="true">#'user/jon</p>
-      <div class="repl-history" id="repl-history" aria-live="polite"></div>
-      <p class="repl-line repl-input-line">
-        <span class="repl-prompt" aria-hidden="true">user=&gt;</span>
+      <div class="repl-header">
+        <p class="repl-hint">{t('hero.replHint')}</p>
+        <button id="repl-clear-btn" class="repl-clear" type="button">
+          {t('hero.replClear')}
+        </button>
+      </div>
+      <div
+        class="repl-presets"
+        role="toolbar"
+        aria-label={t('hero.replPresetsLabel')}
+      >
+        {replPresets.map((expr) => <button
+          class="repl-chip"
+          type="button"
+          data-expr={expr}
+        >
+          {expr}
+        </button>)}
+      </div>
+      <div class="repl-history" id="repl-history" aria-live="polite">
+        <!-- prettier-ignore -->
+        <p class="repl-line" aria-hidden="true"><span class="repl-prompt">user=&gt;</span> <span class="repl-expr">(def jon (software-engineer))</span></p>
+        <p class="repl-line repl-result" aria-hidden="true">#'user/jon</p>
+      </div>
+      <div
+        class="repl-status"
+        id="repl-status"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <span class="repl-status-text">{t('hero.replFallbackNotice')}</span>
+        <button id="repl-retry-btn" class="repl-retry" type="button">
+          {t('hero.replRetry')}
+        </button>
+      </div>
+      <form id="repl-form" class="repl-form">
+        <label class="repl-prompt" for="repl-input">user=&gt;</label>
         <input
           id="repl-input"
           class="repl-input"
@@ -106,10 +148,13 @@ const t = useTranslations(lang);
           spellcheck="false"
           enterkeyhint="send"
           maxlength="140"
-          placeholder="(help)"
-          aria-label="Clojure REPL. Type (help) and press Enter."
+          placeholder={t('hero.replPlaceholder')}
+          aria-label={t('hero.replAriaLabel')}
         />
-      </p>
+        <button id="repl-run-btn" class="repl-run" type="submit">
+          {t('hero.replRun')}
+        </button>
+      </form>
     </div>
   </div>
 </section>
@@ -269,22 +314,28 @@ const t = useTranslations(lang);
       ':stack [Clojure ClojureScript Datomic], :base "Urnieta"}',
   );
 
-  const HELP = new Raw(
-    [
-      ';; this REPL is real, try:',
-      ';;   (skills)          what I work with',
-      ';;   (experience)      jump to experience',
-      ';;   (projects)        jump to projects',
-      ';;   (contact)         get in touch',
-      ';;   (theme :light)    flip the lights',
-      ';;   (* 6 7)           or just compute',
-    ].join('\n'),
-  );
+  const DEFAULT_HELP = [
+    ';; This is real Clojure (SCI). Try:',
+    ';;   (skills)          what I work with',
+    ';;   (experience)      jump to experience',
+    ';;   (projects)        jump to projects',
+    ';;   (contact)         get in touch',
+    ';;   (theme :dark)     switch theme (:light / :dark)',
+    ';;   (clear)           clear output',
+    ';;   (frequencies "txirimiri")',
+  ].join('\n');
+
+  let helpText = DEFAULT_HELP;
+  let onClear: () => void = () => {};
 
   const env: Record<string, Value> = {
     jon: person,
     'software-engineer': () => person,
-    help: () => HELP,
+    help: () => new Raw(helpText),
+    clear: () => {
+      onClear();
+      return null;
+    },
     skills: () =>
       new Vec(
         [
@@ -343,6 +394,17 @@ const t = useTranslations(lang);
     last: (x) => seqOf(x)[seqOf(x).length - 1] ?? null,
     rest: (x) => seqOf(x).slice(1),
     reverse: (x) => seqOf(x).slice().reverse(),
+    frequencies: (x) => {
+      const items = seqOf(x);
+      const isStr = typeof x === 'string';
+      const counts = new Map<string, number>();
+      for (const item of items) {
+        const key = isStr ? JSON.stringify(String(item)) : pr(item);
+        counts.set(key, (counts.get(key) ?? 0) + 1);
+      }
+      const pairs = [...counts.entries()].map(([k, v]) => `${k} ${v}`);
+      return new Raw(`{${pairs.join(', ')}}`);
+    },
     nth: (x, n) => {
       const s = seqOf(x);
       const i = asNum(n);
@@ -401,12 +463,30 @@ const t = useTranslations(lang);
 
   const repl = document.querySelector<HTMLElement>('.repl');
   const history = document.getElementById('repl-history');
+  const form = document.getElementById('repl-form') as HTMLFormElement | null;
   const input = document.getElementById(
     'repl-input',
   ) as HTMLInputElement | null;
+  const clearBtn = document.getElementById(
+    'repl-clear-btn',
+  ) as HTMLButtonElement | null;
+  const statusEl = document.getElementById('repl-status');
+  const retryBtn = document.getElementById(
+    'repl-retry-btn',
+  ) as HTMLButtonElement | null;
+  const chips = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('.repl-chip'),
+  );
 
-  if (repl && history && input) {
-    const MAX_LINES = 14;
+  if (repl && history && form && input) {
+    const MAX_LINES = 200;
+    const CLIP_LIMIT = 2000;
+
+    if (repl.dataset.replHelp) {
+      helpText = repl.dataset.replHelp;
+    }
+    const helpLines = helpText.split('\n');
+    const loadingText = repl.dataset.replLoading || ';; loading Clojure...';
 
     const addLine = (cls: string, text: string, prompt = false) => {
       const p = document.createElement('p');
@@ -423,9 +503,24 @@ const t = useTranslations(lang);
       while (history.children.length > MAX_LINES) {
         history.firstElementChild?.remove();
       }
+      history.scrollTop = history.scrollHeight;
     };
 
-    const clip = (s: string) => (s.length > 280 ? s.slice(0, 280) + '...' : s);
+    let didClear = false;
+    const clearHistory = () => {
+      history.replaceChildren();
+    };
+    onClear = () => {
+      clearHistory();
+      didClear = true;
+    };
+
+    const setFallbackVisible = (visible: boolean) => {
+      if (statusEl) statusEl.hidden = !visible;
+    };
+
+    const clip = (s: string) =>
+      s.length > CLIP_LIMIT ? s.slice(0, CLIP_LIMIT) + '...' : s;
     const fail = (err: unknown) =>
       addLine(
         'repl-err',
@@ -439,6 +534,7 @@ const t = useTranslations(lang);
       if (tokens.length === 0) throw new Error('EOF while reading');
       let result: Value = null;
       while (tokens.length > 0) result = evalForm(readForm(tokens));
+      if (didClear && result === null) return;
       addLine('repl-out', clip(pr(result)));
     };
 
@@ -455,51 +551,108 @@ const t = useTranslations(lang);
         }
         return document.documentElement.getAttribute('data-theme') ?? 'light';
       },
+      clear: () => {
+        onClear();
+      },
+      helpLines,
     };
 
-    // Start fetching SCI as soon as someone shows intent to type.
-    // loadSci loads once and caches its promise, so calling it again
-    // is free.
+    // Start fetching SCI as soon as someone interacts with the REPL.
+    // loadSci resets on failure so subsequent runs or Retry can recover.
     let sci: SciEval | null = null;
-    const warmUp = () => loadSci(site).then((ev) => (sci = ev));
-    input.addEventListener('focus', warmUp, { once: true });
+    const warmUp = async (): Promise<SciEval | null> => {
+      if (sci) return sci;
+      const ev = await loadSci(site);
+      if (ev) {
+        sci = ev;
+        setFallbackVisible(false);
+      }
+      return ev;
+    };
+    input.addEventListener(
+      'focus',
+      () => {
+        void warmUp();
+      },
+      { once: true },
+    );
 
     const past: string[] = [];
     let cursor = 0;
     let busy = false;
 
-    input.addEventListener('keydown', async (e) => {
-      if (e.key === 'Enter') {
-        const src = input.value.trim();
-        if (!src || busy) return;
-        addLine('repl-echo', src, true);
-        past.push(src);
-        cursor = past.length;
-        input.value = '';
+    const runExpression = async (raw: string) => {
+      const src = raw.trim();
+      if (!src || busy) return;
+      addLine('repl-echo', src, true);
+      past.push(src);
+      cursor = past.length;
 
+      if (!sci) {
+        busy = true;
+        const slow = setTimeout(() => addLine('repl-out', loadingText), 250);
+        await warmUp();
+        clearTimeout(slow);
+        busy = false;
         if (!sci) {
-          busy = true;
-          const slow = setTimeout(
-            () => addLine('repl-out', ';; loading Clojure...'),
-            250,
-          );
-          await warmUp();
-          clearTimeout(slow);
-          busy = false;
+          setFallbackVisible(true);
         }
+      }
 
-        try {
-          if (sci) {
-            const { printed, value } = sci(src);
-            printed.forEach((line) => addLine('repl-out', clip(line)));
+      didClear = false;
+      try {
+        if (sci) {
+          const { printed, value } = sci(src);
+          printed.forEach((line) => addLine('repl-out', clip(line)));
+          if (!(didClear && printed.length === 0 && value === 'nil')) {
             addLine('repl-out', clip(value));
-          } else {
-            evalMini(src);
           }
-        } catch (err) {
-          fail(err);
+        } else {
+          evalMini(src);
         }
-      } else if (e.key === 'ArrowUp' && past.length > 0) {
+      } catch (err) {
+        fail(err);
+      }
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const src = input.value.trim();
+      if (!src || busy) return;
+      input.value = '';
+      void runExpression(src);
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const expr = chip.dataset.expr;
+        if (!expr || busy) return;
+        chips.forEach((c) => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+        input.value = '';
+        void runExpression(expr);
+      });
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      clearHistory();
+      input.focus({ preventScroll: true });
+    });
+
+    retryBtn?.addEventListener('click', async () => {
+      if (busy || sci) return;
+      busy = true;
+      retryBtn.disabled = true;
+      await warmUp();
+      busy = false;
+      retryBtn.disabled = false;
+      if (!sci) {
+        setFallbackVisible(true);
+      }
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' && past.length > 0) {
         e.preventDefault();
         cursor = Math.max(0, cursor - 1);
         input.value = past[cursor];
@@ -510,7 +663,22 @@ const t = useTranslations(lang);
       }
     });
 
-    repl.addEventListener('click', () => {
+    repl.addEventListener('keydown', (e) => {
+      if (
+        e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !e.shiftKey &&
+        e.key.toLowerCase() === 'l'
+      ) {
+        e.preventDefault();
+        clearHistory();
+      }
+    });
+
+    repl.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('button, a, input, label')) return;
       if (window.getSelection()?.toString() === '') {
         input.focus({ preventScroll: true });
       }
@@ -686,20 +854,112 @@ const t = useTranslations(lang);
   /* ---- the REPL: the only monospace on the page ---- */
   .repl {
     margin-top: clamp(2rem, 4vw, 3rem);
-    padding: 1.25rem 1.5rem 1.1rem;
     background: var(--code-bg);
     color: var(--code-ink);
+    border: 1px solid rgba(142, 163, 179, 0.22);
     font-family: var(--font-mono);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     line-height: 1.7;
     cursor: text;
   }
 
+  .repl-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid rgba(142, 163, 179, 0.18);
+  }
+
   .repl-hint {
-    margin: 0 0 0.6rem;
+    margin: 0;
     font-family: var(--font-sans);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
     color: var(--code-dim);
+  }
+
+  .repl-clear {
+    flex-shrink: 0;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid rgba(142, 163, 179, 0.45);
+    border-radius: 0;
+    background: transparent;
+    color: var(--code-dim);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+      border-color 150ms var(--ease),
+      color 150ms var(--ease);
+  }
+
+  .repl-clear:hover {
+    border-color: var(--code-ink);
+    color: var(--code-ink);
+  }
+
+  .repl-presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid rgba(142, 163, 179, 0.18);
+  }
+
+  .repl-chip {
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgba(142, 163, 179, 0.45);
+    border-radius: 0;
+    background: transparent;
+    color: var(--code-ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+      border-color 150ms var(--ease),
+      color 150ms var(--ease),
+      background-color 150ms var(--ease);
+  }
+
+  .repl-chip:hover {
+    border-color: var(--code-ink);
+    background: rgba(226, 234, 240, 0.06);
+  }
+
+  .repl-chip.is-active {
+    border-color: var(--code-accent);
+    color: var(--code-accent);
+  }
+
+  .repl-history {
+    min-height: 8.5rem;
+    max-height: 15rem;
+    overflow-y: auto;
+    padding: 1rem 1.25rem;
+    background: rgba(0, 0, 0, 0.18);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(142, 163, 179, 0.4) transparent;
+  }
+
+  .repl-history::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .repl-history::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .repl-history::-webkit-scrollbar-thumb {
+    background: rgba(142, 163, 179, 0.4);
+  }
+
+  .repl-history::-webkit-scrollbar-thumb:hover {
+    background: rgba(142, 163, 179, 0.65);
   }
 
   .repl :global(.repl-line) {
@@ -714,6 +974,7 @@ const t = useTranslations(lang);
   .repl :global(.repl-prompt) {
     color: var(--code-accent);
     margin-right: 0.6ch;
+    flex-shrink: 0;
   }
 
   .repl-result,
@@ -725,15 +986,66 @@ const t = useTranslations(lang);
     color: #ff958c !important;
   }
 
-  .repl-input-line {
+  .repl-status {
     display: flex;
-    align-items: baseline;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 1.25rem;
+    border-top: 1px solid rgba(233, 196, 106, 0.25);
+    background: rgba(233, 196, 106, 0.08);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    color: var(--code-accent);
+  }
+
+  .repl-status[hidden] {
+    display: none;
+  }
+
+  .repl-retry {
+    padding: 0.2rem 0.65rem;
+    border: 1px solid var(--code-accent);
+    border-radius: 0;
+    background: transparent;
+    color: var(--code-accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+      background-color 150ms var(--ease),
+      color 150ms var(--ease);
+  }
+
+  .repl-retry:hover:not(:disabled) {
+    background: var(--code-accent);
+    color: var(--on-paint);
+  }
+
+  .repl-retry:disabled {
+    opacity: 0.55;
+    cursor: wait;
+  }
+
+  .repl-form {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid rgba(142, 163, 179, 0.18);
+  }
+
+  .repl-form .repl-prompt {
+    font-weight: 600;
+    margin-right: 0;
   }
 
   .repl-input {
     flex: 1;
     min-width: 0;
-    padding: 0;
+    padding: 0.2rem 0;
     border: 0;
     outline: none;
     background: transparent;
@@ -743,7 +1055,35 @@ const t = useTranslations(lang);
   }
 
   .repl-input::placeholder {
-    color: #5f7a6b;
+    color: #6b8191;
+  }
+
+  .repl-run {
+    flex-shrink: 0;
+    padding: 0.4rem 1.1rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--paint);
+    color: var(--on-paint);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: filter 150ms var(--ease);
+  }
+
+  .repl-run:hover {
+    filter: brightness(0.94);
+  }
+
+  .repl-clear:focus-visible,
+  .repl-chip:focus-visible,
+  .repl-retry:focus-visible,
+  .repl-run:focus-visible,
+  .repl-input:focus-visible {
+    outline: 2px solid var(--code-accent);
+    outline-offset: 2px;
   }
 
   .repl:focus-within {
