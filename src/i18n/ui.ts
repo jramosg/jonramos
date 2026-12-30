@@ -29,13 +29,13 @@ export const ui = {
       'This is a real Clojure REPL. Type (help) and press Enter.',
     'nav.local': 'Business websites',
     'nav.work': 'Software',
-    'hero.viewWork': 'View Work',
-    'hero.contactMe': 'Contact Me',
+    'hero.viewWork': 'View work',
+    'hero.contactMe': 'Contact me',
     'hero.available': 'Open to new projects',
 
     'experience.title': 'Experience',
     'experience.present': 'Present',
-    'experience.role': 'Software Engineer',
+    'experience.role': 'Software engineer',
     'experience.ubikare_desc':
       'Developing Naiha, a healthcare platform built with Clojure, ClojureScript, and Datomic. Focusing on building robust, data-driven applications for the healthcare sector.',
     'experience.highlight1':
@@ -83,7 +83,7 @@ export const ui = {
     'contact.form.title': 'Contact me directly',
     'contact.form.description':
       "Got a question or proposal? Fill out the form and I'll get back to you shortly.",
-    'contact.form.send': 'Send Message',
+    'contact.form.send': 'Send message',
     'contact.form.sending': 'Sending...',
     'contact.form.success': 'Message sent successfully!',
     'contact.form.error': 'Error sending message. Please try again.',
@@ -94,10 +94,6 @@ export const ui = {
     'contributions.home.subtitle':
       'Building and improving developer tools through open source',
     'themeSwitcher.toggleTheme': 'Toggle theme',
-    'email.membership.subject.membership': 'Membership Application',
-    'email.membership.subject.federation': 'Federation Application',
-    'email.membership.subject.membership-and-federation':
-      'Membership and Federation Application',
 
     'contributions.page.title': 'Open source contributions | Jon Ramos',
     'contributions.page.description':
@@ -105,13 +101,13 @@ export const ui = {
     'contributions.hero.title': 'Open source contributions',
     'contributions.hero.subtitle':
       'Building better developer tools and experiences through meaningful contributions to open source projects',
-    'contributions.stats.merged': 'Merged Contributions',
+    'contributions.stats.merged': 'Merged contributions',
     'contributions.stats.merged.desc': 'Production-ready code improvements',
     'contributions.stats.projects': 'Projects',
     'contributions.stats.projects.desc': 'Widely-used open source tools',
     'contributions.stats.technologies': 'Technologies',
     'contributions.section.projects': 'Projects',
-    'contributions.section.timeline': 'Contribution Timeline',
+    'contributions.section.timeline': 'Contribution timeline',
     'contributions.section.subtitle':
       'Contributing to {projects} projects with {contributions}',
     'contributions.card.contributions': 'Contribution',
@@ -119,11 +115,11 @@ export const ui = {
     'contributions.card.more': 'more',
     'contributions.card.repository': 'Repository',
     'contributions.card.website': 'Website',
-    'contributions.card.viewPR': 'View Pull Request',
+    'contributions.card.viewPR': 'View pull request',
     'contributions.timeline.viewPR': 'View PR →',
-    'contributions.home.viewAll': 'View All Contributions',
+    'contributions.home.viewAll': 'View all contributions',
     'contributions.stats.contributions': 'Contributions',
-    'contributions.filter.all': 'All Projects',
+    'contributions.filter.all': 'All projects',
     'contributions.filter.search': 'Search contributions...',
     'contributions.card.showMore': 'Show {count} more',
     'contributions.card.showLess': 'Show less',
@@ -150,13 +146,13 @@ export const ui = {
       'Esto es un REPL de Clojure de verdad. Escribe (help) y pulsa Enter.',
     'nav.local': 'Webs para negocios',
     'nav.work': 'Software',
-    'hero.viewWork': 'Ver Trabajos',
+    'hero.viewWork': 'Ver trabajos',
     'hero.contactMe': 'Contáctame',
     'hero.available': 'Abierto a nuevos proyectos',
 
     'experience.title': 'Experiencia',
     'experience.present': 'Presente',
-    'experience.role': 'Ingeniero de Software',
+    'experience.role': 'Ingeniero de software',
     'experience.ubikare_desc':
       'Desarrollando Naiha, una plataforma de salud construida con Clojure, ClojureScript y Datomic. Enfocado en crear aplicaciones robustas y orientadas a datos para el sector salud.',
     'experience.highlight1':
@@ -216,10 +212,6 @@ export const ui = {
     'contributions.home.subtitle':
       'Construyendo y mejorando herramientas para desarrolladores a través del open source',
     'themeSwitcher.toggleTheme': 'Cambiar tema',
-    'email.membership.subject.membership': 'Solicitud de Membresía',
-    'email.membership.subject.federation': 'Solicitud de Federación',
-    'email.membership.subject.membership-and-federation':
-      'Solicitud de Membresía y Federación',
 
     'contributions.page.title': 'Contribuciones open source | Jon Ramos',
     'contributions.page.description':
@@ -227,7 +219,7 @@ export const ui = {
     'contributions.hero.title': 'Contribuciones open source',
     'contributions.hero.subtitle':
       'Construyendo mejores herramientas y experiencias para desarrolladores a través de contribuciones significativas a proyectos open source',
-    'contributions.stats.merged': 'Contribuciones Fusionadas',
+    'contributions.stats.merged': 'Contribuciones fusionadas',
     'contributions.stats.merged.desc':
       'Mejoras de código listas para producción',
     'contributions.stats.projects': 'Proyectos',
@@ -235,19 +227,19 @@ export const ui = {
       'Herramientas open source ampliamente utilizadas',
     'contributions.stats.technologies': 'Tecnologías',
     'contributions.section.projects': 'Proyectos',
-    'contributions.section.timeline': 'Línea de Tiempo de Contribuciones',
+    'contributions.section.timeline': 'Línea de tiempo de contribuciones',
     'contributions.section.subtitle':
       'Contribuyendo a {projects} proyectos con {contributions} contribuciones',
     'contributions.card.contributions': 'Contribución',
     'contributions.card.contributions_plural': 'Contribuciones',
     'contributions.card.more': 'más',
     'contributions.card.repository': 'Repositorio',
-    'contributions.card.website': 'Sitio Web',
-    'contributions.card.viewPR': 'Ver Pull Request',
+    'contributions.card.website': 'Sitio web',
+    'contributions.card.viewPR': 'Ver pull request',
     'contributions.timeline.viewPR': 'Ver PR →',
-    'contributions.home.viewAll': 'Ver Todas las Contribuciones',
+    'contributions.home.viewAll': 'Ver todas las contribuciones',
     'contributions.stats.contributions': 'Contribuciones',
-    'contributions.filter.all': 'Todos los Proyectos',
+    'contributions.filter.all': 'Todos los proyectos',
     'contributions.filter.search': 'Buscar contribuciones...',
     'contributions.card.showMore': 'Ver {count} más',
     'contributions.card.showLess': 'Ver menos',
@@ -274,13 +266,13 @@ export const ui = {
       'Benetako Clojure REPL bat da. Idatzi (help) eta sakatu Enter.',
     'nav.local': 'Negozioentzako webak',
     'nav.work': 'Softwarea',
-    'hero.viewWork': 'Lanak Ikusi',
+    'hero.viewWork': 'Lanak ikusi',
     'hero.contactMe': 'Kontaktatu',
     'hero.available': 'Proiektu berrietarako prest',
 
     'experience.title': 'Esperientzia',
     'experience.present': 'Orain',
-    'experience.role': 'Software Ingeniaria',
+    'experience.role': 'Software ingeniaria',
     'experience.ubikare_desc':
       'Naiha garatzen, Clojure, ClojureScript eta Datomic erabiliz soratutako osasun plataforma bat. Sektoreko datuetan oinarritutako aplikazioak garatzen ditugu.',
     'experience.highlight1':
@@ -339,10 +331,6 @@ export const ui = {
     'contributions.home.subtitle':
       'Garatzaileentzako tresnak eraikitzen eta hobetzen kode irekiaren bidez',
     'themeSwitcher.toggleTheme': 'Gaia aldatu',
-    'email.membership.subject.membership': 'Bazkidetza Eskaera',
-    'email.membership.subject.federation': 'Federazio Eskaera',
-    'email.membership.subject.membership-and-federation':
-      'Bazkidetza eta Federazio Eskaera',
 
     'contributions.page.title': 'Kode irekiko ekarpenak | Jon Ramos',
     'contributions.page.description':
@@ -350,7 +338,7 @@ export const ui = {
     'contributions.hero.title': 'Kode irekiko ekarpenak',
     'contributions.hero.subtitle':
       'Garatzaile-tresna eta esperientzia hobeak eraikitzen kode irekiko proiektuetara ekapen esanguratsuak eginez',
-    'contributions.stats.merged': 'Bateratutako Ekarpenak',
+    'contributions.stats.merged': 'Bateratutako ekarpenak',
     'contributions.stats.merged.desc':
       'Produkziora prest dauden kode-hobekuntzak',
     'contributions.stats.projects': 'Proiektuak',
@@ -358,7 +346,7 @@ export const ui = {
       'Erabili asko diren kode irekiko tresnak',
     'contributions.stats.technologies': 'Teknologiak',
     'contributions.section.projects': 'Proiektuak',
-    'contributions.section.timeline': 'Ekarpenen Denbora-lerroa',
+    'contributions.section.timeline': 'Ekarpenen denbora-lerroa',
     'contributions.section.subtitle':
       '{projects} proiekturi laguntzen {contributions} ekarpenekin',
     'contributions.card.contributions': 'Ekarpena',
@@ -366,11 +354,11 @@ export const ui = {
     'contributions.card.more': 'gehiago',
     'contributions.card.repository': 'Biltegia',
     'contributions.card.website': 'Webgunea',
-    'contributions.card.viewPR': 'Pull Request-a Ikusi',
+    'contributions.card.viewPR': 'Pull request-a ikusi',
     'contributions.timeline.viewPR': 'PR-a ikusi →',
-    'contributions.home.viewAll': 'Ekarpen Guztiak Ikusi',
+    'contributions.home.viewAll': 'Ekarpen guztiak ikusi',
     'contributions.stats.contributions': 'Ekarpenak',
-    'contributions.filter.all': 'Proiektu Guztiak',
+    'contributions.filter.all': 'Proiektu guztiak',
     'contributions.filter.search': 'Bilatu ekarpenak...',
     'contributions.card.showMore': 'Ikusi {count} gehiago',
     'contributions.card.showLess': 'Ikusi gutxiago',
