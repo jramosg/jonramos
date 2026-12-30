@@ -13,12 +13,16 @@ interface Props {
 }
 
 const { title, description, href, tags, demos } = Astro.props;
-// The visible address: just the host for sites, but owner/repo for
-// GitHub, where the bare host says nothing about the project.
+// The visible address: just the host for external sites, but keep the
+// pathname (without trailing slash) for GitHub repos and same-origin
+// jonramos.dev subprojects where the bare host says nothing about the work.
 const url = new URL(href);
 const host = url.hostname.replace(/^www\./, '');
+const pathname = url.pathname.replace(/\/$/, '');
 const address =
-  host === 'github.com' ? `${host}${url.pathname.replace(/\/$/, '')}` : host;
+  host === 'github.com' || host === 'jonramos.dev'
+    ? `${host}${pathname}`
+    : host;
 ---
 
 <article
@@ -35,14 +39,7 @@ const address =
   <div class="detail">
     <p class="description" itemprop="description">{description}</p>
     <p class="meta">
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="host u-link"
-      >
-        {address}
-      </a>
+      <span class="host">{address}</span>
       <span class="tags" itemprop="keywords">{tags.join(', ')}</span>
     </p>
     {demos && demos.length > 0 && <p class="demos">
@@ -107,6 +104,7 @@ const address =
 
   .host {
     font-weight: 650;
+    color: var(--ink-muted);
     overflow-wrap: anywhere;
   }
 

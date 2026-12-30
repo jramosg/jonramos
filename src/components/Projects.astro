@@ -5,66 +5,94 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const projects = [
+const projectGroups = [
   {
-    title: 'Naiha',
-    description: t('projects.naiha_desc'),
-    href: 'https://www.naiha.io/',
-    tags: ['Clojure', 'ClojureScript', 'Datomic'],
-  },
-  {
-    title: 'Laguntza Fisioterapia',
-    description: t('projects.laguntza_desc'),
-    href: 'https://laguntzafisioterapia.com/',
-    tags: ['Astro', 'GSAP', 'Typescript'],
-  },
-  {
-    title: 'Norwegian Singles',
-    description: t('projects.norwegian_singles_desc'),
-    href: 'https://norwegian-singles.app',
-    tags: ['Astro', 'React', 'Typescript'],
-  },
-  {
-    title: 'Besaide Mendizale Elkartea',
-    description: t('projects.besaide_desc'),
-    href: 'https://besaide.eus',
-    tags: ['Astro', 'Typescript', 'Keystatic'],
-  },
-  {
-    title: 'Polynomial Interpolation',
-    description: t('projects.newton_desc'),
-    href: 'https://jonramos.dev/newton-lagrange-interpolation-python/',
-    tags: ['Python', 'JavaScript', 'NumPy', 'SciPy'],
-  },
-  {
-    title: 'color-tools',
-    description: t('projects.colortools_desc'),
-    href: 'https://github.com/jramosg/color-tools',
-    tags: ['Clojure', 'ClojureScript', 'Library', 'Open Source'],
-    demos: [
+    id: 'projects-client-work',
+    heading: t('projects.group.client_work'),
+    projects: [
       {
-        label: 'color-tools.jonramos.dev',
-        href: 'https://color-tools.jonramos.dev/',
+        title: 'Naiha',
+        description: t('projects.naiha_desc'),
+        href: 'https://www.naiha.io/',
+        tags: ['Clojure', 'ClojureScript', 'Datomic'],
+      },
+      {
+        title: 'Laguntza Fisioterapia',
+        description: t('projects.laguntza_desc'),
+        href: 'https://laguntzafisioterapia.com/',
+        tags: ['Astro', 'GSAP', 'Typescript'],
+      },
+      {
+        title: 'Besaide Mendizale Elkartea',
+        description: t('projects.besaide_desc'),
+        href: 'https://besaide.eus',
+        tags: ['Astro', 'Typescript', 'Keystatic'],
       },
     ],
   },
   {
-    title: 'reagent-mui-nested-menu',
-    description: t('projects.jon_nested_menu_desc'),
-    href: 'https://github.com/jramosg/jon-nested-menu',
-    tags: ['ClojureScript', 'React', 'MUI', 'Library'],
-    demos: [
+    id: 'projects-apps-guides',
+    heading: t('projects.group.apps_guides'),
+    projects: [
       {
-        label: 'React',
-        href: 'https://jonramos.dev/demos/jon-nested-menu/react/',
+        title: 'Norwegian Singles',
+        description: t('projects.norwegian_singles_desc'),
+        href: 'https://norwegian-singles.app',
+        tags: ['Astro', 'React', 'Typescript'],
       },
       {
-        label: 'CLJS',
-        href: 'https://jonramos.dev/demos/jon-nested-menu/cljs/',
+        title: 'Polynomial Interpolation',
+        description: t('projects.newton_desc'),
+        href: 'https://jonramos.dev/newton-lagrange-interpolation-python/',
+        tags: ['Python', 'JavaScript', 'NumPy', 'SciPy'],
+      },
+    ],
+  },
+  {
+    id: 'projects-open-source',
+    heading: t('projects.group.open_source'),
+    projects: [
+      {
+        title: 'color-tools',
+        description: t('projects.colortools_desc'),
+        href: 'https://github.com/jramosg/color-tools',
+        tags: ['Clojure', 'ClojureScript', 'Library', 'Open Source'],
+        demos: [
+          {
+            label: 'color-tools.jonramos.dev',
+            href: 'https://color-tools.jonramos.dev/',
+          },
+        ],
+      },
+      {
+        title: 'reagent-mui-nested-menu',
+        description: t('projects.jon_nested_menu_desc'),
+        href: 'https://github.com/jramosg/jon-nested-menu',
+        tags: ['ClojureScript', 'React', 'MUI', 'Library'],
+        demos: [
+          {
+            label: 'React',
+            href: 'https://jonramos.dev/demos/jon-nested-menu/react/',
+          },
+          {
+            label: 'CLJS',
+            href: 'https://jonramos.dev/demos/jon-nested-menu/cljs/',
+          },
+        ],
       },
     ],
   },
 ];
+
+let position = 0;
+const groupedProjects = projectGroups.map((group) => ({
+  ...group,
+  projects: group.projects.map((project) => ({
+    ...project,
+    position: ++position,
+  })),
+}));
+const totalProjects = position;
 ---
 
 <section
@@ -80,28 +108,53 @@ const projects = [
         {t('projects.title')}
       </h2>
       <p class="sub">{t('projects.subtitle')}</p>
-      <meta itemprop="numberOfItems" content={String(projects.length)} />
+      <meta itemprop="numberOfItems" content={String(totalProjects)} />
     </header>
 
-    <ol class="list">
-      {projects.map((project, index) => <li
-        itemprop="itemListElement"
-        itemscope
-        itemtype="https://schema.org/ListItem"
-      >
-        <meta itemprop="position" content={String(index + 1)} />
-        <ProjectCard {...project} />
-      </li>)}
-    </ol>
+    <div class="groups">
+      {groupedProjects.map((group) => <div class="group">
+        <p id={group.id} class="group-heading">{group.heading}</p>
+        <ol class="list" aria-labelledby={group.id}>
+          {group.projects.map(({ position: itemPosition, ...project }) => <li
+            itemprop="itemListElement"
+            itemscope
+            itemtype="https://schema.org/ListItem"
+          >
+            <meta itemprop="position" content={String(itemPosition)} />
+            <ProjectCard {...project} />
+          </li>)}
+        </ol>
+      </div>)}
+    </div>
   </div>
 </section>
 
 <style>
+  .groups {
+    border-top: 2px solid var(--ink);
+  }
+
+  .group {
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .group + .group {
+    padding-top: clamp(2.25rem, 4.5vw, 3.25rem);
+  }
+
+  .group-heading {
+    margin: 0 0 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+  }
+
   .list {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 2px solid var(--ink);
   }
 
   .list > li {
