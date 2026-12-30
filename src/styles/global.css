@@ -30,12 +30,16 @@
   --ink-subtle: var(--txirimiri);
   --rule: rgba(16, 33, 46, 0.14);
   --rule-strong: rgba(16, 33, 46, 0.34);
+  --rule-control: rgba(16, 33, 46, 0.54);
   --wall: var(--kontxa);
   --wall-deep: var(--kontxa-deep);
   --on-wall: #f3f5f4;
   --on-wall-muted: #bccfdd;
+  --on-wall-subtle: #9bb9cd;
   --paint: var(--hondarra);
   --on-paint: var(--itsaso);
+  --accent-text: #7d5912;
+  --on-accent-solid: #ffffff;
   --line: var(--hondarra-deep); /* sand that holds up as a thin line on white */
   --focus: var(--kontxa);
   --link: #1f5a85;
@@ -170,8 +174,11 @@
   --ink-subtle: #8f9eaa;
   --rule: rgba(233, 238, 241, 0.13);
   --rule-strong: rgba(233, 238, 241, 0.3);
+  --rule-control: rgba(233, 238, 241, 0.45);
   --wall: #17405f;
   --wall-deep: #0f2c42;
+  --accent-text: var(--hondarra);
+  --on-accent-solid: var(--itsaso);
   --line: var(--hondarra);
   --focus: var(--hondarra);
   --link: #9cc7e6;
