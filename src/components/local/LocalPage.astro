@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '@/layouts/Layout.astro';
 import ContactForm from '@/components/ContactForm.astro';
+import FormStatus from '@/components/FormStatus.astro';
 import { localCopy, towns } from '@/data/localWeb';
 import { localAlternates, localPath } from '@/data/localSlugs';
 import { github, linkedin, location, mail } from '@/settings';
@@ -212,6 +213,7 @@ const faqLd = {
         data-loading={c.test.loading}
         data-invalid={c.test.invalid}
         data-busy={c.test.busy}
+        data-result-label={c.test.resultLabel}
         data-verdicts={JSON.stringify(c.test.verdicts)}
         data-message={c.test.message}
       >
@@ -229,7 +231,11 @@ const faqLd = {
           />
           <button type="submit" class="btn btn-paint">{c.test.button}</button>
         </div>
-        <p class="test-status" role="status" aria-live="polite" data-status></p>
+        <FormStatus
+          id="speed-test-status"
+          variant="inline"
+          class="test-status"
+        />
       </form>
     </div>
 
@@ -328,6 +334,8 @@ const faqLd = {
 </Layout>
 
 <script>
+  import { createFormStatus } from '@/utils/formStatus';
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Town names rotate under the headline. */
@@ -418,13 +426,20 @@ const faqLd = {
   if (test && result) {
     const field = test.querySelector<HTMLInputElement>('input')!;
     const button = test.querySelector<HTMLButtonElement>('button')!;
-    const status = test.querySelector<HTMLElement>('[data-status]')!;
+    const formStatus = createFormStatus(
+      test.querySelector<HTMLElement>('[data-form-status]'),
+    );
     const num = result.querySelector<HTMLElement>('[data-num]')!;
     const host = result.querySelector<HTMLElement>('[data-host]')!;
     const verdict = result.querySelector<HTMLElement>('[data-verdict]')!;
     const cta = result.querySelector<HTMLAnchorElement>('[data-cta]')!;
     const verdicts: string[] = JSON.parse(test.dataset.verdicts ?? '[]');
     let note = '';
+
+    field.addEventListener('input', () => {
+      formStatus.clearFieldError(field);
+      formStatus.clearErrors();
+    });
 
     const countTo = (target: number) => {
       if (reduce) {
@@ -442,9 +457,10 @@ const faqLd = {
 
     test.addEventListener('submit', async (e) => {
       e.preventDefault();
+      formStatus.clear();
       button.disabled = true;
       test.classList.add('is-busy');
-      status.textContent = test.dataset.loading ?? '';
+      formStatus.setStatus(test.dataset.loading ?? '', { tone: 'loading' });
       try {
         const res = await fetch('/api/speed', {
           method: 'POST',
@@ -453,28 +469,34 @@ const faqLd = {
         });
         const data = await res.json();
         if (!res.ok) {
-          status.textContent =
-            (data.error === 'invalid'
-              ? test.dataset.invalid
-              : test.dataset.busy) ?? '';
+          if (data.error === 'invalid') {
+            formStatus.setError(test.dataset.invalid ?? '', field);
+          } else {
+            formStatus.setError(test.dataset.busy ?? '');
+          }
           return;
         }
-        status.textContent = '';
-        host.textContent = data.host;
-        verdict.textContent =
+        const verdictText =
           verdicts[data.score < 50 ? 0 : data.score < 90 ? 1 : 2] ?? '';
+        const resultLabel = test.dataset.resultLabel ?? '';
+        host.textContent = data.host;
+        verdict.textContent = verdictText;
         note = (test.dataset.message ?? '')
           .replace('{url}', data.host)
           .replace('{score}', String(data.score));
         result.hidden = false;
         countTo(data.score);
+        formStatus.setStatus(
+          `${resultLabel}: ${data.host}, ${data.score}/100. ${verdictText}`.trim(),
+          { tone: 'success', srOnly: true },
+        );
         update();
         result.scrollIntoView({
           behavior: reduce ? 'auto' : 'smooth',
           block: 'center',
         });
       } catch {
-        status.textContent = test.dataset.busy ?? '';
+        formStatus.setError(test.dataset.busy ?? '');
       } finally {
         button.disabled = false;
         test.classList.remove('is-busy');
@@ -780,6 +802,14 @@ const faqLd = {
     border-color: var(--line);
   }
 
+  .test-row:has(input[aria-invalid='true']) {
+    border-color: #b42318;
+  }
+
+  :global([data-theme='dark']) .test-row:has(input[aria-invalid='true']) {
+    border-color: #f97066;
+  }
+
   .test-row .btn {
     border: 0;
     border-left: 3px solid var(--ink);
@@ -790,16 +820,14 @@ const faqLd = {
     cursor: progress;
   }
 
-  .test-status {
+  .test :global(.test-status) {
     position: relative;
     margin: 0.75rem 0 0;
     min-height: 1.5em;
-    font-weight: 600;
-    color: var(--ink-muted);
   }
 
   /* a sand line that keeps walking while Google measures */
-  .test.is-busy .test-status::after {
+  .test.is-busy :global(.test-status)::after {
     content: '';
     position: absolute;
     left: 0;

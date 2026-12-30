@@ -1,5 +1,6 @@
 ---
 import { useTranslations, getLangFromUrl } from '@/i18n/utils';
+import FormStatus from '@/components/FormStatus.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -52,53 +53,85 @@ const t = useTranslations(lang);
     <span class="btn-text">{t('contact.form.send')}</span>
   </button>
 
-  <div
-    class="form-status"
-    id="form-status"
-    role="status"
-    aria-live="polite"
-  ></div>
+  <FormStatus id="contact-form-status" />
 </form>
 
 <script>
-  import { actions } from 'astro:actions';
+  import { actions, isInputError } from 'astro:actions';
+  import { createFormStatus, type FieldElement } from '@/utils/formStatus';
 
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  const status = document.getElementById('form-status');
+  const form = document.getElementById(
+    'contact-form',
+  ) as HTMLFormElement | null;
 
   if (form) {
+    const formStatus = createFormStatus(
+      form.querySelector<HTMLElement>('[data-form-status]'),
+    );
+
+    form.addEventListener('input', (event) => {
+      const target = event.target;
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement
+      ) {
+        formStatus.clearFieldError(target);
+      }
+      formStatus.clear();
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = form.querySelector('.submit-btn');
-      const originalText = btn?.innerHTML;
+      const btn = form.querySelector<HTMLButtonElement>('.submit-btn');
+      const originalHTML = btn?.innerHTML;
       const { msgSending, msgSuccess, msgError } = form.dataset;
+      const sendingText = msgSending ?? 'Sending…';
+      const errorText = msgError ?? 'Error sending message.';
+      const successText = msgSuccess ?? 'Message sent!';
+
+      formStatus.clear();
 
       if (btn) {
-        btn.innerHTML = `<span class="loader"></span> ${msgSending}`;
-        (btn as HTMLButtonElement).disabled = true;
+        const loader = document.createElement('span');
+        loader.className = 'loader';
+        loader.setAttribute('aria-hidden', 'true');
+        btn.replaceChildren(loader, document.createTextNode(` ${sendingText}`));
+        btn.disabled = true;
       }
 
-      const formData = new FormData(form);
-      const { error } = await actions.submitContact(formData);
+      formStatus.setStatus(sendingText, { tone: 'loading' });
 
-      if (status) {
+      try {
+        const formData = new FormData(form);
+        const { error } = await actions.submitContact(formData);
+
         if (error) {
-          status.textContent = msgError ?? 'Error sending message.';
-          status.className = 'form-status error show';
+          const invalidFields: FieldElement[] = [];
+          if (isInputError(error)) {
+            for (const name of Object.keys(error.fields)) {
+              const field = form.elements.namedItem(name);
+              if (
+                field instanceof HTMLInputElement ||
+                field instanceof HTMLTextAreaElement ||
+                field instanceof HTMLSelectElement
+              ) {
+                invalidFields.push(field);
+              }
+            }
+          }
+          formStatus.setError(errorText, invalidFields);
         } else {
-          status.textContent = msgSuccess ?? 'Message sent!';
-          status.className = 'form-status success show';
+          formStatus.setStatus(successText, { tone: 'success' });
           form.reset();
         }
-
-        if (btn && originalText) {
-          btn.innerHTML = originalText;
-          (btn as HTMLButtonElement).disabled = false;
+      } catch {
+        formStatus.setError(errorText);
+      } finally {
+        if (btn && originalHTML !== undefined) {
+          btn.innerHTML = originalHTML;
+          btn.disabled = false;
         }
-
-        setTimeout(() => {
-          status.className = 'form-status';
-        }, 3000);
       }
     });
   }
@@ -145,6 +178,14 @@ const t = useTranslations(lang);
     resize: vertical;
   }
 
+  .form-input[aria-invalid='true'] {
+    border-color: #b42318;
+  }
+
+  :global([data-theme='dark']) .form-input[aria-invalid='true'] {
+    border-color: #f97066;
+  }
+
   .submit-btn {
     justify-self: start;
   }
@@ -152,29 +193,6 @@ const t = useTranslations(lang);
   .submit-btn:disabled {
     opacity: 0.6;
     cursor: progress;
-  }
-
-  .form-status {
-    display: none;
-    padding: 0.75rem 1rem;
-    font-weight: 600;
-    border-left: 4px solid;
-  }
-
-  .form-status.show {
-    display: block;
-  }
-
-  .form-status.success {
-    border-color: var(--link);
-    color: var(--ink);
-    background: var(--accent-soft);
-  }
-
-  .form-status.error {
-    border-color: #b42318;
-    color: var(--ink);
-    background: rgba(180, 35, 24, 0.08);
   }
 
   :global(.loader) {
