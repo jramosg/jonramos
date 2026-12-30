@@ -4,6 +4,6 @@ allowBuilds:
   sharp: true
 
 # Patch high-severity advisories (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr) in
-# transitive domutils (<4.1.0) until svgo/html-to-text upgrade css-select/htmlparser2.
+# transitive domutils until upstream css-select and htmlparser2 update their ranges.
 overrides:
   domutils: '>=4.1.0'
