@@ -1101,182 +1101,272 @@ const projectLogos: Record<string, any> = {
 </style>
 
 <script>
+  interface IndexedContributionItem {
+    element: HTMLElement;
+    searchText: string;
+  }
+
+  interface IndexedProjectCard {
+    element: HTMLElement;
+    project: string | null;
+    showMoreBtn: HTMLElement | null;
+    contributions: IndexedContributionItem[];
+  }
+
+  interface IndexedTimelineItem {
+    element: HTMLElement;
+    project: string;
+    title: string;
+  }
+
+  const SEARCH_DEBOUNCE_MS = 150;
+  let contributionsAbortController: AbortController | null = null;
+  let searchDebounceTimer: number | undefined;
+
+  function clearPendingSearchTimer() {
+    if (searchDebounceTimer !== undefined) {
+      window.clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = undefined;
+    }
+  }
+
   function initContributions() {
+    contributionsAbortController?.abort();
+    contributionsAbortController = null;
+    clearPendingSearchTimer();
+
     const searchInput = document.getElementById(
       'contribution-search',
-    ) as HTMLInputElement;
+    ) as HTMLInputElement | null;
+    if (!searchInput) return;
+
+    contributionsAbortController = new AbortController();
+    const { signal } = contributionsAbortController;
+
     const projectSelect = document.getElementById('project-select');
     const selectTrigger = projectSelect?.querySelector(
       '.select-trigger',
-    ) as HTMLButtonElement;
+    ) as HTMLButtonElement | null;
     const selectOptions = projectSelect?.querySelectorAll('.select-option');
     const selectedText = document.getElementById('selected-project-text');
 
-    const projectCards = document.querySelectorAll('.project-card');
-    const showMoreBtns = document.querySelectorAll('.show-more-btn');
-    const timelineItems = document.querySelectorAll('.timeline-item');
+    const indexedProjectCards: IndexedProjectCard[] = Array.from(
+      document.querySelectorAll<HTMLElement>('.project-card'),
+    ).map((card) => ({
+      element: card,
+      project: card.getAttribute('data-project'),
+      showMoreBtn: card.querySelector<HTMLElement>('.show-more-btn'),
+      contributions: Array.from(
+        card.querySelectorAll<HTMLElement>('.contribution-item'),
+      ).map((item) => ({
+        element: item,
+        searchText: (item.getAttribute('data-search-text') || '').toLowerCase(),
+      })),
+    }));
+
+    const indexedTimelineItems: IndexedTimelineItem[] = Array.from(
+      document.querySelectorAll<HTMLElement>('.timeline-item'),
+    ).map((item) => ({
+      element: item,
+      project: item.getAttribute('data-project') || '',
+      title:
+        item.querySelector('.timeline-title')?.textContent?.toLowerCase() || '',
+    }));
 
     let currentProject = 'all';
 
     // Custom Select Logic
-    selectTrigger?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = projectSelect?.classList.toggle('open');
-      selectTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
+    selectTrigger?.addEventListener(
+      'click',
+      (e) => {
+        e.stopPropagation();
+        const isOpen = projectSelect?.classList.toggle('open');
+        selectTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      },
+      { signal },
+    );
 
-    document.addEventListener('click', () => {
-      projectSelect?.classList.remove('open');
-      selectTrigger?.setAttribute('aria-expanded', 'false');
-    });
-
-    // Open with ArrowDown from the trigger, focusing the first option.
-    selectTrigger?.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        projectSelect?.classList.add('open');
-        selectTrigger.setAttribute('aria-expanded', 'true');
-        (selectOptions?.[0] as HTMLElement | undefined)?.focus();
-      }
-    });
-
-    selectOptions?.forEach((option, index) => {
-      option.addEventListener('click', () => {
-        const value = option.getAttribute('data-value') || 'all';
-        currentProject = value;
-
-        // Update UI
-        selectOptions.forEach((opt) => {
-          opt.classList.remove('selected');
-          opt.setAttribute('aria-selected', 'false');
-        });
-        option.classList.add('selected');
-        option.setAttribute('aria-selected', 'true');
-        if (selectedText) selectedText.textContent = option.textContent;
-
+    document.addEventListener(
+      'click',
+      () => {
         projectSelect?.classList.remove('open');
         selectTrigger?.setAttribute('aria-expanded', 'false');
+      },
+      { signal },
+    );
 
-        updateFilters();
-      });
+    // Open with ArrowDown from the trigger, focusing the first option.
+    selectTrigger?.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          projectSelect?.classList.add('open');
+          selectTrigger.setAttribute('aria-expanded', 'true');
+          (selectOptions?.[0] as HTMLElement | undefined)?.focus();
+        }
+      },
+      { signal },
+    );
 
-      option.addEventListener('keydown', (e) => {
-        const ke = e as KeyboardEvent;
-        if (ke.key === 'Enter' || ke.key === ' ') {
-          ke.preventDefault();
-          (option as HTMLElement).click();
-          selectTrigger?.focus();
-        } else if (ke.key === 'ArrowDown') {
-          ke.preventDefault();
-          (selectOptions[index + 1] as HTMLElement | undefined)?.focus();
-        } else if (ke.key === 'ArrowUp') {
-          ke.preventDefault();
-          (selectOptions[index - 1] as HTMLElement | undefined)?.focus();
-        } else if (ke.key === 'Escape') {
+    selectOptions?.forEach((option, index) => {
+      option.addEventListener(
+        'click',
+        () => {
+          const value = option.getAttribute('data-value') || 'all';
+          currentProject = value;
+
+          // Update UI
+          selectOptions.forEach((opt) => {
+            opt.classList.remove('selected');
+            opt.setAttribute('aria-selected', 'false');
+          });
+          option.classList.add('selected');
+          option.setAttribute('aria-selected', 'true');
+          if (selectedText) selectedText.textContent = option.textContent;
+
           projectSelect?.classList.remove('open');
           selectTrigger?.setAttribute('aria-expanded', 'false');
-          selectTrigger?.focus();
-        }
-      });
+
+          clearPendingSearchTimer();
+          updateFilters();
+        },
+        { signal },
+      );
+
+      option.addEventListener(
+        'keydown',
+        (e) => {
+          const ke = e as KeyboardEvent;
+          if (ke.key === 'Enter' || ke.key === ' ') {
+            ke.preventDefault();
+            (option as HTMLElement).click();
+            selectTrigger?.focus();
+          } else if (ke.key === 'ArrowDown') {
+            ke.preventDefault();
+            (selectOptions[index + 1] as HTMLElement | undefined)?.focus();
+          } else if (ke.key === 'ArrowUp') {
+            ke.preventDefault();
+            (selectOptions[index - 1] as HTMLElement | undefined)?.focus();
+          } else if (ke.key === 'Escape') {
+            projectSelect?.classList.remove('open');
+            selectTrigger?.setAttribute('aria-expanded', 'false');
+            selectTrigger?.focus();
+          }
+        },
+        { signal },
+      );
     });
 
     function updateFilters() {
       const searchTerm = searchInput?.value.toLowerCase() || '';
       const selectedProject = currentProject;
 
-      projectCards.forEach((card) => {
-        const project = card.getAttribute('data-project');
-        const contributions = card.querySelectorAll('.contribution-item');
-        const showMoreBtn = card.querySelector('.show-more-btn') as HTMLElement;
-
-        let hasVisibleContributions = false;
-        let visibleCount = 0;
-        const isExpanded =
-          showMoreBtn?.getAttribute('data-expanded') === 'true';
-
-        contributions.forEach((item) => {
-          const searchText = item.getAttribute('data-search-text') || '';
-          const matchesSearch = searchText.includes(searchTerm);
+      indexedProjectCards.forEach(
+        ({ element: card, project, showMoreBtn, contributions }) => {
+          let hasVisibleContributions = false;
+          let visibleCount = 0;
+          const isExpanded =
+            showMoreBtn?.getAttribute('data-expanded') === 'true';
           const matchesProject =
             selectedProject === 'all' || project === selectedProject;
 
-          if (matchesSearch && matchesProject) {
-            item.classList.remove('hidden-contribution');
-            hasVisibleContributions = true;
-            visibleCount++;
+          contributions.forEach(({ element: item, searchText }) => {
+            const matchesSearch = searchText.includes(searchTerm);
 
-            if (
-              !isExpanded &&
-              visibleCount > 5 &&
-              searchTerm === '' &&
-              selectedProject === 'all'
-            ) {
+            if (matchesSearch && matchesProject) {
+              item.classList.remove('hidden-contribution');
+              hasVisibleContributions = true;
+              visibleCount++;
+
+              if (
+                !isExpanded &&
+                visibleCount > 5 &&
+                searchTerm === '' &&
+                selectedProject === 'all'
+              ) {
+                item.classList.add('hidden-contribution');
+              }
+            } else {
               item.classList.add('hidden-contribution');
             }
-          } else {
-            item.classList.add('hidden-contribution');
-          }
-        });
+          });
 
-        if (hasVisibleContributions) {
-          (card as HTMLElement).style.display = 'block';
-          if (showMoreBtn) {
-            // Hide show more button if we are filtering
-            if (searchTerm !== '' || selectedProject !== 'all') {
-              showMoreBtn.style.display = 'none';
-            } else {
-              showMoreBtn.style.display = 'block';
+          if (hasVisibleContributions) {
+            card.style.display = 'block';
+            if (showMoreBtn) {
+              // Hide show more button if we are filtering
+              if (searchTerm !== '' || selectedProject !== 'all') {
+                showMoreBtn.style.display = 'none';
+              } else {
+                showMoreBtn.style.display = 'block';
+              }
             }
+          } else {
+            card.style.display = 'none';
           }
-        } else {
-          (card as HTMLElement).style.display = 'none';
-        }
-      });
+        },
+      );
 
       // Filter timeline items too
-      timelineItems.forEach((item) => {
-        const title =
-          item.querySelector('.timeline-title')?.textContent?.toLowerCase() ||
-          '';
-        const project = item.getAttribute('data-project') || '';
-
+      indexedTimelineItems.forEach(({ element: item, project, title }) => {
         const matchesSearch = title.includes(searchTerm);
         const matchesProject =
           selectedProject === 'all' || project === selectedProject;
 
         if (matchesSearch && matchesProject) {
-          (item as HTMLElement).style.display = 'block';
+          item.style.display = 'block';
         } else {
-          (item as HTMLElement).style.display = 'none';
+          item.style.display = 'none';
         }
       });
     }
 
-    searchInput?.addEventListener('input', updateFilters);
+    searchInput.addEventListener(
+      'input',
+      () => {
+        clearPendingSearchTimer();
+        searchDebounceTimer = window.setTimeout(() => {
+          searchDebounceTimer = undefined;
+          updateFilters();
+        }, SEARCH_DEBOUNCE_MS);
+      },
+      { signal },
+    );
 
-    showMoreBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const card = btn.closest('.project-card');
-        const list = card?.querySelector('[data-contributions-list]');
-        const items = list?.querySelectorAll('.contribution-item');
-        const isExpanded = btn.getAttribute('data-expanded') === 'true';
+    indexedProjectCards.forEach(
+      ({ element: card, showMoreBtn, contributions }) => {
+        if (!showMoreBtn) return;
 
-        if (isExpanded) {
-          items?.forEach((item, index) => {
-            if (index >= 5) item.classList.add('hidden-contribution');
-          });
-          btn.textContent = btn.getAttribute('data-show-more-text');
-          btn.setAttribute('data-expanded', 'false');
-          card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          items?.forEach((item) =>
-            item.classList.remove('hidden-contribution'),
-          );
-          btn.textContent = btn.getAttribute('data-show-less-text');
-          btn.setAttribute('data-expanded', 'true');
-        }
-      });
-    });
+        showMoreBtn.addEventListener(
+          'click',
+          () => {
+            const isExpanded =
+              showMoreBtn.getAttribute('data-expanded') === 'true';
+
+            if (isExpanded) {
+              contributions.forEach(({ element: item }, index) => {
+                if (index >= 5) item.classList.add('hidden-contribution');
+              });
+              showMoreBtn.textContent = showMoreBtn.getAttribute(
+                'data-show-more-text',
+              );
+              showMoreBtn.setAttribute('data-expanded', 'false');
+              card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              contributions.forEach(({ element: item }) =>
+                item.classList.remove('hidden-contribution'),
+              );
+              showMoreBtn.textContent = showMoreBtn.getAttribute(
+                'data-show-less-text',
+              );
+              showMoreBtn.setAttribute('data-expanded', 'true');
+            }
+          },
+          { signal },
+        );
+      },
+    );
   }
 
   // Initialize on page load and after swaps
