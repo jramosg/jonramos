@@ -253,14 +253,6 @@ const t = useTranslations(lang);
 
   function applyTheme(name: string): Value {
     setTheme(name);
-    const dark = name === 'dark';
-    for (const id of [
-      'theme-toggle-checkbox',
-      'theme-toggle-mobile-checkbox',
-    ]) {
-      const cb = document.getElementById(id) as HTMLInputElement | null;
-      if (cb) cb.checked = dark;
-    }
     return new Kw(name);
   }
 
