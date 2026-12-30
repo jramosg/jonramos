@@ -32,9 +32,23 @@ export async function sendContactEmail(data: {
       text: plainText,
     });
 
-    return { success: true, data: result };
+    if (result.error) {
+      logger.error(
+        {
+          resendErrorName: result.error.name,
+          resendErrorMessage: result.error.message,
+        },
+        'Resend API error while sending contact email',
+      );
+      return {
+        success: false,
+        error: result.error.message,
+      };
+    }
+
+    return { success: true, data: result.data };
   } catch (error) {
-    logger.error('Error sending contact email: ' + error);
+    logger.error({ err: error }, 'Error sending contact email');
     return {
       success: false,
       error: error instanceof Error ? error.message : 'Unknown error occurred',

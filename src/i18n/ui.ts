@@ -87,6 +87,14 @@ export const ui = {
     'contact.form.sending': 'Sending...',
     'contact.form.success': 'Message sent successfully!',
     'contact.form.error': 'Error sending message. Please try again.',
+    'contact.form.errorFallback': 'You can try again or email me directly at',
+    'contact.form.rateLimitError':
+      'Too many attempts. Please wait a few minutes or email me directly.',
+    'contact.form.validationError':
+      'Please check the highlighted fields and try again.',
+    'contact.form.validation.name': 'Please enter your name.',
+    'contact.form.validation.email': 'Please enter a valid email address.',
+    'contact.form.validation.message': 'Please write a message.',
 
     'footer.rights': 'All rights reserved.',
     'footer.backToTop': 'Back to top',
@@ -209,6 +217,16 @@ export const ui = {
     'contact.form.success': '¡Mensaje enviado correctamente!',
     'contact.form.error':
       'Error al enviar el mensaje. Por favor, inténtalo de nuevo.',
+    'contact.form.errorFallback':
+      'Puedes intentarlo de nuevo o escribirme directamente a',
+    'contact.form.rateLimitError':
+      'Demasiados intentos. Espera unos minutos o escríbeme directamente.',
+    'contact.form.validationError':
+      'Por favor, revisa los campos marcados e inténtalo de nuevo.',
+    'contact.form.validation.name': 'Por favor, introduce tu nombre.',
+    'contact.form.validation.email':
+      'Por favor, introduce un correo electrónico válido.',
+    'contact.form.validation.message': 'Por favor, escribe un mensaje.',
 
     'footer.rights': 'Todos los derechos reservados.',
     'footer.backToTop': 'Volver arriba',
@@ -332,6 +350,16 @@ export const ui = {
     'contact.form.sending': 'Bidaltzen...',
     'contact.form.success': 'Mezua ondo bidali da!',
     'contact.form.error': 'Errorea mezua bidaltzean. Saiatu berriro.',
+    'contact.form.errorFallback':
+      'Berriro saia zaitezke edo zuzenean idatzi hona:',
+    'contact.form.rateLimitError':
+      'Saiakera gehiegi. Itxaron minutu batzuk edo idatzi zuzenean.',
+    'contact.form.validationError':
+      'Mesedez, berrikusi markatutako eremuak eta saiatu berriro.',
+    'contact.form.validation.name': 'Mesedez, idatzi zure izena.',
+    'contact.form.validation.email':
+      'Mesedez, idatzi baliozko email helbide bat.',
+    'contact.form.validation.message': 'Mesedez, idatzi mezu bat.',
 
     'footer.rights': 'Eskubide guztiak erreserbatuta.',
     'footer.backToTop': 'Gora itzuli',
