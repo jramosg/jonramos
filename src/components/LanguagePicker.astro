@@ -3,6 +3,12 @@ import { languages } from '@/i18n/ui';
 import { getLangFromUrl, getLangPath } from '@/i18n/utils';
 import { localAlternates, localSlugs } from '@/data/localSlugs';
 
+interface Props {
+  fallbackToHome?: boolean;
+}
+
+const { fallbackToHome = false } = Astro.props;
+
 const lang = getLangFromUrl(Astro.url);
 const currentUrl = Astro.url;
 
@@ -11,9 +17,11 @@ const currentUrl = Astro.url;
 const slug = currentUrl.pathname.split('/')[2] ?? '';
 const onLocalPage = Object.values(localSlugs).includes(slug);
 const hrefFor = (code: string) =>
-  onLocalPage
-    ? localAlternates[code as keyof typeof localAlternates]
-    : getLangPath(currentUrl, code);
+  fallbackToHome
+    ? `/${code}`
+    : onLocalPage
+      ? localAlternates[code as keyof typeof localAlternates]
+      : getLangPath(currentUrl, code);
 ---
 
 <div class="language-picker">

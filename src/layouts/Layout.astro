@@ -9,7 +9,7 @@ type Props = ComponentProps<typeof BaseLayout>;
 
 <BaseLayout {...Astro.props}>
   <slot name="head" slot="head" />
-  <Navbar />
+  <Navbar fallbackToHome={Astro.props.noindex} />
   <main id="main-content" tabindex="-1">
     <slot />
   </main>
