@@ -3,6 +3,12 @@
  * Grouped by project for professional presentation
  */
 
+import type { ImageMetadata } from 'astro';
+import cljKondoLogo from '@/assets/clj-kondo.png';
+import calvaLogo from '@/assets/calva.png';
+import kitLogo from '@/assets/kit.png';
+import logseqLogo from '@/assets/logseq.png';
+
 export type ContributionTier = 'featured' | 'notable' | 'minor';
 
 export interface Contribution {
@@ -20,7 +26,7 @@ export interface Project {
   description: string;
   repository: string;
   website?: string;
-  logo?: string;
+  logo?: ImageMetadata;
   technology: string[];
   contributions: Contribution[];
   stats?: {
@@ -36,7 +42,7 @@ export const projects: Project[] = [
       'A static analyzer and linter for Clojure code that sparks joy',
     repository: 'https://github.com/clj-kondo/clj-kondo',
     website: 'https://github.com/clj-kondo/clj-kondo',
-    logo: '/src/assets/clj-kondo.svg',
+    logo: cljKondoLogo,
     technology: ['Clojure', 'Static Analysis', 'Linting'],
     stats: {
       category: 'Developer Tools',
@@ -647,7 +653,7 @@ export const projects: Project[] = [
     description: 'Clojure & ClojureScript Interactive Programming for VS Code',
     repository: 'https://github.com/BetterThanTomorrow/calva',
     website: 'https://calva.io',
-    logo: '/src/assets/calva.png',
+    logo: calvaLogo,
     technology: ['TypeScript', 'VS Code Extension', 'Developer Tools'],
     stats: {
       category: 'Developer Tools',
@@ -1431,7 +1437,7 @@ export const projects: Project[] = [
       'A lightweight, modular framework for building scalable Clojure web applications. Contributions span the main framework, the modules registry, and the documentation site.',
     repository: 'https://github.com/kit-clj/kit',
     website: 'https://kit-clj.github.io/',
-    logo: '/src/assets/kit.png',
+    logo: kitLogo,
     technology: ['Clojure', 'ClojureScript', 'Web Framework', 'Reagent'],
     stats: {
       category: 'Web Framework',
@@ -1518,7 +1524,7 @@ export const projects: Project[] = [
       'A privacy-first, open-source knowledge base that works on top of local plain-text Markdown and Org-mode files',
     repository: 'https://github.com/logseq/logseq',
     website: 'https://logseq.com',
-    logo: '/src/assets/logseq.png',
+    logo: logseqLogo,
     technology: ['ClojureScript', 'React', 'Electron', 'Knowledge Management'],
     stats: {
       category: 'Productivity',

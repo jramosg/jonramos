@@ -7,22 +7,10 @@ import {
 } from '@/data/contributions';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
-import cljKondoLogo from '@/assets/clj-kondo.png';
-import calvaLogo from '@/assets/calva.png';
-import logseqLogo from '@/assets/logseq.png';
-import kitLogo from '@/assets/kit.png';
-
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const stats = getContributionStats();
-
-const projectLogos: Record<string, any> = {
-  'clj-kondo': cljKondoLogo,
-  Calva: calvaLogo,
-  Logseq: logseqLogo,
-  Kit: kitLogo,
-};
 ---
 
 <section
@@ -59,9 +47,9 @@ const projectLogos: Record<string, any> = {
           featured.length > 0 ? featured.slice(0, 3) : notable.slice(0, 3);
         return <li class="project">
           <div class="project-name">
-            {projectLogos[project.name] && (
+            {project.logo && (
               <Image
-                src={projectLogos[project.name]}
+                src={project.logo}
                 alt=""
                 class="logo"
                 width={40}
