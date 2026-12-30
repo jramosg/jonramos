@@ -63,7 +63,7 @@ docker build -t jonramos:latest .
 docker compose up -d
 ```
 
-Logs land in `./logs` (override with `LOG_DIR`): `info.log`, `warn.log`, `error.log`. Stop with `docker compose down`.
+Structured JSON logs go to container `stdout` with Docker `json-file` rotation (`docker compose logs`). Stop with `docker compose down`.
 
 ## Brand images
 
