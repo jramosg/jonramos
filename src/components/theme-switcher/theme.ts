@@ -9,7 +9,12 @@ function isAbortedViewTransitionError(error: unknown) {
 }
 
 export function getStoredTheme() {
-  const localStorageTheme = localStorage.getItem('theme');
+  let localStorageTheme: string | null = null;
+  try {
+    localStorageTheme = localStorage.getItem('theme');
+  } catch {
+    // Fall back to OS preference / light when storage is unavailable.
+  }
   // Whitewash (light) is the default ground. Honour a stored choice,
   // then a dark OS preference.
   return (
@@ -20,18 +25,34 @@ export function getStoredTheme() {
   );
 }
 
+function syncThemeCheckboxes(theme: string) {
+  const isDark = theme === 'dark';
+  document
+    .querySelectorAll<HTMLInputElement>('.theme-toggle input[type="checkbox"]')
+    .forEach((checkbox) => {
+      checkbox.checked = isDark;
+    });
+}
+
 export function setTheme(
   theme: Theme = null,
   options: { transition?: boolean } = { transition: true },
 ) {
   const applyTheme = () => {
     if (theme) {
-      localStorage.setItem('theme', theme);
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {
+        // Ignore storage errors in restricted environments.
+      }
     }
     const doc = document.firstElementChild;
-    theme = theme ?? getStoredTheme();
-    if (theme && doc) {
-      doc.setAttribute('data-theme', theme);
+    const nextTheme = theme ?? getStoredTheme();
+    if (nextTheme && doc) {
+      doc.setAttribute('data-theme', nextTheme);
+    }
+    if (nextTheme) {
+      syncThemeCheckboxes(nextTheme);
     }
   };
 
