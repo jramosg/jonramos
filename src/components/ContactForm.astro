@@ -1,5 +1,17 @@
 ---
+import {
+  INQUIRY_TYPES,
+  type InquiryType,
+  type SourcePage,
+} from '@/data/contact';
 import { useTranslations, getLangFromUrl } from '@/i18n/utils';
+
+interface Props {
+  defaultInquiryType?: InquiryType;
+  sourcePage?: SourcePage;
+}
+
+const { defaultInquiryType = 'general', sourcePage = 'home' } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -13,28 +25,55 @@ const t = useTranslations(lang);
   data-msg-error={t('contact.form.error')}
 >
   <input type="hidden" name="language" value={lang} />
-  <div class="form-group">
-    <label for="name">{t('contact.form.name')}</label>
-    <input
-      type="text"
-      id="name"
-      name="name"
-      required
-      autocomplete="name"
-      class="form-input"
-    />
-  </div>
+  <input type="hidden" name="sourcePage" value={sourcePage} />
 
   <div class="form-group">
-    <label for="email">{t('contact.form.email')}</label>
-    <input
-      type="email"
-      id="email"
-      name="email"
+    <label for="inquiryType">{t('contact.form.inquiryType')}</label>
+    <select
+      id="inquiryType"
+      name="inquiryType"
       required
-      autocomplete="email"
-      class="form-input"
-    />
+      aria-describedby="inquiry-type-hint"
+      class="form-input form-select"
+    >
+      {INQUIRY_TYPES.map((type) => <option
+        value={type}
+        selected={type === defaultInquiryType}
+      >
+        {t(`contact.form.inquiry.${type}`)}
+      </option>)}
+    </select>
+    <p id="inquiry-type-hint" class="form-hint">
+      {t('contact.form.inquiryHint')}
+    </p>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="name">{t('contact.form.name')}</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        required
+        autocomplete="name"
+        placeholder={t('contact.form.namePlaceholder')}
+        class="form-input"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="email">{t('contact.form.email')}</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder={t('contact.form.emailPlaceholder')}
+        class="form-input"
+      />
+    </div>
   </div>
 
   <div class="form-group">
@@ -44,6 +83,7 @@ const t = useTranslations(lang);
       name="message"
       rows="4"
       required
+      placeholder={t('contact.form.messagePlaceholder')}
       class="form-input textarea"
     ></textarea>
   </div>
@@ -107,7 +147,13 @@ const t = useTranslations(lang);
 <style>
   .contact-form {
     display: grid;
-    gap: 1.25rem;
+    gap: 1.15rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
 
   .form-group {
@@ -116,19 +162,29 @@ const t = useTranslations(lang);
   }
 
   label {
-    font-weight: 600;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--ink);
   }
 
   .form-input {
     width: 100%;
-    padding: 0.8rem 0.9rem;
+    padding: 0.75rem 0.9rem;
     font: inherit;
     color: var(--ink);
     background: var(--ground-raised);
     border: 2px solid var(--rule-strong);
     border-radius: 2px;
-    transition: border-color 160ms var(--ease);
+    transition:
+      border-color 160ms var(--ease),
+      box-shadow 160ms var(--ease);
+  }
+
+  .form-select {
+    font-weight: 600;
+    cursor: pointer;
   }
 
   .form-input:hover {
@@ -138,15 +194,25 @@ const t = useTranslations(lang);
   .form-input:focus {
     outline: none;
     border-color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .form-hint {
+    margin: 0.15rem 0 0;
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    color: var(--ink-subtle);
   }
 
   .textarea {
-    min-height: 9rem;
+    min-height: 8.5rem;
     resize: vertical;
   }
 
   .submit-btn {
     justify-self: start;
+    border-color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
   }
 
   .submit-btn:disabled {
@@ -189,6 +255,12 @@ const t = useTranslations(lang);
   @keyframes spin {
     to {
       transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .form-row {
+      grid-template-columns: 1fr;
     }
   }
 </style>

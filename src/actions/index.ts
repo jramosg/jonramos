@@ -1,5 +1,6 @@
 import { defineAction, ActionError } from 'astro:actions';
 import { z } from 'astro/zod';
+import { INQUIRY_TYPES, SOURCE_PAGES } from '@/data/contact';
 import { sendContactEmail } from '@/service/emailService';
 
 export const server = {
@@ -10,6 +11,8 @@ export const server = {
       email: z.email('Invalid email'),
       message: z.string().min(1, 'Message is required'),
       language: z.enum(['es', 'eu', 'en']).default('en'),
+      inquiryType: z.enum(INQUIRY_TYPES).default('general'),
+      sourcePage: z.enum(SOURCE_PAGES).default('unknown'),
     }),
     handler: async (input) => {
       const emailResult = await sendContactEmail(input);

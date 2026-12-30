@@ -220,7 +220,7 @@ export const localCopy: Record<Langs, LocalCopy> = {
     faq: [
       {
         q: '¿Cuánto cuesta una página web?',
-        a: 'Depende de lo que tenga que hacer la web. Si solo presenta tu negocio (quién eres, qué ofreces, dónde estás y cómo contactar), es más sencilla y más barata. Si además tiene que vender, coger reservas o guardar datos de clientes, lleva más trabajo detrás y cuesta más. La primera conversación es gratis y después te doy un precio cerrado.',
+        a: 'Una web estándar para presentar tu negocio (quién eres, qué ofreces, dónde estás y cómo contactar, en euskera y castellano) parte desde 900 €. Si necesitas funciones a medida como reservas, tienda online o un panel de gestión avanzado, los proyectos suelen partir desde 1.800 €. La primera conversación es gratis y después te doy un precio cerrado.',
       },
       {
         q: '¿Cuánto se tarda en hacerla?',
@@ -364,7 +364,7 @@ export const localCopy: Record<Langs, LocalCopy> = {
     faq: [
       {
         q: 'Zenbat balio du web orri batek?',
-        a: 'Webak egin behar duenaren araberakoa da. Zure negozioa aurkeztu besterik egiten ez badu (nor zaren, zer eskaintzen duzun, non zauden eta nola jarri harremanetan), errazagoa eta merkeagoa da. Saldu, erreserbak hartu edo bezeroen datuak gorde behar baditu, lan gehiago du atzean eta gehiago balio du. Lehen elkarrizketa doakoa da, eta ondoren prezio itxia emango dizut.',
+        a: 'Zure negozioa aurkezteko web estandar bat (nor zaren, zer eskaintzen duzun, non zauden eta nola jarri harremanetan, euskaraz eta gaztelaniaz) 900 €-tik aurrera hasten da. Neurrira egindako funtzioak behar badituzu (erreserbak, online denda edo kudeaketa-panel aurreratua), proiektuak 1.800 €-tik aurrera hasten dira normalean. Lehen elkarrizketa doakoa da, eta ondoren prezio itxia emango dizut.',
       },
       {
         q: 'Zenbat denbora behar da?',
@@ -507,7 +507,7 @@ export const localCopy: Record<Langs, LocalCopy> = {
     faq: [
       {
         q: 'How much does a website cost?',
-        a: 'It depends on what the website has to do. If it only presents your business (who you are, what you offer, where you are and how to get in touch), it is simpler and cheaper. If it also has to sell, take bookings or store customer details, there is more work behind it and it costs more. The first conversation is free, and after it I give you a fixed price.',
+        a: 'A standard website to present your business (who you are, what you offer, where you are and how to get in touch, in Basque and Spanish) starts from €900. If you need custom features such as bookings, an online shop or a custom management panel, builds typically start from €1,800. The first conversation is free, and after it I give you a fixed price.',
       },
       {
         q: 'How long does it take?',
