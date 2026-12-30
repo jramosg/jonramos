@@ -339,6 +339,10 @@ img {
 }
 
 /* buttons sitting on a blue wall (add .on-wall to the section) */
+.on-wall {
+  --focus: var(--paint);
+}
+
 .btn-on-wall {
   background: transparent;
   color: var(--on-wall);

@@ -32,7 +32,7 @@ const socials = [
 ];
 ---
 
-<footer class="footer" role="contentinfo">
+<footer class="footer on-wall" role="contentinfo">
   <div class="container">
     <p class="big" aria-hidden="true">Jon Ramos</p>
     <nav class="site-links" aria-label={t('footer.siteLinks')}>
@@ -65,7 +65,7 @@ const socials = [
     color: var(--on-wall);
     padding: clamp(3rem, 6vw, 5rem) 0 2rem;
     border-top: 10px solid var(--paint);
-    overflow: hidden;
+    overflow-x: clip;
   }
 
   .big {
