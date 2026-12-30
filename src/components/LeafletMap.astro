@@ -136,6 +136,11 @@ const {
     background: var(--color-card-bg);
   }
 
+  .map-container:has(.leaflet-map:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
   .leaflet-map {
     display: block;
     height: 100%;

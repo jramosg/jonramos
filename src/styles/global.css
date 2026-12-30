@@ -38,6 +38,7 @@
   --on-paint: var(--itsaso);
   --line: var(--hondarra-deep); /* sand that holds up as a thin line on white */
   --focus: var(--kontxa);
+  --focus-on-wall: var(--hondarra);
   --link: #1f5a85;
   --code-bg: #0c1b27;
   --code-ink: #e2eaf0;
@@ -196,6 +197,7 @@ html {
   background: var(--ground);
   color: var(--ink);
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 1rem);
   scrollbar-gutter: stable;
   -webkit-font-smoothing: antialiased;
   text-size-adjust: 100%;
@@ -339,6 +341,10 @@ img {
 }
 
 /* buttons sitting on a blue wall (add .on-wall to the section) */
+.on-wall {
+  --focus: var(--focus-on-wall);
+}
+
 .btn-on-wall {
   background: transparent;
   color: var(--on-wall);
