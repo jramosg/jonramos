@@ -323,6 +323,7 @@ const page = isHome
     <slot name="head" />
   </head>
   <body>
+    <div id="top" tabindex="-1"></div>
     <a href="#main-content" class="skip-link">{skipLabel[lang]}</a>
     <slot />
     {analyticsId && !noindex && (

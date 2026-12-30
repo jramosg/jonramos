@@ -389,6 +389,10 @@ img {
   outline-offset: 3px;
 }
 
+#top:focus {
+  outline: none;
+}
+
 ::selection {
   background: var(--selection-bg);
 }
