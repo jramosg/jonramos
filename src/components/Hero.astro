@@ -466,26 +466,18 @@ const t = useTranslations(lang);
 
     const past: string[] = [];
     let cursor = 0;
-    let busy = false;
 
-    input.addEventListener('keydown', async (e) => {
+    input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         const src = input.value.trim();
-        if (!src || busy) return;
+        if (!src) return;
         addLine('repl-echo', src, true);
         past.push(src);
         cursor = past.length;
         input.value = '';
 
         if (!sci) {
-          busy = true;
-          const slow = setTimeout(
-            () => addLine('repl-out', ';; loading Clojure...'),
-            250,
-          );
-          await warmUp();
-          clearTimeout(slow);
-          busy = false;
+          void warmUp();
         }
 
         try {

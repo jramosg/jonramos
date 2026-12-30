@@ -23,7 +23,6 @@ export type SciEval = (src: string) => SciResult;
 
 interface ScittleCore {
   eval_string: (src: string) => unknown;
-  eval_script_tags: (tags?: Element) => void;
 }
 
 declare global {
@@ -36,9 +35,10 @@ declare global {
 
 // The site commands live in public/repl/site.cljs, referenced by a
 // <script type="application/x-scittle" data-repl-site> tag in the hero.
-// Browsers ignore that type, so the file is only fetched once Scittle
-// evaluates the tag. Its last form calls window.__jrSite.ready().
+// Browsers ignore that type, so we fetch the file ourselves in parallel
+// with Scittle and evaluate its source directly once both are ready.
 const SITE_TAG = 'script[type="application/x-scittle"][data-repl-site]';
+const DEFAULT_SITE_URL = '/repl/site.cljs';
 const READY_TIMEOUT_MS = 8000;
 
 let loading: Promise<SciEval | null> | null = null;
@@ -65,37 +65,65 @@ function evaluate(core: ScittleCore, src: string): SciResult {
 }
 
 /**
- * Load Scittle once, then evaluate site.cljs. Resolves to null when
- * either can't load (offline, blocked…), so the caller can fall back.
+ * Load Scittle and site.cljs in parallel, then evaluate site.cljs.
+ * Resolves to null when either can't load (offline, blocked…), so the
+ * caller can fall back.
  */
 export function loadSci(site: SiteBridge): Promise<SciEval | null> {
   loading ??= new Promise((resolve) => {
-    const tag = document.querySelector(SITE_TAG);
-    if (!tag) return resolve(null);
+    const tag = document.querySelector<HTMLScriptElement>(SITE_TAG);
+    const siteUrl = tag?.getAttribute('src') || DEFAULT_SITE_URL;
 
-    // eval_script_tags fetches site.cljs asynchronously with no
-    // completion or error callback, so site.cljs signals ready itself
-    // and a timeout covers the case where it never does.
-    const timer = setTimeout(() => resolve(null), READY_TIMEOUT_MS);
+    let settled = false;
+    const controller = new AbortController();
     const finish = (value: SciEval | null) => {
+      if (settled) return;
+      settled = true;
       clearTimeout(timer);
       resolve(value);
     };
+    const timer = setTimeout(() => {
+      controller.abort();
+      finish(null);
+    }, READY_TIMEOUT_MS);
 
-    const script = document.createElement('script');
-    script.src = scittleUrl;
-    script.async = true;
-    script.onload = () => {
-      const core = window.scittle?.core;
-      if (!core) return finish(null);
-      window.__jrSite = {
-        ...site,
-        ready: () => finish((src) => evaluate(core, src)),
+    const scriptReady = new Promise<ScittleCore>((res, rej) => {
+      if (window.scittle?.core) {
+        res(window.scittle.core);
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = scittleUrl;
+      script.async = true;
+      script.onload = () => {
+        const core = window.scittle?.core;
+        if (core) res(core);
+        else rej(new Error('Scittle loaded without core'));
       };
-      core.eval_script_tags(tag);
-    };
-    script.onerror = () => finish(null);
-    document.head.append(script);
+      script.onerror = () => rej(new Error('Failed to load Scittle'));
+      document.head.append(script);
+    });
+
+    const siteReady = fetch(siteUrl, { signal: controller.signal }).then(
+      (res) => {
+        if (!res.ok) {
+          throw new Error(`Failed to fetch ${siteUrl}: ${res.status}`);
+        }
+        return res.text();
+      },
+    );
+
+    Promise.all([scriptReady, siteReady])
+      .then(([core, siteSource]) => {
+        if (settled) return;
+        window.__jrSite = {
+          ...site,
+          ready: () => {},
+        };
+        core.eval_string(siteSource);
+        finish((src) => evaluate(core, src));
+      })
+      .catch(() => finish(null));
   });
   return loading;
 }
