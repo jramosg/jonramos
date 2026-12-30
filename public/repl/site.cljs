@@ -33,12 +33,19 @@
      (throw (ex-info "theme expects :light or :dark" {:got t})))
    (keyword (.theme js/__jrSite (name t)))))
 
+(defn clear []
+  (.clear js/__jrSite)
+  nil)
+
 (defn help []
-  (println ";; This is real Clojure (SCI). Try:")
-  (println ";;   (skills)  (projects)  (contact)  (theme :dark)")
-  (println ";;   (map inc [1 2 3])")
-  (println ";;   (defn sq [x] (* x x)) (sq 12)")
-  (println ";;   (frequencies \"txirimiri\")"))
+  (let [lines (.-helpLines js/__jrSite)]
+    (if (and lines (pos? (.-length lines)))
+      (dotimes [i (.-length lines)]
+        (println (aget lines i)))
+      (do
+        (println ";; This is real Clojure (SCI). Try:")
+        (println ";;   (skills)  (experience)  (projects)  (contact)  (theme :dark)  (clear)")
+        (println ";;   (frequencies \"txirimiri\")")))))
 
 ;; Tell the page the commands are loaded: Scittle's eval_script_tags
 ;; fetches this file asynchronously and offers no completion callback.
