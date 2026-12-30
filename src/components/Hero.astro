@@ -16,7 +16,7 @@ const t = useTranslations(lang);
   itemscope
   itemtype="https://schema.org/Person"
 >
-  <div class="wall">
+  <div class="wall on-wall">
     <div class="container wall-grid">
       <h1 id="hero-title" class="name" itemprop="name">
         <span class="line"><span>Jon</span></span>
@@ -528,7 +528,7 @@ const t = useTranslations(lang);
     position: relative;
     background: var(--wall);
     color: var(--on-wall);
-    overflow: hidden;
+    overflow-x: clip;
   }
 
   .wall-grid {
