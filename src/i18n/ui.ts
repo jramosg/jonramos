@@ -8,7 +8,7 @@ export const languages = {
 
 export const ui = {
   en: {
-    'meta.title': 'Jon Ramos — Software engineer and web developer in Gipuzkoa',
+    'meta.title': 'Jon Ramos | Software engineer and web developer in Gipuzkoa',
     'meta.description':
       'Software engineer in Urnieta, Gipuzkoa. Fast websites for local businesses around Donostia, and web applications in Clojure and ClojureScript.',
 
@@ -39,7 +39,7 @@ export const ui = {
     'experience.ubikare_desc':
       'Building Naiha, a clinical healthcare platform written in Clojure, ClojureScript, and Datomic.',
     'experience.highlight1':
-      'Building Naiha end to end — from the data model to the user interface.',
+      'Building Naiha end to end: from the data model to the user interface.',
     'experience.highlight2':
       'Supporting clinical data infrastructure for multicenter research with the COVID-19 Spanish ICU Network.',
     'experience.highlight3':
@@ -52,7 +52,7 @@ export const ui = {
     'publications.link': 'Open in PMC',
     'publications.listLabel': 'Scientific publications',
 
-    'projects.title': 'Selected Projects',
+    'projects.title': 'Selected projects',
     'projects.subtitle':
       "A selection of projects I've built and contributed to",
     'projects.featured': 'Featured',
@@ -80,11 +80,11 @@ export const ui = {
     'contact.form.name': 'Name',
     'contact.form.email': 'Email',
     'contact.form.message': 'Message',
-    'contact.form.title': 'Contact Me Directly',
+    'contact.form.title': 'Contact me directly',
     'contact.form.description':
       "Got a question or proposal? Fill out the form and I'll get back to you shortly.",
     'contact.form.send': 'Send Message',
-    'contact.form.sending': 'Sending…',
+    'contact.form.sending': 'Sending...',
     'contact.form.success': 'Message sent successfully!',
     'contact.form.error': 'Error sending message. Please try again.',
 
@@ -99,10 +99,10 @@ export const ui = {
     'email.membership.subject.membership-and-federation':
       'Membership and Federation Application',
 
-    'contributions.page.title': 'Open Source Contributions | Jon Ramos',
+    'contributions.page.title': 'Open source contributions | Jon Ramos',
     'contributions.page.description':
       'Merged pull requests to clj-kondo, Calva, Logseq, Kit and other Clojure tools: linters, editor support and developer experience fixes.',
-    'contributions.hero.title': 'Open Source Contributions',
+    'contributions.hero.title': 'Open source contributions',
     'contributions.hero.subtitle':
       'Merged pull requests for Clojure linters, editor plugins, and developer tools.',
     'contributions.stats.merged': 'Merged Contributions',
@@ -130,7 +130,7 @@ export const ui = {
     'contributions.card.showLess': 'Show less',
   },
   es: {
-    'meta.title': 'Jon Ramos — Programador y desarrollador web en Gipuzkoa',
+    'meta.title': 'Jon Ramos | Programador y desarrollador web en Gipuzkoa',
     'meta.description':
       'Programador en Urnieta (Gipuzkoa). Páginas web rápidas para negocios de Donostia y alrededores, y aplicaciones web en Clojure y ClojureScript.',
 
@@ -174,7 +174,7 @@ export const ui = {
     'publications.link': 'Abrir en PMC',
     'publications.listLabel': 'Publicaciones científicas',
 
-    'projects.title': 'Proyectos Seleccionados',
+    'projects.title': 'Proyectos seleccionados',
     'projects.subtitle':
       'Una selección de proyectos que he construido y en los que he contribuido',
     'projects.featured': 'Destacado',
@@ -206,7 +206,7 @@ export const ui = {
     'contact.form.description':
       '¿Tienes una pregunta o propuesta? Completa el formulario y te responderé pronto.',
     'contact.form.send': 'Enviar mensaje',
-    'contact.form.sending': 'Enviando…',
+    'contact.form.sending': 'Enviando...',
     'contact.form.success': '¡Mensaje enviado correctamente!',
     'contact.form.error':
       'Error al enviar el mensaje. Por favor, inténtalo de nuevo.',
@@ -222,10 +222,10 @@ export const ui = {
     'email.membership.subject.membership-and-federation':
       'Solicitud de Membresía y Federación',
 
-    'contributions.page.title': 'Contribuciones Open Source | Jon Ramos',
+    'contributions.page.title': 'Contribuciones open source | Jon Ramos',
     'contributions.page.description':
       'Pull requests aceptados en clj-kondo, Calva, Logseq, Kit y otras herramientas de Clojure: linters, soporte de editores y mejoras de experiencia.',
-    'contributions.hero.title': 'Contribuciones Open Source',
+    'contributions.hero.title': 'Contribuciones open source',
     'contributions.hero.subtitle':
       'Pull requests aceptados en linters de Clojure, extensiones de editor y herramientas de desarrollo.',
     'contributions.stats.merged': 'Contribuciones Fusionadas',
@@ -254,7 +254,7 @@ export const ui = {
     'contributions.card.showLess': 'Ver menos',
   },
   eu: {
-    'meta.title': 'Jon Ramos — Programatzailea eta web garatzailea Gipuzkoan',
+    'meta.title': 'Jon Ramos | Programatzailea eta web garatzailea Gipuzkoan',
     'meta.description':
       'Programatzailea Urnietan (Gipuzkoa). Web orri azkarrak Donostia inguruko negozioentzat, eta web aplikazioak Clojure eta ClojureScript-en.',
 
@@ -330,7 +330,7 @@ export const ui = {
     'contact.form.description':
       'Galdera edo proposamenik? Bete formularioa eta laster erantzungo dizut.',
     'contact.form.send': 'Bidali mezua',
-    'contact.form.sending': 'Bidaltzen…',
+    'contact.form.sending': 'Bidaltzen...',
     'contact.form.success': 'Mezua ondo bidali da!',
     'contact.form.error': 'Errorea mezua bidaltzean. Saiatu berriro.',
 
@@ -345,10 +345,10 @@ export const ui = {
     'email.membership.subject.membership-and-federation':
       'Bazkidetza eta Federazio Eskaera',
 
-    'contributions.page.title': 'Kode Irekiko Ekarpenak | Jon Ramos',
+    'contributions.page.title': 'Kode irekiko ekarpenak | Jon Ramos',
     'contributions.page.description':
       'clj-kondo, Calva, Logseq, Kit eta beste Clojure tresna batzuetan onartutako pull requestak: linterrak, editoreen euskarria eta hobekuntzak.',
-    'contributions.hero.title': 'Kode Irekiko Ekarpenak',
+    'contributions.hero.title': 'Kode irekiko ekarpenak',
     'contributions.hero.subtitle':
       'Clojure linterretan, editore-gehigarrietan eta garatzaile-tresnetan onartutako pull requestak.',
     'contributions.stats.merged': 'Bateratutako Ekarpenak',
