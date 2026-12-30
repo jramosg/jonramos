@@ -125,6 +125,16 @@ export const ui = {
     'contributions.stats.contributions': 'Contributions',
     'contributions.filter.all': 'All Projects',
     'contributions.filter.search': 'Search contributions...',
+    'contributions.filter.searchLabel': 'Search contributions',
+    'contributions.filter.projectLabel': 'Filter by project',
+    'contributions.filter.statusOneResult':
+      'Showing 1 contribution in 1 project',
+    'contributions.filter.statusOneProject':
+      'Showing {count} contributions in 1 project',
+    'contributions.filter.statusMany':
+      'Showing {count} contributions across {projects} projects',
+    'contributions.filter.empty':
+      'No contributions match your current filters.',
     'contributions.card.showMore': 'Show {count} more',
     'contributions.card.showLess': 'Show less',
   },
@@ -249,6 +259,16 @@ export const ui = {
     'contributions.stats.contributions': 'Contribuciones',
     'contributions.filter.all': 'Todos los Proyectos',
     'contributions.filter.search': 'Buscar contribuciones...',
+    'contributions.filter.searchLabel': 'Buscar contribuciones',
+    'contributions.filter.projectLabel': 'Filtrar por proyecto',
+    'contributions.filter.statusOneResult':
+      'Mostrando 1 contribución en 1 proyecto',
+    'contributions.filter.statusOneProject':
+      'Mostrando {count} contribuciones en 1 proyecto',
+    'contributions.filter.statusMany':
+      'Mostrando {count} contribuciones en {projects} proyectos',
+    'contributions.filter.empty':
+      'Ninguna contribución coincide con los filtros actuales.',
     'contributions.card.showMore': 'Ver {count} más',
     'contributions.card.showLess': 'Ver menos',
   },
@@ -372,6 +392,16 @@ export const ui = {
     'contributions.stats.contributions': 'Ekarpenak',
     'contributions.filter.all': 'Proiektu Guztiak',
     'contributions.filter.search': 'Bilatu ekarpenak...',
+    'contributions.filter.searchLabel': 'Bilatu ekarpenak',
+    'contributions.filter.projectLabel': 'Iragazi proiektuaren arabera',
+    'contributions.filter.statusOneResult':
+      'Ekarpen 1 erakusten proiektu batean',
+    'contributions.filter.statusOneProject':
+      '{count} ekarpen erakusten proiektu batean',
+    'contributions.filter.statusMany':
+      '{count} ekarpen erakusten {projects} proiektutan',
+    'contributions.filter.empty':
+      'Ez dago uneko iragazkiekin bat datorren ekarpenik.',
     'contributions.card.showMore': 'Ikusi {count} gehiago',
     'contributions.card.showLess': 'Ikusi gutxiago',
   },

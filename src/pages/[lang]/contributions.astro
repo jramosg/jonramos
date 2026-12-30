@@ -109,49 +109,47 @@ const projectLogos: Record<string, any> = {
       <div class="container">
         <div class="filters-container">
           <div class="search-box">
-            <SearchIcon width={20} height={20} />
+            <label for="contribution-search" class="visually-hidden">
+              {t('contributions.filter.searchLabel')}
+            </label>
+            <SearchIcon width={20} height={20} aria-hidden="true" />
             <input
               type="text"
               id="contribution-search"
               placeholder={t('contributions.filter.search')}
-              aria-label="Search contributions"
             />
           </div>
           <div class="filter-group">
-            <div class="custom-select" id="project-select">
-              <button
-                class="select-trigger"
-                aria-haspopup="listbox"
-                aria-expanded="false"
-              >
-                <span id="selected-project-text"
-                  >{t('contributions.filter.all')}</span
-                >
-                <ChevronDownIcon width={16} height={16} class="chevron-icon" />
-              </button>
-              <div class="select-content" role="listbox">
-                <div
-                  class="select-option selected"
-                  data-value="all"
-                  role="option"
-                  aria-selected="true"
-                  tabindex="0"
-                >
-                  {t('contributions.filter.all')}
-                </div>
-                {projects.map((p) => <div
-                  class="select-option"
-                  data-value={p.name.toLowerCase()}
-                  role="option"
-                  aria-selected="false"
-                  tabindex="0"
-                >
+            <label for="project-select" class="visually-hidden">
+              {t('contributions.filter.projectLabel')}
+            </label>
+            <div class="select-wrapper">
+              <select id="project-select" class="select-native">
+                <option value="all">{t('contributions.filter.all')}</option>
+                {projects.map((p) => <option value={p.name.toLowerCase()}>
                   {p.name}
-                </div>)}
-              </div>
+                </option>)}
+              </select>
+              <ChevronDownIcon
+                width={16}
+                height={16}
+                class="chevron-icon"
+                aria-hidden="true"
+              />
             </div>
           </div>
         </div>
+        <p
+          id="filter-status"
+          class="filter-status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          data-status-one={t('contributions.filter.statusOneResult')}
+          data-status-one-project={t('contributions.filter.statusOneProject')}
+          data-status-many={t('contributions.filter.statusMany')}
+          data-status-empty={t('contributions.filter.empty')}
+        />
       </div>
     </section>
 
@@ -167,6 +165,7 @@ const projectLogos: Record<string, any> = {
             const sortedContributions = sortContributionsByDate(
               project.contributions,
             );
+            const listId = `contributions-list-${project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
             return <article
               class="project-card"
               id={project.name.toLowerCase()}
@@ -213,7 +212,11 @@ const projectLogos: Record<string, any> = {
                         rel="noopener noreferrer"
                         class="project-link"
                       >
-                        <ExternalLinkIcon width={18} height={18} />
+                        <ExternalLinkIcon
+                          width={18}
+                          height={18}
+                          aria-hidden="true"
+                        />
                         {t('contributions.card.website')}
                       </a>}
                   </div>
@@ -227,7 +230,11 @@ const projectLogos: Record<string, any> = {
                     ? t('contributions.card.contributions')
                     : t('contributions.card.contributions_plural')}
                 </h4>
-                <div class="contributions-list" data-contributions-list>
+                <div
+                  class="contributions-list"
+                  id={listId}
+                  data-contributions-list
+                >
                   {sortedContributions.map((contribution, index) => <div
                     class={`contribution-item ${index >= INITIAL_COUNT ? 'hidden-contribution' : ''}`}
                     data-search-text={`${contribution.title} ${contribution.description} ${contribution.tags?.join(' ')}`.toLowerCase()}
@@ -254,7 +261,11 @@ const projectLogos: Record<string, any> = {
                         {contribution.description}
                       </p>
                       {contribution.impact && <div class="contribution-impact">
-                        <ActivityIcon width={16} height={16} />
+                        <ActivityIcon
+                          width={16}
+                          height={16}
+                          aria-hidden="true"
+                        />
                         <span>{contribution.impact}</span>
                       </div>}
                       <div class="contribution-footer">
@@ -269,15 +280,25 @@ const projectLogos: Record<string, any> = {
                           rel="noopener noreferrer"
                           class="pr-link"
                         >
-                          <GitPullRequestIcon width={16} height={16} />
+                          <GitPullRequestIcon
+                            width={16}
+                            height={16}
+                            aria-hidden="true"
+                          />
                           {t('contributions.card.viewPR')}
+                          <span class="visually-hidden">
+                            : {contribution.title} ({project.name})
+                          </span>
                         </a>}
                       </div>
                     </div>
                   </div>)}
                 </div>
                 {hasMany && <button
+                  type="button"
                   class="show-more-btn"
+                  aria-expanded="false"
+                  aria-controls={listId}
                   data-show-more
                   data-count={project.contributions.length - INITIAL_COUNT}
                   data-show-more-text={t('contributions.card.showMore').replace(
@@ -295,6 +316,9 @@ const projectLogos: Record<string, any> = {
             </article>;
           })}
         </div>
+        <p id="empty-state" class="empty-state" hidden>
+          {t('contributions.filter.empty')}
+        </p>
       </div>
     </section>
 
@@ -334,6 +358,9 @@ const projectLogos: Record<string, any> = {
                 class="timeline-link"
               >
                 {t('contributions.timeline.viewPR')}
+                <span class="visually-hidden">
+                  : {contribution.title} ({contribution.projectName})
+                </span>
               </a>}
             </div>
           </div>)}
@@ -508,99 +535,87 @@ const projectLogos: Record<string, any> = {
     box-shadow: none;
   }
 
+  .search-box input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
   .filter-group {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
   }
 
-  .custom-select {
+  .select-wrapper {
     position: relative;
     min-width: 200px;
-  }
-
-  .select-trigger {
-    width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0.75rem 1rem;
+  }
+
+  .select-native {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
     background: var(--color-bg);
     border: 1px solid var(--color-border);
     border-radius: 2px;
     color: var(--color-text);
+    font-family: inherit;
     font-weight: 500;
     font-size: 0.95rem;
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .select-trigger:hover {
+  .select-native:hover {
     border-color: var(--color-primary);
     background: rgba(49, 153, 155, 0.02);
   }
 
-  .select-trigger:focus {
+  .select-native:focus {
     outline: none;
     border-color: var(--color-primary);
     box-shadow: none;
   }
 
-  .chevron-icon {
-    color: var(--color-text-muted);
-    transition: transform 0.2s ease;
-  }
-
-  .custom-select.open .chevron-icon {
-    transform: rotate(180deg);
-  }
-
-  .select-content {
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    left: 0;
-    width: 100%;
-    background: var(--color-card-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 2px;
-    box-shadow: none;
-    z-index: 50;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-10px);
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    padding: 0.5rem;
-    overflow: hidden;
-  }
-
-  .custom-select.open .select-content {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  .select-option {
-    padding: 0.625rem 0.75rem;
-    border-radius: 2px;
-    font-size: 0.95rem;
-    color: var(--color-text);
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .select-option:hover {
-    background: rgba(49, 153, 155, 0.08);
-    color: var(--color-primary);
-  }
-
-  .select-option:focus-visible {
+  .select-native:focus-visible {
     outline: 2px solid var(--color-primary);
-    outline-offset: -2px;
+    outline-offset: 2px;
   }
 
-  .select-option.selected {
-    background: var(--color-primary);
-    color: white;
+  .select-native option {
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .chevron-icon {
+    position: absolute;
+    right: 1rem;
+    pointer-events: none;
+    color: var(--color-text-muted);
+  }
+
+  .filter-status {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .filter-status:not(:empty) {
+    margin-top: 0.75rem;
+  }
+
+  .empty-state {
+    margin: 0;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    background: var(--ground-raised, var(--color-card-bg));
+    border: 1px solid var(--rule-strong, var(--color-border));
+    border-radius: 2px;
   }
 
   .projects-list {
@@ -1104,90 +1119,87 @@ const projectLogos: Record<string, any> = {
   function initContributions() {
     const searchInput = document.getElementById(
       'contribution-search',
-    ) as HTMLInputElement;
-    const projectSelect = document.getElementById('project-select');
-    const selectTrigger = projectSelect?.querySelector(
-      '.select-trigger',
-    ) as HTMLButtonElement;
-    const selectOptions = projectSelect?.querySelectorAll('.select-option');
-    const selectedText = document.getElementById('selected-project-text');
+    ) as HTMLInputElement | null;
+    const projectSelect = document.getElementById(
+      'project-select',
+    ) as HTMLSelectElement | null;
+    const filterStatus = document.getElementById('filter-status');
+    const emptyState = document.getElementById('empty-state');
 
     const projectCards = document.querySelectorAll('.project-card');
     const showMoreBtns = document.querySelectorAll('.show-more-btn');
     const timelineItems = document.querySelectorAll('.timeline-item');
 
-    let currentProject = 'all';
+    let currentProject = projectSelect?.value || 'all';
+    let statusTimer: number | undefined;
 
-    // Custom Select Logic
-    selectTrigger?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = projectSelect?.classList.toggle('open');
-      selectTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
-
-    document.addEventListener('click', () => {
-      projectSelect?.classList.remove('open');
-      selectTrigger?.setAttribute('aria-expanded', 'false');
-    });
-
-    // Open with ArrowDown from the trigger, focusing the first option.
-    selectTrigger?.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        projectSelect?.classList.add('open');
-        selectTrigger.setAttribute('aria-expanded', 'true');
-        (selectOptions?.[0] as HTMLElement | undefined)?.focus();
+    function formatStatusMessage(
+      matchingContributions: number,
+      matchingProjects: number,
+    ): string {
+      if (!filterStatus) return '';
+      if (matchingContributions === 0) {
+        return filterStatus.getAttribute('data-status-empty') || '';
       }
+      if (matchingContributions === 1 && matchingProjects === 1) {
+        return filterStatus.getAttribute('data-status-one') || '';
+      }
+      if (matchingProjects === 1) {
+        return (
+          filterStatus.getAttribute('data-status-one-project') || ''
+        ).replace('{count}', String(matchingContributions));
+      }
+      return (filterStatus.getAttribute('data-status-many') || '')
+        .replace('{count}', String(matchingContributions))
+        .replace('{projects}', String(matchingProjects));
+    }
+
+    function updateStatusAnnouncement(
+      matchingContributions: number,
+      matchingProjects: number,
+      immediate: boolean,
+    ) {
+      if (!filterStatus) return;
+      if (statusTimer !== undefined) {
+        window.clearTimeout(statusTimer);
+        statusTimer = undefined;
+      }
+
+      const message = formatStatusMessage(
+        matchingContributions,
+        matchingProjects,
+      );
+
+      if (immediate) {
+        filterStatus.textContent = message;
+      } else {
+        statusTimer = window.setTimeout(() => {
+          if (document.body.contains(filterStatus)) {
+            filterStatus.textContent = message;
+          }
+          statusTimer = undefined;
+        }, 300);
+      }
+    }
+
+    projectSelect?.addEventListener('change', () => {
+      currentProject = projectSelect.value || 'all';
+      updateFilters(true);
     });
 
-    selectOptions?.forEach((option, index) => {
-      option.addEventListener('click', () => {
-        const value = option.getAttribute('data-value') || 'all';
-        currentProject = value;
-
-        // Update UI
-        selectOptions.forEach((opt) => {
-          opt.classList.remove('selected');
-          opt.setAttribute('aria-selected', 'false');
-        });
-        option.classList.add('selected');
-        option.setAttribute('aria-selected', 'true');
-        if (selectedText) selectedText.textContent = option.textContent;
-
-        projectSelect?.classList.remove('open');
-        selectTrigger?.setAttribute('aria-expanded', 'false');
-
-        updateFilters();
-      });
-
-      option.addEventListener('keydown', (e) => {
-        const ke = e as KeyboardEvent;
-        if (ke.key === 'Enter' || ke.key === ' ') {
-          ke.preventDefault();
-          (option as HTMLElement).click();
-          selectTrigger?.focus();
-        } else if (ke.key === 'ArrowDown') {
-          ke.preventDefault();
-          (selectOptions[index + 1] as HTMLElement | undefined)?.focus();
-        } else if (ke.key === 'ArrowUp') {
-          ke.preventDefault();
-          (selectOptions[index - 1] as HTMLElement | undefined)?.focus();
-        } else if (ke.key === 'Escape') {
-          projectSelect?.classList.remove('open');
-          selectTrigger?.setAttribute('aria-expanded', 'false');
-          selectTrigger?.focus();
-        }
-      });
-    });
-
-    function updateFilters() {
-      const searchTerm = searchInput?.value.toLowerCase() || '';
+    function updateFilters(announceImmediately = false) {
+      const searchTerm = searchInput?.value.trim().toLowerCase() || '';
       const selectedProject = currentProject;
+
+      let totalMatchingContributions = 0;
+      let totalMatchingProjects = 0;
 
       projectCards.forEach((card) => {
         const project = card.getAttribute('data-project');
         const contributions = card.querySelectorAll('.contribution-item');
-        const showMoreBtn = card.querySelector('.show-more-btn') as HTMLElement;
+        const showMoreBtn = card.querySelector(
+          '.show-more-btn',
+        ) as HTMLElement | null;
 
         let hasVisibleContributions = false;
         let visibleCount = 0;
@@ -1219,6 +1231,8 @@ const projectLogos: Record<string, any> = {
         });
 
         if (hasVisibleContributions) {
+          totalMatchingContributions += visibleCount;
+          totalMatchingProjects++;
           (card as HTMLElement).style.display = 'block';
           if (showMoreBtn) {
             // Hide show more button if we are filtering
@@ -1250,9 +1264,19 @@ const projectLogos: Record<string, any> = {
           (item as HTMLElement).style.display = 'none';
         }
       });
+
+      if (emptyState) {
+        emptyState.hidden = totalMatchingContributions > 0;
+      }
+
+      updateStatusAnnouncement(
+        totalMatchingContributions,
+        totalMatchingProjects,
+        announceImmediately,
+      );
     }
 
-    searchInput?.addEventListener('input', updateFilters);
+    searchInput?.addEventListener('input', () => updateFilters(false));
 
     showMoreBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1267,13 +1291,21 @@ const projectLogos: Record<string, any> = {
           });
           btn.textContent = btn.getAttribute('data-show-more-text');
           btn.setAttribute('data-expanded', 'false');
-          card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          btn.setAttribute('aria-expanded', 'false');
+          const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+          ).matches;
+          card?.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start',
+          });
         } else {
           items?.forEach((item) =>
             item.classList.remove('hidden-contribution'),
           );
           btn.textContent = btn.getAttribute('data-show-less-text');
           btn.setAttribute('data-expanded', 'true');
+          btn.setAttribute('aria-expanded', 'true');
         }
       });
     });
