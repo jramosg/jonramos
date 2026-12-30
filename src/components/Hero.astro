@@ -486,7 +486,7 @@ const replPresets = [
       helpText = repl.dataset.replHelp;
     }
     const helpLines = helpText.split('\n');
-    const loadingText = repl.dataset.replLoading || ';; loading Clojure…';
+    const loadingText = repl.dataset.replLoading || ';; loading Clojure...';
 
     const addLine = (cls: string, text: string, prompt = false) => {
       const p = document.createElement('p');
@@ -520,7 +520,7 @@ const replPresets = [
     };
 
     const clip = (s: string) =>
-      s.length > CLIP_LIMIT ? s.slice(0, CLIP_LIMIT) + '…' : s;
+      s.length > CLIP_LIMIT ? s.slice(0, CLIP_LIMIT) + '...' : s;
     const fail = (err: unknown) =>
       addLine(
         'repl-err',
