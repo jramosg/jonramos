@@ -74,6 +74,8 @@ export interface LocalCopy {
   townsLead: string;
   /** Town names as they read after townsLead (Basque declines them). */
   rotatingTowns: string[];
+  townsPause: string;
+  townsPlay: string;
   lede: string;
   ctaPrimary: string;
   ctaSecondary: string;
@@ -128,6 +130,8 @@ export const localCopy: Record<Langs, LocalCopy> = {
       'Irun',
       'Usurbil',
     ],
+    townsPause: 'Pausar pueblos',
+    townsPlay: 'Reanudar pueblos',
     lede: 'Diseño y programo la web de tu comercio, bar, taller, clínica o asociación en Donostia-San Sebastián y toda Gipuzkoa: rápida en el móvil, en euskera y castellano, y pensada para que te encuentren en Google.',
     ctaPrimary: 'Cuéntame tu proyecto',
     ctaSecondary: 'Ver webs que he hecho',
@@ -272,6 +276,8 @@ export const localCopy: Record<Langs, LocalCopy> = {
       'Irunen',
       'Usurbilen',
     ],
+    townsPause: 'Herriak pausatu',
+    townsPlay: 'Herriak jarraitu',
     lede: 'Zure denda, taberna, tailer, klinika edo elkartearen weba diseinatu eta programatzen dut, Donostian eta Gipuzkoa osoan: mugikorrean azkarra, euskaraz eta gaztelaniaz, eta Googlen aurki zaitzaten pentsatua.',
     ctaPrimary: 'Kontatu zure proiektua',
     ctaSecondary: 'Egin ditudan webak ikusi',
@@ -416,6 +422,8 @@ export const localCopy: Record<Langs, LocalCopy> = {
       'Irun',
       'Usurbil',
     ],
+    townsPause: 'Pause towns',
+    townsPlay: 'Play towns',
     lede: 'I design and build the website for your shop, bar, workshop, clinic or association in Donostia-San Sebastián and across Gipuzkoa: fast on phones, in Basque and Spanish, and built so people find you on Google.',
     ctaPrimary: 'Tell me about your project',
     ctaSecondary: "See websites I've built",
