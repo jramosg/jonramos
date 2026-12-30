@@ -73,16 +73,37 @@ export const ui = {
 
     'contact.title': 'Get in touch',
     'contact.text':
-      'Software developer based in Urnieta, Basque Country (Euskal Herria). Available for professional connections and technical discussions.',
+      'Software engineer in Urnieta, Gipuzkoa. I read every message directly and reply within one business day.',
+    'contact.engagements.label': 'How we can work together',
+    'contact.engagements.engineering.title': 'Clojure & Datomic engineering',
+    'contact.engagements.engineering.desc':
+      'Product features, architecture, and data modeling.',
+    'contact.engagements.advisory.title': 'Advisory & technical audits',
+    'contact.engagements.advisory.desc':
+      'Fixed-scope reviews for Clojure and Datomic teams.',
+    'contact.engagements.local.title': 'Local business websites',
+    'contact.engagements.local.desc':
+      'Fast trilingual sites for Gipuzkoa businesses, starting from €900.',
     'contact.email': 'Email',
     'contact.github': 'GitHub',
     'contact.linkedin': 'LinkedIn',
+    'contact.form.inquiryType': 'How can I help?',
+    'contact.form.inquiryHint':
+      'Options include Clojure / Datomic engineering, Local business website, Advisory / audit, or General.',
+    'contact.form.inquiry.clojure-engineering': 'Clojure / Datomic engineering',
+    'contact.form.inquiry.local-web': 'Local business website',
+    'contact.form.inquiry.advisory-audit': 'Advisory / audit',
+    'contact.form.inquiry.general': 'General',
     'contact.form.name': 'Name',
+    'contact.form.namePlaceholder': 'Your name',
     'contact.form.email': 'Email',
+    'contact.form.emailPlaceholder': 'you@company.com',
     'contact.form.message': 'Message',
+    'contact.form.messagePlaceholder':
+      'Tell me a bit about your project, timeline, or question...',
     'contact.form.title': 'Contact Me Directly',
     'contact.form.description':
-      "Got a question or proposal? Fill out the form and I'll get back to you shortly.",
+      'Pick a topic below so I can reply with concrete next steps.',
     'contact.form.send': 'Send Message',
     'contact.form.sending': 'Sending…',
     'contact.form.success': 'Message sent successfully!',
@@ -194,16 +215,37 @@ export const ui = {
 
     'contact.title': 'Escríbeme',
     'contact.text':
-      'Desarrollador de software en Urnieta, País Vasco (Euskal Herria). Disponible para conexiones profesionales y discusiones técnicas.',
+      'Ingeniero de software en Urnieta, Gipuzkoa. Leo cada mensaje personalmente y respondo en menos de un día laborable.',
+    'contact.engagements.label': 'Cómo podemos colaborar',
+    'contact.engagements.engineering.title': 'Ingeniería Clojure y Datomic',
+    'contact.engagements.engineering.desc':
+      'Desarrollo de producto, arquitectura y modelado de datos.',
+    'contact.engagements.advisory.title': 'Asesoría y auditorías técnicas',
+    'contact.engagements.advisory.desc':
+      'Revisiones de alcance cerrado para equipos de Clojure y Datomic.',
+    'contact.engagements.local.title': 'Webs para negocios locales',
+    'contact.engagements.local.desc':
+      'Webs rápidas en euskera, castellano e inglés para negocios de Gipuzkoa, desde 900 €.',
     'contact.email': 'Correo',
     'contact.github': 'GitHub',
     'contact.linkedin': 'LinkedIn',
+    'contact.form.inquiryType': '¿En qué te puedo ayudar?',
+    'contact.form.inquiryHint':
+      'Elige entre ingeniería Clojure / Datomic, web para negocio local, asesoría / auditoría o consulta general.',
+    'contact.form.inquiry.clojure-engineering': 'Ingeniería Clojure / Datomic',
+    'contact.form.inquiry.local-web': 'Web para negocio local',
+    'contact.form.inquiry.advisory-audit': 'Asesoría / auditoría',
+    'contact.form.inquiry.general': 'Consulta general',
     'contact.form.name': 'Nombre',
+    'contact.form.namePlaceholder': 'Tu nombre',
     'contact.form.email': 'Correo electrónico',
+    'contact.form.emailPlaceholder': 'tu@empresa.com',
     'contact.form.message': 'Mensaje',
+    'contact.form.messagePlaceholder':
+      'Cuéntame brevemente tu proyecto, plazos o consulta...',
     'contact.form.title': 'Contáctame directamente',
     'contact.form.description':
-      '¿Tienes una pregunta o propuesta? Completa el formulario y te responderé pronto.',
+      'Elige un tema para que pueda responderte con los siguientes pasos concretos.',
     'contact.form.send': 'Enviar mensaje',
     'contact.form.sending': 'Enviando…',
     'contact.form.success': '¡Mensaje enviado correctamente!',
@@ -318,16 +360,39 @@ export const ui = {
 
     'contact.title': 'Nire harremanetarako datuak',
     'contact.text':
-      'Software garatzailea Urnietan, Euskal Herrian. Konexio profesionaletarako eta eztabaida teknikoetarako eskuragarri.',
+      'Software ingeniaria Urnietan, Gipuzkoan. Mezu bakoitza zuzenean irakurtzen dut eta lanegun bat baino lehen erantzuten dut.',
+    'contact.engagements.label': 'Nola lan egin dezakegun',
+    'contact.engagements.engineering.title': 'Clojure eta Datomic ingeniaritza',
+    'contact.engagements.engineering.desc':
+      'Produktu-funtzioak, arkitektura eta datu-modelatzea.',
+    'contact.engagements.advisory.title':
+      'Aholkularitza eta auditoria teknikoak',
+    'contact.engagements.advisory.desc':
+      'Irismen itxiko berrikuspenak Clojure eta Datomic taldeentzat.',
+    'contact.engagements.local.title': 'Negozio lokalentzako webak',
+    'contact.engagements.local.desc':
+      'Web azkarrak eta eleaniztunak Gipuzkoako negozioentzat, 900 €-tik aurrera.',
     'contact.email': 'Emaila:',
     'contact.github': 'GitHub:',
     'contact.linkedin': 'LinkedIn:',
+    'contact.form.inquiryType': 'Zertan lagun zaitzaket?',
+    'contact.form.inquiryHint':
+      'Aukeratu Clojure / Datomic ingeniaritza, negozio lokalarentzako weba, aholkularitza / auditoria edo orokorra.',
+    'contact.form.inquiry.clojure-engineering':
+      'Clojure / Datomic ingeniaritza',
+    'contact.form.inquiry.local-web': 'Negozio lokalarentzako weba',
+    'contact.form.inquiry.advisory-audit': 'Aholkularitza / auditoria',
+    'contact.form.inquiry.general': 'Orokorra',
     'contact.form.name': 'Izena',
+    'contact.form.namePlaceholder': 'Zure izena',
     'contact.form.email': 'Emaila',
+    'contact.form.emailPlaceholder': 'zu@enpresa.eus',
     'contact.form.message': 'Mezua',
+    'contact.form.messagePlaceholder':
+      'Kontatu labur zure proiektua, epeak edo zalantza...',
     'contact.form.title': 'Kontaktatu zuzenean',
     'contact.form.description':
-      'Galdera edo proposamenik? Bete formularioa eta laster erantzungo dizut.',
+      'Aukeratu gai bat behean, hurrengo pauso zehatzekin erantzun ahal izateko.',
     'contact.form.send': 'Bidali mezua',
     'contact.form.sending': 'Bidaltzen…',
     'contact.form.success': 'Mezua ondo bidali da!',
