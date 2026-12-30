@@ -32,7 +32,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'clj-kondo',
-    description: 'A static analyzer and linter for Clojure code',
+    description:
+      'A static analyzer and linter for Clojure code that sparks joy',
     repository: 'https://github.com/clj-kondo/clj-kondo',
     website: 'https://github.com/clj-kondo/clj-kondo',
     logo: '/src/assets/clj-kondo.svg',
