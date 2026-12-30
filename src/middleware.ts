@@ -34,6 +34,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const startTime = Date.now();
   const method = context.request.method;
   const userAgent = context.request.headers.get('user-agent') || 'unknown';
+  const truncatedUserAgent = userAgent.substring(0, 100);
   const ip =
     context.request.headers.get('x-forwarded-for') ||
     context.request.headers.get('x-real-ip') ||
@@ -43,66 +44,41 @@ export const onRequest = defineMiddleware(async (context, next) => {
     const response = await next();
     const duration = Date.now() - startTime;
     const status = response.status;
+    const slow = duration > 1000;
+    const logContext = {
+      method,
+      url: path,
+      status,
+      duration: `${duration}ms`,
+      ip,
+      userAgent: truncatedUserAgent,
+    };
 
-    // Log successful requests (except filtered paths)
-    if (!shouldNotLog) {
-      logger.info('Request completed: %O', {
-        method,
-        url: path,
-        status,
-        duration: `${duration}ms`,
-        ip,
-        userAgent: userAgent.substring(0, 100), // Truncate long user agents
-      });
-    }
-
-    // Log slow requests (>1 second)
-    if (duration > 1000 && !shouldNotLog) {
-      logger.warn('Slow request detected: %O', {
-        method,
-        url: path,
-        status,
-        duration: `${duration}ms`,
-        ip,
-      });
-    }
-
-    // Log client errors (4xx)
-    if (status >= 400 && status < 500 && !shouldNotLog) {
-      logger.warn('Client error: %O', {
-        method,
-        url: path,
-        status,
-        duration: `${duration}ms`,
-        ip,
-      });
-    }
-
-    // Log server errors (5xx)
-    if (status >= 500 && !shouldNotLog) {
-      logger.error('Server error: %O', {
-        method,
-        url: path,
-        status,
-        duration: `${duration}ms`,
-        ip,
-        userAgent: userAgent.substring(0, 100),
-      });
+    if (status >= 500) {
+      logger.error({ ...logContext, slow }, 'Server error');
+    } else if (status >= 400) {
+      logger.warn({ ...logContext, slow }, 'Client error');
+    } else if (slow) {
+      logger.warn({ ...logContext, slow }, 'Slow request detected');
+    } else {
+      logger.info(logContext, 'Request completed');
     }
 
     return response;
   } catch (error) {
     const duration = Date.now() - startTime;
 
-    // Log exceptions
-    logger.error('Request failed with exception: %O', {
-      method,
-      url: path,
-      duration: `${duration}ms`,
-      ip,
-      userAgent: userAgent.substring(0, 100),
-      error: error instanceof Error ? error.message : 'Unknown error',
-    });
+    logger.error(
+      {
+        method,
+        url: path,
+        duration: `${duration}ms`,
+        ip,
+        userAgent: truncatedUserAgent,
+        error: error instanceof Error ? error.message : 'Unknown error',
+      },
+      'Request failed with exception',
+    );
 
     throw error;
   }
