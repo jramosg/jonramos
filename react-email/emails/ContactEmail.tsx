@@ -24,7 +24,7 @@ interface ContactEmailProps {
 const translations = {
   es: {
     preview: 'Nuevo mensaje de contacto',
-    heading: 'Nuevo Mensaje',
+    heading: 'Nuevo mensaje',
     subheading: 'Has recibido una nueva consulta a través de tu portafolio.',
     nameLabel: 'Nombre',
     emailLabel: 'Email',
@@ -35,7 +35,7 @@ const translations = {
   },
   eu: {
     preview: 'Kontaktu mezu berria',
-    heading: 'Mezu Berria',
+    heading: 'Mezu berria',
     subheading: 'Kontsulta berri bat jaso duzu zure portfolioaren bidez.',
     nameLabel: 'Izena',
     emailLabel: 'Posta elektronikoa',
@@ -44,8 +44,8 @@ const translations = {
     viewProfile: 'Ikusi bidaltzailearen profila',
   },
   en: {
-    preview: 'New Contact Message',
-    heading: 'New Message',
+    preview: 'New contact message',
+    heading: 'New message',
     subheading: 'You have received a new inquiry via your portfolio.',
     nameLabel: 'Name',
     emailLabel: 'Email',
