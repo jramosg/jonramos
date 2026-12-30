@@ -105,6 +105,7 @@ export const ui = {
     'contributions.hero.title': 'Open Source Contributions',
     'contributions.hero.subtitle':
       'Building better developer tools and experiences through meaningful contributions to open source projects',
+    'contributions.stats.heading': 'Contribution Statistics',
     'contributions.stats.merged': 'Merged Contributions',
     'contributions.stats.merged.desc': 'Production-ready code improvements',
     'contributions.stats.projects': 'Projects',
@@ -227,6 +228,7 @@ export const ui = {
     'contributions.hero.title': 'Contribuciones Open Source',
     'contributions.hero.subtitle':
       'Construyendo mejores herramientas y experiencias para desarrolladores a través de contribuciones significativas a proyectos open source',
+    'contributions.stats.heading': 'Estadísticas de Contribuciones',
     'contributions.stats.merged': 'Contribuciones Fusionadas',
     'contributions.stats.merged.desc':
       'Mejoras de código listas para producción',
@@ -350,6 +352,7 @@ export const ui = {
     'contributions.hero.title': 'Kode Irekiko Ekarpenak',
     'contributions.hero.subtitle':
       'Garatzaile-tresna eta esperientzia hobeak eraikitzen kode irekiko proiektuetara ekapen esanguratsuak eginez',
+    'contributions.stats.heading': 'Ekarpenen Estatistikak',
     'contributions.stats.merged': 'Bateratutako Ekarpenak',
     'contributions.stats.merged.desc':
       'Produkziora prest dauden kode-hobekuntzak',

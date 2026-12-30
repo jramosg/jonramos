@@ -5,7 +5,11 @@ import {
   getContributionStats,
   getContributionsByTier,
 } from '@/data/contributions';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import {
+  englishLangAttrs,
+  getLangFromUrl,
+  useTranslations,
+} from '../i18n/utils';
 
 import cljKondoLogo from '@/assets/clj-kondo.png';
 import calvaLogo from '@/assets/calva.png';
@@ -14,6 +18,7 @@ import kitLogo from '@/assets/kit.png';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const enAttrs = englishLangAttrs(lang);
 
 const stats = getContributionStats();
 
@@ -73,7 +78,7 @@ const projectLogos: Record<string, any> = {
             <h3>{project.name}</h3>
             <span class="count">{project.contributions.length}</span>
           </div>
-          <ul class="prs">
+          <ul class="prs" {...enAttrs}>
             {preview.map((c) => <li>
               <a href={c.prLink} target="_blank" rel="noopener noreferrer">
                 {c.title}

@@ -28,6 +28,10 @@ export function getLangPath(url: URL, lang: string): string {
   return `/${lang}${cleanRoute}`;
 }
 
+export function englishLangAttrs(lang: Langs): { lang?: 'en' } {
+  return lang === 'en' ? {} : { lang: 'en' };
+}
+
 export function formatDate(
   date: Date | string,
   lang: string = defaultLang,

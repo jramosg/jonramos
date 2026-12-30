@@ -1,8 +1,13 @@
 ---
-import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import {
+  englishLangAttrs,
+  getLangFromUrl,
+  useTranslations,
+} from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const enAttrs = englishLangAttrs(lang);
 
 const publications = [
   {
@@ -76,7 +81,7 @@ const publications = [
           </time>
 
           <div class="publication-body">
-            <h3 class="publication-title" itemprop="headline">
+            <h3 class="publication-title" itemprop="headline" {...enAttrs}>
               <a
                 href={publication.href}
                 target="_blank"
