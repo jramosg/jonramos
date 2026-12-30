@@ -85,26 +85,34 @@ const onHome = here === `/${lang}`;
     >
       <span class="menu-label">Menu</span>
     </button>
-  </nav>
 
-  <div class="drawer" id="drawer" aria-hidden="true">
-    <ul class="drawer-links">
-      <li>
-        <a href={local.href} class="drawer-link local" tabindex="-1">
-          {local.name}
-        </a>
-      </li>
-      {links.map((link) => <li>
-        <a href={link.href} class="drawer-link" tabindex="-1">
-          {link.name}
-        </a>
-      </li>)}
-    </ul>
-    <div class="drawer-tools">
-      <LanguagePicker />
-      <ThemeSwitcher id="theme-toggle-mobile" />
+    <div class="drawer" id="drawer" aria-hidden="true" inert>
+      <ul class="drawer-links">
+        <li>
+          <a
+            href={local.href}
+            class="drawer-link local"
+            aria-current={onPage(local.href) ? 'page' : undefined}
+          >
+            {local.name}
+          </a>
+        </li>
+        {links.map((link) => <li>
+          <a
+            href={link.href}
+            class="drawer-link"
+            aria-current={!link.spy && onPage(link.href) ? 'page' : undefined}
+          >
+            {link.name}
+          </a>
+        </li>)}
+      </ul>
+      <div class="drawer-tools">
+        <LanguagePicker />
+        <ThemeSwitcher id="theme-toggle-mobile" />
+      </div>
     </div>
-  </div>
+  </nav>
 </header>
 
 <script>
@@ -112,45 +120,75 @@ const onHome = here === `/${lang}`;
     const menuBtn = document.getElementById('menuBtn');
     const drawer = document.getElementById('drawer');
     const drawerLinks = document.querySelectorAll('.drawer-link');
+    const backgroundRegions = [
+      document.getElementById('main-content'),
+      document.querySelector('footer'),
+      document.querySelector<HTMLElement>('.skip-link'),
+    ].filter((el): el is HTMLElement => el !== null);
 
-    function toggleDrawer() {
-      const isOpen = drawer?.classList.contains('open');
+    const setBackgroundInert = (isInert: boolean) => {
+      backgroundRegions.forEach((region) => {
+        region.inert = isInert;
+      });
+    };
 
-      if (isOpen) {
-        drawer?.classList.remove('open');
-        menuBtn?.classList.remove('open');
-        menuBtn?.setAttribute('aria-expanded', 'false');
-        drawer?.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        drawerLinks.forEach((link) => {
-          link.setAttribute('tabindex', '-1');
-        });
-      } else {
-        drawer?.classList.add('open');
-        menuBtn?.classList.add('open');
-        menuBtn?.setAttribute('aria-expanded', 'true');
-        drawer?.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        drawerLinks.forEach((link) => {
-          link.setAttribute('tabindex', '0');
-        });
+    const setDrawerOpen = (open: boolean, returnFocus = false) => {
+      if (!drawer) return;
+
+      drawer.classList.toggle('open', open);
+      menuBtn?.classList.toggle('open', open);
+      menuBtn?.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+      drawer.inert = !open;
+      setBackgroundInert(open);
+      document.body.style.overflow = open ? 'hidden' : '';
+
+      if (open) {
+        const firstFocusable = drawer.querySelector<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        firstFocusable?.focus();
+      } else if (returnFocus) {
+        menuBtn?.focus({ preventScroll: true });
       }
-    }
+    };
 
-    if (menuBtn) {
-      menuBtn.addEventListener('click', toggleDrawer);
-    }
+    const toggleDrawer = () => {
+      const isOpen = drawer?.classList.contains('open') ?? false;
+      setDrawerOpen(!isOpen, isOpen);
+    };
+
+    menuBtn?.addEventListener('click', toggleDrawer);
 
     drawerLinks.forEach((link) => {
-      link.addEventListener('click', toggleDrawer);
+      link.addEventListener('click', () => {
+        if (drawer?.classList.contains('open')) {
+          setDrawerOpen(false, true);
+        }
+      });
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && drawer?.classList.contains('open')) {
-        toggleDrawer();
-        menuBtn?.focus();
+        setDrawerOpen(false, true);
       }
     });
+
+    const desktopMedia = window.matchMedia('(min-width: 961px)');
+    const onDesktopChange = (e: MediaQueryListEvent) => {
+      if (e.matches && drawer?.classList.contains('open')) {
+        setDrawerOpen(false);
+      }
+    };
+    desktopMedia.addEventListener('change', onDesktopChange);
+
+    const cleanupDrawer = () => {
+      if (drawer?.classList.contains('open')) {
+        setDrawerOpen(false);
+      }
+    };
+    document.addEventListener('astro:before-swap', cleanupDrawer);
+    window.addEventListener('pagehide', cleanupDrawer);
 
     // Scroll-spy: flag the nav link whose section is currently in view.
     const spyLinks = Array.from(
