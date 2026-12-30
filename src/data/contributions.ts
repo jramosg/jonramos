@@ -915,7 +915,7 @@ export const projects: Project[] = [
       {
         title: 'Fix Undo After Insert Semicolon',
         description:
-          'Fixed the insertSemiColon function to perform all edits in a single document model transaction, enabling proper undo behavior. Previously, the semicolon insertion required multiple separate edits that could not be undone as a single operation. Now, inserting and undoing semicolons works seamlessly as an atomic operation.',
+          'Fixed the insertSemiColon function to perform all edits in a single document model transaction, enabling proper undo behavior. Previously, the semicolon insertion required multiple separate edits that could not be undone as a single operation. Now, inserting and undoing semicolons works cleanly as an atomic operation.',
         impact:
           'Improves editor UX by ensuring undo works correctly after inserting semicolons, reducing friction in the editing workflow',
         prLink: 'https://github.com/BetterThanTomorrow/calva/pull/3060',
@@ -1253,7 +1253,7 @@ export const projects: Project[] = [
         description:
           'Extended pair selection and dragging functionality to cond-> and cond->> threading forms, allowing intelligent selection and movement of test/expr pairs in threaded conditionals.',
         impact:
-          'Streamlines code refactoring workflows for threaded conditional forms',
+          'Simplifies code refactoring workflows for threaded conditional forms',
         prLink: 'https://github.com/BetterThanTomorrow/calva/pull/2996',
         date: '2026-01-30',
         tags: ['enhancement', 'paredit', 'selection', 'drag-sexp', 'threading'],

@@ -8,7 +8,7 @@ export const languages = {
 
 export const ui = {
   en: {
-    'meta.title': 'Jon Ramos - Software engineer and web developer in Gipuzkoa',
+    'meta.title': 'Jon Ramos | Software engineer and web developer in Gipuzkoa',
     'meta.description':
       'Software engineer in Urnieta, Gipuzkoa. Fast websites for local businesses around Donostia, and web applications in Clojure and ClojureScript.',
 
@@ -52,7 +52,7 @@ export const ui = {
     'publications.link': 'Open in PMC',
     'publications.listLabel': 'Scientific publications',
 
-    'projects.title': 'Selected Projects',
+    'projects.title': 'Selected projects',
     'projects.subtitle':
       "A selection of projects I've built and contributed to",
     'projects.featured': 'Featured',
@@ -80,7 +80,7 @@ export const ui = {
     'contact.form.name': 'Name',
     'contact.form.email': 'Email',
     'contact.form.message': 'Message',
-    'contact.form.title': 'Contact Me Directly',
+    'contact.form.title': 'Contact me directly',
     'contact.form.description':
       "Got a question or proposal? Fill out the form and I'll get back to you shortly.",
     'contact.form.send': 'Send Message',
@@ -99,10 +99,10 @@ export const ui = {
     'email.membership.subject.membership-and-federation':
       'Membership and Federation Application',
 
-    'contributions.page.title': 'Open Source Contributions | Jon Ramos',
+    'contributions.page.title': 'Open source contributions | Jon Ramos',
     'contributions.page.description':
       'Merged pull requests to clj-kondo, Calva, Logseq, Kit and other Clojure tools: linters, editor support and developer experience fixes.',
-    'contributions.hero.title': 'Open Source Contributions',
+    'contributions.hero.title': 'Open source contributions',
     'contributions.hero.subtitle':
       'Building better developer tools and experiences through meaningful contributions to open source projects',
     'contributions.stats.merged': 'Merged Contributions',
@@ -129,7 +129,7 @@ export const ui = {
     'contributions.card.showLess': 'Show less',
   },
   es: {
-    'meta.title': 'Jon Ramos - Programador y desarrollador web en Gipuzkoa',
+    'meta.title': 'Jon Ramos | Programador y desarrollador web en Gipuzkoa',
     'meta.description':
       'Programador en Urnieta (Gipuzkoa). Páginas web rápidas para negocios de Donostia y alrededores, y aplicaciones web en Clojure y ClojureScript.',
 
@@ -173,7 +173,7 @@ export const ui = {
     'publications.link': 'Abrir en PMC',
     'publications.listLabel': 'Publicaciones científicas',
 
-    'projects.title': 'Proyectos Seleccionados',
+    'projects.title': 'Proyectos seleccionados',
     'projects.subtitle':
       'Una selección de proyectos que he construido y en los que he contribuido',
     'projects.featured': 'Destacado',
@@ -221,10 +221,10 @@ export const ui = {
     'email.membership.subject.membership-and-federation':
       'Solicitud de Membresía y Federación',
 
-    'contributions.page.title': 'Contribuciones Open Source | Jon Ramos',
+    'contributions.page.title': 'Contribuciones open source | Jon Ramos',
     'contributions.page.description':
       'Pull requests aceptados en clj-kondo, Calva, Logseq, Kit y otras herramientas de Clojure: linters, soporte de editores y mejoras de experiencia.',
-    'contributions.hero.title': 'Contribuciones Open Source',
+    'contributions.hero.title': 'Contribuciones open source',
     'contributions.hero.subtitle':
       'Construyendo mejores herramientas y experiencias para desarrolladores a través de contribuciones significativas a proyectos open source',
     'contributions.stats.merged': 'Contribuciones Fusionadas',
@@ -253,7 +253,7 @@ export const ui = {
     'contributions.card.showLess': 'Ver menos',
   },
   eu: {
-    'meta.title': 'Jon Ramos - Programatzailea eta web garatzailea Gipuzkoan',
+    'meta.title': 'Jon Ramos | Programatzailea eta web garatzailea Gipuzkoan',
     'meta.description':
       'Programatzailea Urnietan (Gipuzkoa). Web orri azkarrak Donostia inguruko negozioentzat, eta web aplikazioak Clojure eta ClojureScript-en.',
 
@@ -344,10 +344,10 @@ export const ui = {
     'email.membership.subject.membership-and-federation':
       'Bazkidetza eta Federazio Eskaera',
 
-    'contributions.page.title': 'Kode Irekiko Ekarpenak | Jon Ramos',
+    'contributions.page.title': 'Kode irekiko ekarpenak | Jon Ramos',
     'contributions.page.description':
       'clj-kondo, Calva, Logseq, Kit eta beste Clojure tresna batzuetan onartutako pull requestak: linterrak, editoreen euskarria eta hobekuntzak.',
-    'contributions.hero.title': 'Kode Irekiko Ekarpenak',
+    'contributions.hero.title': 'Kode irekiko ekarpenak',
     'contributions.hero.subtitle':
       'Garatzaile-tresna eta esperientzia hobeak eraikitzen kode irekiko proiektuetara ekapen esanguratsuak eginez',
     'contributions.stats.merged': 'Bateratutako Ekarpenak',
