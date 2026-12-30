@@ -73,15 +73,12 @@ const projectLogos: Record<string, any> = {
 
     <section class="stats-section" aria-labelledby="stats-heading">
       <h2 id="stats-heading" class="visually-hidden">
-        Contribution statistics
+        {t('a11y.contributionStats')}
       </h2>
       <div class="container">
         <div class="stats-grid" role="list">
           <div class="stat-card" role="listitem">
-            <div
-              class="stat-value"
-              aria-label={`${stats.totalContributions} merged contributions`}
-            >
+            <div class="stat-value">
               {stats.totalContributions}
             </div>
             <div class="stat-label">{t('contributions.stats.merged')}</div>
@@ -90,10 +87,7 @@ const projectLogos: Record<string, any> = {
             </div>
           </div>
           <div class="stat-card" role="listitem">
-            <div
-              class="stat-value"
-              aria-label={`${stats.totalProjects} open source projects`}
-            >
+            <div class="stat-value">
               {stats.totalProjects}
             </div>
             <div class="stat-label">{t('contributions.stats.projects')}</div>
@@ -114,7 +108,7 @@ const projectLogos: Record<string, any> = {
               type="text"
               id="contribution-search"
               placeholder={t('contributions.filter.search')}
-              aria-label="Search contributions"
+              aria-label={t('a11y.searchContributions')}
             />
           </div>
           <div class="filter-group">
@@ -201,7 +195,10 @@ const projectLogos: Record<string, any> = {
                       target="_blank"
                       rel="noopener noreferrer"
                       class="project-link"
-                      aria-label={`View ${project.name} repository on GitHub`}
+                      aria-label={t('a11y.repositoryLink').replace(
+                        '{project}',
+                        project.name,
+                      )}
                     >
                       <GithubIcon width={18} height={18} aria-hidden="true" />
                       {t('contributions.card.repository')}

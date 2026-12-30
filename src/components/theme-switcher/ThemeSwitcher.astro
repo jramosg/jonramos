@@ -12,6 +12,7 @@ const { id = 'theme-toggle' } = Astro.props;
   class="theme-toggle"
   title={t('themeSwitcher.toggleTheme')}
   aria-label={t('themeSwitcher.toggleTheme')}
+  data-toggle-label={t('themeSwitcher.toggleTheme')}
 ></label>
 
 <style>
@@ -39,9 +40,13 @@ const { id = 'theme-toggle' } = Astro.props;
       if (!themeToggle) return;
       const checkboxId = themeToggle.id + '-checkbox';
       const expandCotoutId = themeToggle.id + '-expand-cutout';
+      const toggleLabel =
+        themeToggle.dataset.toggleLabel ||
+        themeToggle.getAttribute('aria-label') ||
+        '';
       themeToggle.innerHTML = `
   <input type="checkbox" id=${checkboxId} ${preferedTheme === 'dark' ? 'checked' : ''}/>
-  <span class="theme-toggle-sr">Toggle theme</span>
+  <span class="theme-toggle-sr"></span>
   <svg
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
@@ -60,6 +65,10 @@ const { id = 'theme-toggle' } = Astro.props;
     </g>
   </svg>
 `;
+      const srLabel = themeToggle.querySelector('.theme-toggle-sr');
+      if (srLabel) {
+        srLabel.textContent = toggleLabel;
+      }
     });
 
     const checkbox1 = document.getElementById(
