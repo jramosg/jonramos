@@ -9,6 +9,7 @@
     "check": "astro check",
     "preview": "astro preview",
     "astro": "astro",
+    "test": "node --test tests/*.test.ts",
     "format": "pnpm exec prettier . --write",
     "format:check": "pnpm exec prettier . --check",
     "copy:check": "node scripts/check-copy.mjs"

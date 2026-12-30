@@ -2,6 +2,12 @@ export const prerender = false;
 
 import type { APIContext } from 'astro';
 import { logger } from '@/logger';
+import {
+  createSpeedRateLimiter,
+  DEFAULT_MAX_ENTRIES,
+  parseTrustedProxyHops,
+  resolveClientIp,
+} from '@/utils/speedRateLimit';
 
 /**
  * Mobile PageSpeed score of a visitor's current website, for the
@@ -11,10 +17,8 @@ import { logger } from '@/logger';
  */
 
 const PSI = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
-const WINDOW_MS = 10 * 60 * 1000;
-const PER_IP = 5;
 const CACHE_MS = 60 * 60 * 1000;
-const MAX_ENTRIES = 2000;
+const MAX_CACHE_ENTRIES = DEFAULT_MAX_ENTRIES;
 
 interface Score {
   host: string;
@@ -22,7 +26,7 @@ interface Score {
   lcp: string | null;
 }
 
-const hits = new Map<string, number[]>();
+const rateLimiter = createSpeedRateLimiter();
 const cache = new Map<string, { at: number; body: Score }>();
 
 const json = (body: unknown, status = 200) =>
@@ -50,25 +54,35 @@ function publicUrl(raw: string): URL | null {
   return url;
 }
 
-function allowed(ip: string, now: number): boolean {
-  if (hits.size > MAX_ENTRIES) hits.clear();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (recent.length >= PER_IP) {
-    hits.set(ip, recent);
-    return false;
+function clientIp(context: APIContext): string {
+  let peerAddress: string | undefined;
+  try {
+    peerAddress = context.clientAddress;
+  } catch {
+    peerAddress = undefined;
   }
-  hits.set(ip, [...recent, now]);
-  return true;
+
+  const hops = parseTrustedProxyHops(
+    process.env.TRUSTED_PROXY_HOPS ?? import.meta.env.TRUSTED_PROXY_HOPS,
+  );
+  return resolveClientIp(
+    peerAddress,
+    context.request.headers.get('x-forwarded-for'),
+    hops,
+  );
 }
 
-function clientIp(context: APIContext): string {
-  const forwarded = context.request.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  try {
-    return context.clientAddress;
-  } catch {
-    return 'unknown';
+function setCacheEntry(target: string, now: number, body: Score): void {
+  if (!cache.has(target) && cache.size >= MAX_CACHE_ENTRIES) {
+    for (const [key, entry] of cache) {
+      if (now - entry.at >= CACHE_MS) cache.delete(key);
+    }
+    if (cache.size >= MAX_CACHE_ENTRIES) {
+      const oldestKey = cache.keys().next().value;
+      if (oldestKey !== undefined) cache.delete(oldestKey);
+    }
   }
+  cache.set(target, { at: now, body });
 }
 
 export async function POST(context: APIContext) {
@@ -84,7 +98,8 @@ export async function POST(context: APIContext) {
   const cached = cache.get(target);
   if (cached && now - cached.at < CACHE_MS) return json(cached.body);
 
-  if (!allowed(clientIp(context), now)) return json({ error: 'busy' }, 429);
+  const release = rateLimiter.acquire(clientIp(context), now);
+  if (!release) return json({ error: 'busy' }, 429);
 
   const query = new URLSearchParams({
     url: target,
@@ -113,10 +128,11 @@ export async function POST(context: APIContext) {
       score: Math.round(perf * 100),
       lcp: result.audits?.['largest-contentful-paint']?.displayValue ?? null,
     };
-    if (cache.size > MAX_ENTRIES) cache.clear();
-    cache.set(target, { at: now, body: score });
+    setCacheEntry(target, now, score);
     return json(score);
   } catch {
     return json({ error: 'busy' }, 504);
+  } finally {
+    release();
   }
 }
