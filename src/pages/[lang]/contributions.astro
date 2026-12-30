@@ -3,24 +3,17 @@ import { Image } from 'astro:assets';
 import Layout from '@/layouts/Layout.astro';
 import {
   projects,
-  getAllContributions,
   getContributionStats,
+  sortContributionsByDate,
 } from '@/data/contributions';
 import { getLangFromUrl, useTranslations } from '@/i18n/utils';
 import { languages } from '@/i18n/ui';
-
-import SearchIcon from '@/assets/icons/search.svg';
-import ChevronDownIcon from '@/assets/icons/chevron-down.svg';
-import GithubIcon from '@/assets/icons/github.svg';
-import ExternalLinkIcon from '@/assets/icons/external-link.svg';
-import ActivityIcon from '@/assets/icons/activity.svg';
-import GitPullRequestIcon from '@/assets/icons/git-pull-request.svg';
+import SpriteIcon from '@/components/SpriteIcon.astro';
 
 import cljKondoLogo from '@/assets/clj-kondo.png';
 import calvaLogo from '@/assets/calva.png';
 import logseqLogo from '@/assets/logseq.png';
 import kitLogo from '@/assets/kit.png';
-import { sortContributionsByDate } from '@/data/contributions';
 
 export async function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({
@@ -31,7 +24,6 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const stats = getContributionStats();
-const allContributions = getAllContributions();
 
 // Map project names to imported logos
 const projectLogos: Record<string, any> = {
@@ -54,6 +46,87 @@ const projectLogos: Record<string, any> = {
     itemscope
     itemtype="https://schema.org/CollectionPage"
   >
+    <svg class="icon-sprite" aria-hidden="true">
+      <defs>
+        <symbol
+          id="icon-search"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </symbol>
+        <symbol
+          id="icon-chevron-down"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </symbol>
+        <symbol
+          id="icon-github"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+          ></path>
+        </symbol>
+        <symbol
+          id="icon-external-link"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+          ></path>
+          <path
+            d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+          ></path>
+        </symbol>
+        <symbol
+          id="icon-activity"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </symbol>
+        <symbol
+          id="icon-git-pull-request"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="18" cy="18" r="3"></circle>
+          <circle cx="6" cy="6" r="3"></circle>
+          <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
+          <line x1="6" y1="9" x2="6" y2="21"></line>
+        </symbol>
+      </defs>
+    </svg>
     <meta itemprop="name" content={t('contributions.page.title')} />
     <meta
       itemprop="description"
@@ -109,7 +182,7 @@ const projectLogos: Record<string, any> = {
       <div class="container">
         <div class="filters-container">
           <div class="search-box">
-            <SearchIcon width={20} height={20} />
+            <SpriteIcon name="search" />
             <input
               type="text"
               id="contribution-search"
@@ -127,7 +200,7 @@ const projectLogos: Record<string, any> = {
                 <span id="selected-project-text"
                   >{t('contributions.filter.all')}</span
                 >
-                <ChevronDownIcon width={16} height={16} class="chevron-icon" />
+                <SpriteIcon name="chevron-down" class="chevron-icon" />
               </button>
               <div class="select-content" role="listbox">
                 <div
@@ -203,7 +276,7 @@ const projectLogos: Record<string, any> = {
                       class="project-link"
                       aria-label={`View ${project.name} repository on GitHub`}
                     >
-                      <GithubIcon width={18} height={18} aria-hidden="true" />
+                      <SpriteIcon name="github" />
                       {t('contributions.card.repository')}
                     </a>
                     {project.website &&
@@ -213,7 +286,7 @@ const projectLogos: Record<string, any> = {
                         rel="noopener noreferrer"
                         class="project-link"
                       >
-                        <ExternalLinkIcon width={18} height={18} />
+                        <SpriteIcon name="external-link" />
                         {t('contributions.card.website')}
                       </a>}
                   </div>
@@ -230,7 +303,6 @@ const projectLogos: Record<string, any> = {
                 <div class="contributions-list" data-contributions-list>
                   {sortedContributions.map((contribution, index) => <div
                     class={`contribution-item ${index >= INITIAL_COUNT ? 'hidden-contribution' : ''}`}
-                    data-search-text={`${contribution.title} ${contribution.description} ${contribution.tags?.join(' ')}`.toLowerCase()}
                   >
                     <div class="contribution-number">
                       {String(index + 1).padStart(2, '0')}
@@ -240,7 +312,10 @@ const projectLogos: Record<string, any> = {
                         <h5 class="contribution-title">
                           {contribution.title}
                         </h5>
-                        <time class="contribution-date">
+                        <time
+                          class="contribution-date"
+                          datetime={contribution.date}
+                        >
                           {new Date(contribution.date).toLocaleDateString(
                             lang,
                             {
@@ -254,7 +329,7 @@ const projectLogos: Record<string, any> = {
                         {contribution.description}
                       </p>
                       {contribution.impact && <div class="contribution-impact">
-                        <ActivityIcon width={16} height={16} />
+                        <SpriteIcon name="activity" />
                         <span>{contribution.impact}</span>
                       </div>}
                       <div class="contribution-footer">
@@ -269,7 +344,7 @@ const projectLogos: Record<string, any> = {
                           rel="noopener noreferrer"
                           class="pr-link"
                         >
-                          <GitPullRequestIcon width={16} height={16} />
+                          <SpriteIcon name="git-pull-request" />
                           {t('contributions.card.viewPR')}
                         </a>}
                       </div>
@@ -303,41 +378,12 @@ const projectLogos: Record<string, any> = {
         <h2 id="timeline-section-title" class="section-title">
           {t('contributions.section.timeline')}
         </h2>
-        <div class="timeline" role="list">
-          {allContributions.map((contribution) => <div
-            class="timeline-item"
-            role="listitem"
-            data-project={contribution.projectName.toLowerCase()}
-          >
-            <div class="timeline-marker" aria-hidden="true" />
-            <div class="timeline-content">
-              <time class="timeline-date">
-                {new Date(contribution.date).toLocaleDateString(lang, {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </time>
-              <h3 class="timeline-title">{contribution.title}</h3>
-              <div class="timeline-project">
-                <a
-                  href={`#${contribution.projectName.toLowerCase()}`}
-                  class="project-badge"
-                >
-                  {contribution.projectName}
-                </a>
-              </div>
-              {contribution.prLink && <a
-                href={contribution.prLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="timeline-link"
-              >
-                {t('contributions.timeline.viewPR')}
-              </a>}
-            </div>
-          </div>)}
-        </div>
+        <div
+          class="timeline"
+          role="list"
+          data-lang={lang}
+          data-view-pr-label={t('contributions.timeline.viewPR')}
+        ></div>
       </div>
     </section>
   </article>
@@ -346,6 +392,13 @@ const projectLogos: Record<string, any> = {
 <style>
   .contributions-page {
     padding-top: 0;
+  }
+
+  .icon-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
   }
 
   .visually-hidden {
@@ -485,9 +538,11 @@ const projectLogos: Record<string, any> = {
     align-items: center;
   }
 
-  .search-box svg {
+  .search-box :global(svg) {
     position: absolute;
     left: 1rem;
+    width: 20px;
+    height: 20px;
     color: var(--color-text-muted);
   }
 
@@ -546,12 +601,15 @@ const projectLogos: Record<string, any> = {
     box-shadow: none;
   }
 
-  .chevron-icon {
+  .select-trigger :global(.chevron-icon) {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
     color: var(--color-text-muted);
     transition: transform 0.2s ease;
   }
 
-  .custom-select.open .chevron-icon {
+  .custom-select.open :global(.chevron-icon) {
     transform: rotate(180deg);
   }
 
@@ -717,6 +775,12 @@ const projectLogos: Record<string, any> = {
     transform: translateX(3px);
   }
 
+  .project-link :global(svg) {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
   .contributions-section {
     margin-top: 2rem;
   }
@@ -830,6 +894,12 @@ const projectLogos: Record<string, any> = {
     border-left: 3px solid var(--color-accent);
   }
 
+  .contribution-impact :global(svg) {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
   .contribution-footer {
     display: flex;
     justify-content: space-between;
@@ -870,6 +940,12 @@ const projectLogos: Record<string, any> = {
     transform: translateX(3px);
   }
 
+  .pr-link :global(svg) {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
   /* Timeline Section */
   .timeline-section {
     padding: 4rem 0 6rem;
@@ -893,13 +969,13 @@ const projectLogos: Record<string, any> = {
     background: var(--color-border);
   }
 
-  .timeline-item {
+  .timeline :global(.timeline-item) {
     position: relative;
     margin-bottom: 3rem;
     padding-left: 2rem;
   }
 
-  .timeline-marker {
+  .timeline :global(.timeline-marker) {
     position: absolute;
     left: -0.5rem;
     top: 0.5rem;
@@ -911,7 +987,7 @@ const projectLogos: Record<string, any> = {
     box-shadow: none;
   }
 
-  .timeline-content {
+  .timeline :global(.timeline-content) {
     background: var(--color-bg);
     border: 1px solid var(--color-border);
     border-radius: 2px;
@@ -919,12 +995,12 @@ const projectLogos: Record<string, any> = {
     transition: all 0.2s;
   }
 
-  .timeline-content:hover {
+  .timeline :global(.timeline-content:hover) {
     border-color: var(--color-primary);
     box-shadow: none;
   }
 
-  .timeline-date {
+  .timeline :global(.timeline-date) {
     font-size: 0.875rem;
     color: var(--color-text-muted);
     font-weight: 600;
@@ -932,18 +1008,18 @@ const projectLogos: Record<string, any> = {
     margin-bottom: 0.5rem;
   }
 
-  .timeline-title {
+  .timeline :global(.timeline-title) {
     font-size: 1.125rem;
     font-weight: 600;
     color: var(--color-text);
     margin: 0 0 0.75rem 0;
   }
 
-  .timeline-project {
+  .timeline :global(.timeline-project) {
     margin-bottom: 0.75rem;
   }
 
-  .project-badge {
+  .timeline :global(.project-badge) {
     font-size: 0.8rem;
     color: var(--color-primary);
     background: rgba(49, 153, 155, 0.1);
@@ -954,19 +1030,19 @@ const projectLogos: Record<string, any> = {
     transition: all 0.2s;
   }
 
-  .project-badge:hover {
+  .timeline :global(.project-badge:hover) {
     background: rgba(49, 153, 155, 0.2);
     transform: translateX(2px);
   }
 
-  .timeline-link {
+  .timeline :global(.timeline-link) {
     font-size: 0.875rem;
     color: var(--color-primary);
     font-weight: 600;
     transition: all 0.2s;
   }
 
-  .timeline-link:hover {
+  .timeline :global(.timeline-link:hover) {
     color: var(--color-secondary);
   }
 
@@ -1029,7 +1105,7 @@ const projectLogos: Record<string, any> = {
       padding-left: 1.5rem;
     }
 
-    .timeline-item {
+    .timeline :global(.timeline-item) {
       padding-left: 1.5rem;
     }
   }
@@ -1075,7 +1151,7 @@ const projectLogos: Record<string, any> = {
 
   .project-card,
   .contribution-item,
-  .timeline-content,
+  .timeline :global(.timeline-content),
   .filters-container {
     background: var(--ground-raised);
     border: 1px solid var(--rule-strong);
@@ -1083,7 +1159,7 @@ const projectLogos: Record<string, any> = {
 
   .project-card:hover,
   .contribution-item:hover,
-  .timeline-content:hover {
+  .timeline :global(.timeline-content:hover) {
     transform: none;
     border-color: var(--ink);
   }
@@ -1101,101 +1177,343 @@ const projectLogos: Record<string, any> = {
 </style>
 
 <script>
+  let contributionsAbortController: AbortController | null = null;
+  let timelineObserver: IntersectionObserver | null = null;
+
+  interface TimelineEntry {
+    dateStr: string;
+    timestamp: number;
+    title: string;
+    projectKey: string;
+    projectName: string;
+    prLink: string;
+  }
+
+  interface IndexedContribution {
+    item: Element;
+    searchText: string;
+  }
+
+  interface IndexedProjectCard {
+    card: HTMLElement;
+    project: string;
+    showMoreBtn: HTMLElement | null;
+    contributions: IndexedContribution[];
+  }
+
   function initContributions() {
+    contributionsAbortController?.abort();
+    contributionsAbortController = new AbortController();
+    const { signal } = contributionsAbortController;
+
+    timelineObserver?.disconnect();
+    timelineObserver = null;
+
+    if (!document.querySelector('.contributions-page')) {
+      return;
+    }
+
     const searchInput = document.getElementById(
       'contribution-search',
-    ) as HTMLInputElement;
+    ) as HTMLInputElement | null;
     const projectSelect = document.getElementById('project-select');
     const selectTrigger = projectSelect?.querySelector(
       '.select-trigger',
-    ) as HTMLButtonElement;
+    ) as HTMLButtonElement | null;
     const selectOptions = projectSelect?.querySelectorAll('.select-option');
     const selectedText = document.getElementById('selected-project-text');
 
-    const projectCards = document.querySelectorAll('.project-card');
+    const projectCardNodes = document.querySelectorAll('.project-card');
     const showMoreBtns = document.querySelectorAll('.show-more-btn');
-    const timelineItems = document.querySelectorAll('.timeline-item');
+    const timelineSection = document.querySelector('.timeline-section');
+    const timelineContainer = document.querySelector(
+      '.timeline',
+    ) as HTMLElement | null;
+
+    // Build and cache each card's lowercase search string once on load
+    const indexedCards: IndexedProjectCard[] = Array.from(projectCardNodes).map(
+      (card) => {
+        const project = card.getAttribute('data-project') || '';
+        const showMoreBtn = card.querySelector(
+          '.show-more-btn',
+        ) as HTMLElement | null;
+        const contributions: IndexedContribution[] = Array.from(
+          card.querySelectorAll('.contribution-item'),
+        ).map((item) => {
+          const title =
+            item.querySelector('.contribution-title')?.textContent?.trim() ||
+            '';
+          const description =
+            item
+              .querySelector('.contribution-description')
+              ?.textContent?.trim() || '';
+          const tags = Array.from(item.querySelectorAll('.tag'))
+            .map((tag) => tag.textContent?.trim() || '')
+            .join(' ');
+          return {
+            item,
+            searchText: `${title} ${description} ${tags}`.toLowerCase(),
+          };
+        });
+
+        return {
+          card: card as HTMLElement,
+          project,
+          showMoreBtn,
+          contributions,
+        };
+      },
+    );
 
     let currentProject = 'all';
+    let timelineItems: HTMLElement[] = timelineContainer
+      ? Array.from(
+          timelineContainer.querySelectorAll<HTMLElement>('.timeline-item'),
+        )
+      : [];
+
+    function renderTimeline() {
+      if (!timelineContainer) return;
+      if (timelineContainer.childElementCount > 0) {
+        timelineItems = Array.from(
+          timelineContainer.querySelectorAll<HTMLElement>('.timeline-item'),
+        );
+        return;
+      }
+
+      const lang = timelineContainer.getAttribute('data-lang') || 'en';
+      const viewPrLabel =
+        timelineContainer.getAttribute('data-view-pr-label') || 'View PR →';
+
+      const entries: TimelineEntry[] = [];
+      projectCardNodes.forEach((card) => {
+        const projectKey = card.getAttribute('data-project') || '';
+        const projectName =
+          card.querySelector('.project-name')?.textContent?.trim() ||
+          projectKey;
+
+        card.querySelectorAll('.contribution-item').forEach((item) => {
+          const dateStr =
+            item
+              .querySelector('.contribution-date')
+              ?.getAttribute('datetime') || '';
+          const timestamp = dateStr ? new Date(dateStr).getTime() : 0;
+          const title =
+            item.querySelector('.contribution-title')?.textContent?.trim() ||
+            '';
+          const prLink =
+            item.querySelector('.pr-link')?.getAttribute('href') || '';
+
+          entries.push({
+            dateStr,
+            timestamp,
+            title,
+            projectKey,
+            projectName,
+            prLink,
+          });
+        });
+      });
+
+      entries.sort((a, b) => b.timestamp - a.timestamp);
+
+      const fragment = document.createDocumentFragment();
+      const createdItems: HTMLElement[] = [];
+
+      for (const entry of entries) {
+        const itemEl = document.createElement('div');
+        itemEl.className = 'timeline-item';
+        itemEl.setAttribute('role', 'listitem');
+        itemEl.setAttribute('data-project', entry.projectKey);
+
+        const markerEl = document.createElement('div');
+        markerEl.className = 'timeline-marker';
+        markerEl.setAttribute('aria-hidden', 'true');
+        itemEl.appendChild(markerEl);
+
+        const contentEl = document.createElement('div');
+        contentEl.className = 'timeline-content';
+
+        const timeEl = document.createElement('time');
+        timeEl.className = 'timeline-date';
+        if (entry.dateStr) {
+          timeEl.setAttribute('datetime', entry.dateStr);
+          timeEl.textContent = new Date(entry.dateStr).toLocaleDateString(
+            lang,
+            {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            },
+          );
+        }
+        contentEl.appendChild(timeEl);
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'timeline-title';
+        titleEl.textContent = entry.title;
+        contentEl.appendChild(titleEl);
+
+        const projectDiv = document.createElement('div');
+        projectDiv.className = 'timeline-project';
+        const badgeLink = document.createElement('a');
+        badgeLink.href = `#${entry.projectKey}`;
+        badgeLink.className = 'project-badge';
+        badgeLink.textContent = entry.projectName;
+        projectDiv.appendChild(badgeLink);
+        contentEl.appendChild(projectDiv);
+
+        if (entry.prLink) {
+          const prAnchor = document.createElement('a');
+          prAnchor.href = entry.prLink;
+          prAnchor.target = '_blank';
+          prAnchor.rel = 'noopener noreferrer';
+          prAnchor.className = 'timeline-link';
+          prAnchor.textContent = viewPrLabel;
+          contentEl.appendChild(prAnchor);
+        }
+
+        itemEl.appendChild(contentEl);
+        fragment.appendChild(itemEl);
+        createdItems.push(itemEl);
+      }
+
+      timelineContainer.appendChild(fragment);
+      timelineItems = createdItems;
+      timelineObserver?.disconnect();
+      timelineObserver = null;
+    }
+
+    function filterTimeline(searchTerm: string, selectedProject: string) {
+      timelineItems.forEach((item) => {
+        const title =
+          item.querySelector('.timeline-title')?.textContent?.toLowerCase() ||
+          '';
+        const project = item.getAttribute('data-project') || '';
+
+        const matchesSearch = title.includes(searchTerm);
+        const matchesProject =
+          selectedProject === 'all' || project === selectedProject;
+
+        item.style.display = matchesSearch && matchesProject ? 'block' : 'none';
+      });
+    }
+
+    if (timelineSection && timelineContainer) {
+      if (timelineContainer.childElementCount === 0) {
+        if ('IntersectionObserver' in window) {
+          timelineObserver = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                renderTimeline();
+                filterTimeline(
+                  searchInput?.value.toLowerCase() || '',
+                  currentProject,
+                );
+              }
+            },
+            { rootMargin: '400px 0px' },
+          );
+          timelineObserver.observe(timelineSection);
+        } else {
+          renderTimeline();
+        }
+      }
+    }
 
     // Custom Select Logic
-    selectTrigger?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = projectSelect?.classList.toggle('open');
-      selectTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
+    selectTrigger?.addEventListener(
+      'click',
+      (e) => {
+        e.stopPropagation();
+        const isOpen = projectSelect?.classList.toggle('open');
+        selectTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      },
+      { signal },
+    );
 
-    document.addEventListener('click', () => {
-      projectSelect?.classList.remove('open');
-      selectTrigger?.setAttribute('aria-expanded', 'false');
-    });
-
-    // Open with ArrowDown from the trigger, focusing the first option.
-    selectTrigger?.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        projectSelect?.classList.add('open');
-        selectTrigger.setAttribute('aria-expanded', 'true');
-        (selectOptions?.[0] as HTMLElement | undefined)?.focus();
-      }
-    });
-
-    selectOptions?.forEach((option, index) => {
-      option.addEventListener('click', () => {
-        const value = option.getAttribute('data-value') || 'all';
-        currentProject = value;
-
-        // Update UI
-        selectOptions.forEach((opt) => {
-          opt.classList.remove('selected');
-          opt.setAttribute('aria-selected', 'false');
-        });
-        option.classList.add('selected');
-        option.setAttribute('aria-selected', 'true');
-        if (selectedText) selectedText.textContent = option.textContent;
-
+    document.addEventListener(
+      'click',
+      () => {
         projectSelect?.classList.remove('open');
         selectTrigger?.setAttribute('aria-expanded', 'false');
+      },
+      { signal },
+    );
 
-        updateFilters();
-      });
+    // Open with ArrowDown from the trigger, focusing the first option.
+    selectTrigger?.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          projectSelect?.classList.add('open');
+          selectTrigger.setAttribute('aria-expanded', 'true');
+          (selectOptions?.[0] as HTMLElement | undefined)?.focus();
+        }
+      },
+      { signal },
+    );
 
-      option.addEventListener('keydown', (e) => {
-        const ke = e as KeyboardEvent;
-        if (ke.key === 'Enter' || ke.key === ' ') {
-          ke.preventDefault();
-          (option as HTMLElement).click();
-          selectTrigger?.focus();
-        } else if (ke.key === 'ArrowDown') {
-          ke.preventDefault();
-          (selectOptions[index + 1] as HTMLElement | undefined)?.focus();
-        } else if (ke.key === 'ArrowUp') {
-          ke.preventDefault();
-          (selectOptions[index - 1] as HTMLElement | undefined)?.focus();
-        } else if (ke.key === 'Escape') {
+    selectOptions?.forEach((option, index) => {
+      option.addEventListener(
+        'click',
+        () => {
+          const value = option.getAttribute('data-value') || 'all';
+          currentProject = value;
+
+          // Update UI
+          selectOptions.forEach((opt) => {
+            opt.classList.remove('selected');
+            opt.setAttribute('aria-selected', 'false');
+          });
+          option.classList.add('selected');
+          option.setAttribute('aria-selected', 'true');
+          if (selectedText) selectedText.textContent = option.textContent;
+
           projectSelect?.classList.remove('open');
           selectTrigger?.setAttribute('aria-expanded', 'false');
-          selectTrigger?.focus();
-        }
-      });
+
+          updateFilters();
+        },
+        { signal },
+      );
+
+      option.addEventListener(
+        'keydown',
+        (e) => {
+          const ke = e as KeyboardEvent;
+          if (ke.key === 'Enter' || ke.key === ' ') {
+            ke.preventDefault();
+            (option as HTMLElement).click();
+            selectTrigger?.focus();
+          } else if (ke.key === 'ArrowDown') {
+            ke.preventDefault();
+            (selectOptions[index + 1] as HTMLElement | undefined)?.focus();
+          } else if (ke.key === 'ArrowUp') {
+            ke.preventDefault();
+            (selectOptions[index - 1] as HTMLElement | undefined)?.focus();
+          } else if (ke.key === 'Escape') {
+            projectSelect?.classList.remove('open');
+            selectTrigger?.setAttribute('aria-expanded', 'false');
+            selectTrigger?.focus();
+          }
+        },
+        { signal },
+      );
     });
 
     function updateFilters() {
       const searchTerm = searchInput?.value.toLowerCase() || '';
       const selectedProject = currentProject;
 
-      projectCards.forEach((card) => {
-        const project = card.getAttribute('data-project');
-        const contributions = card.querySelectorAll('.contribution-item');
-        const showMoreBtn = card.querySelector('.show-more-btn') as HTMLElement;
-
+      indexedCards.forEach(({ card, project, showMoreBtn, contributions }) => {
         let hasVisibleContributions = false;
         let visibleCount = 0;
         const isExpanded =
           showMoreBtn?.getAttribute('data-expanded') === 'true';
 
-        contributions.forEach((item) => {
-          const searchText = item.getAttribute('data-search-text') || '';
+        contributions.forEach(({ item, searchText }) => {
           const matchesSearch = searchText.includes(searchTerm);
           const matchesProject =
             selectedProject === 'all' || project === selectedProject;
@@ -1219,7 +1537,7 @@ const projectLogos: Record<string, any> = {
         });
 
         if (hasVisibleContributions) {
-          (card as HTMLElement).style.display = 'block';
+          card.style.display = 'block';
           if (showMoreBtn) {
             // Hide show more button if we are filtering
             if (searchTerm !== '' || selectedProject !== 'all') {
@@ -1229,53 +1547,43 @@ const projectLogos: Record<string, any> = {
             }
           }
         } else {
-          (card as HTMLElement).style.display = 'none';
+          card.style.display = 'none';
         }
       });
 
-      // Filter timeline items too
-      timelineItems.forEach((item) => {
-        const title =
-          item.querySelector('.timeline-title')?.textContent?.toLowerCase() ||
-          '';
-        const project = item.getAttribute('data-project') || '';
-
-        const matchesSearch = title.includes(searchTerm);
-        const matchesProject =
-          selectedProject === 'all' || project === selectedProject;
-
-        if (matchesSearch && matchesProject) {
-          (item as HTMLElement).style.display = 'block';
-        } else {
-          (item as HTMLElement).style.display = 'none';
-        }
-      });
+      // Ensure timeline is built on first filter interaction and sync visibility
+      renderTimeline();
+      filterTimeline(searchTerm, selectedProject);
     }
 
-    searchInput?.addEventListener('input', updateFilters);
+    searchInput?.addEventListener('input', updateFilters, { signal });
 
     showMoreBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const card = btn.closest('.project-card');
-        const list = card?.querySelector('[data-contributions-list]');
-        const items = list?.querySelectorAll('.contribution-item');
-        const isExpanded = btn.getAttribute('data-expanded') === 'true';
+      btn.addEventListener(
+        'click',
+        () => {
+          const card = btn.closest('.project-card');
+          const list = card?.querySelector('[data-contributions-list]');
+          const items = list?.querySelectorAll('.contribution-item');
+          const isExpanded = btn.getAttribute('data-expanded') === 'true';
 
-        if (isExpanded) {
-          items?.forEach((item, index) => {
-            if (index >= 5) item.classList.add('hidden-contribution');
-          });
-          btn.textContent = btn.getAttribute('data-show-more-text');
-          btn.setAttribute('data-expanded', 'false');
-          card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          items?.forEach((item) =>
-            item.classList.remove('hidden-contribution'),
-          );
-          btn.textContent = btn.getAttribute('data-show-less-text');
-          btn.setAttribute('data-expanded', 'true');
-        }
-      });
+          if (isExpanded) {
+            items?.forEach((item, index) => {
+              if (index >= 5) item.classList.add('hidden-contribution');
+            });
+            btn.textContent = btn.getAttribute('data-show-more-text');
+            btn.setAttribute('data-expanded', 'false');
+            card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            items?.forEach((item) =>
+              item.classList.remove('hidden-contribution'),
+            );
+            btn.textContent = btn.getAttribute('data-show-less-text');
+            btn.setAttribute('data-expanded', 'true');
+          }
+        },
+        { signal },
+      );
     });
   }
 
