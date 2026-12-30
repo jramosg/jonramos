@@ -37,11 +37,11 @@ export const ui = {
     'experience.present': 'Present',
     'experience.role': 'Software Engineer',
     'experience.ubikare_desc':
-      'Developing Naiha, a healthcare platform built with Clojure, ClojureScript, and Datomic. Focusing on building robust, data-driven applications for the healthcare sector.',
+      'Building Naiha, a clinical healthcare platform written in Clojure, ClojureScript, and Datomic.',
     'experience.highlight1':
       'Building Naiha end to end: from the data model to the user interface.',
     'experience.highlight2':
-      'Designing robust, data-driven systems for the healthcare sector.',
+      'Supporting clinical data infrastructure for multicenter research with the COVID-19 Spanish ICU Network.',
     'experience.highlight3':
       'Upstreaming fixes to the open source tools the team relies on.',
 
@@ -59,21 +59,21 @@ export const ui = {
     'projects.naiha_desc':
       "The healthcare platform I build at Ubikare: the application itself, in Clojure, ClojureScript and Datomic. naiha.io is the product's website, made by the company.",
     'projects.laguntza_desc':
-      'Professional physiotherapy clinic website. Multilingual (Basque/Spanish) with interactive Leaflet maps, GSAP animations, and accessibility-first design.',
+      'Website for a physiotherapy clinic in Gipuzkoa. Bilingual (Basque/Spanish) with interactive Leaflet maps, GSAP animations, and accessible markup.',
     'projects.besaide_desc':
-      'A multilingual (Basque/Spanish) website for Besaide Mendizale Elkartea. Built with Astro and Keystatic CMS, with i18n routing, accessibility-first components and zero-JS navigation.',
+      'Bilingual (Basque/Spanish) website for Besaide Mendizale Elkartea. Built with Astro and Keystatic CMS, with i18n routing, accessible components, and zero-JS navigation.',
     'projects.colortools_desc':
       'A Clojure and ClojureScript color library: conversion, palettes, accessible themes and WCAG contrast, with an interactive demo.',
     'projects.jon_nested_menu_desc':
       'A nested MUI menu library for Reagent/ClojureScript and React: dropdowns, a right-click context menu, per-item icons, custom labels and keyboard navigation. Published to Clojars and npm.',
     'projects.norwegian_singles_desc':
-      'A high-performance training plan generator based on the Norwegian Singles methodology. Built with Astro and React.',
+      'Running training plan generator based on the Norwegian Singles methodology. Built with Astro and React.',
     'projects.newton_desc':
-      'Educational deep-dive into polynomial interpolation: Newton, Lagrange, barycentric and cubic splines in Python, with an interactive Newton demo in JavaScript. Explores Chebyshev nodes, the Runge phenomenon and benchmarks.',
+      'Guide to polynomial interpolation covering Newton, Lagrange, barycentric, and cubic splines in Python, with an interactive Newton demo in JavaScript. Covers Chebyshev nodes, the Runge phenomenon, and benchmarks.',
 
     'contact.title': 'Get in touch',
     'contact.text':
-      'Software developer based in Urnieta, Basque Country (Euskal Herria). Available for professional connections and technical discussions.',
+      'Software engineer based in Urnieta, Gipuzkoa. Open to local web projects, Clojure work, and technical conversations.',
     'contact.email': 'Email',
     'contact.github': 'GitHub',
     'contact.linkedin': 'LinkedIn',
@@ -104,11 +104,12 @@ export const ui = {
       'Merged pull requests to clj-kondo, Calva, Logseq, Kit and other Clojure tools: linters, editor support and developer experience fixes.',
     'contributions.hero.title': 'Open source contributions',
     'contributions.hero.subtitle':
-      'Building better developer tools and experiences through meaningful contributions to open source projects',
+      'Merged pull requests for Clojure linters, editor plugins, and developer tools.',
     'contributions.stats.merged': 'Merged Contributions',
-    'contributions.stats.merged.desc': 'Production-ready code improvements',
+    'contributions.stats.merged.desc': 'Merged upstream pull requests',
     'contributions.stats.projects': 'Projects',
-    'contributions.stats.projects.desc': 'Widely-used open source tools',
+    'contributions.stats.projects.desc':
+      'Clojure and developer tool repositories',
     'contributions.stats.technologies': 'Technologies',
     'contributions.section.projects': 'Projects',
     'contributions.section.timeline': 'Contribution Timeline',
@@ -158,11 +159,11 @@ export const ui = {
     'experience.present': 'Presente',
     'experience.role': 'Ingeniero de Software',
     'experience.ubikare_desc':
-      'Desarrollando Naiha, una plataforma de salud construida con Clojure, ClojureScript y Datomic. Enfocado en crear aplicaciones robustas y orientadas a datos para el sector salud.',
+      'Desarrollo Naiha, una plataforma sanitaria creada con Clojure, ClojureScript y Datomic.',
     'experience.highlight1':
       'Construyendo Naiha de principio a fin: del modelo de datos a la interfaz.',
     'experience.highlight2':
-      'Diseñando sistemas robustos y orientados a datos para el sector salud.',
+      'Manteniendo la infraestructura de datos clínicos para la investigación multicéntrica con la Red de UCI Española para COVID-19.',
     'experience.highlight3':
       'Aportando mejoras a las herramientas open source que usa el equipo.',
 
@@ -180,7 +181,7 @@ export const ui = {
     'projects.naiha_desc':
       'La plataforma sanitaria que desarrollo en Ubikare: la aplicación en sí, con Clojure, ClojureScript y Datomic. naiha.io es la web del producto, hecha por la empresa.',
     'projects.laguntza_desc':
-      'Sitio web profesional de clínica de fisioterapia. Multilingüe (euskera/español) con mapas interactivos Leaflet, animaciones GSAP y diseño accesible.',
+      'Sitio web para una clínica de fisioterapia. Bilingüe (euskera/español) con mapas interactivos Leaflet, animaciones GSAP y marcado accesible.',
     'projects.besaide_desc':
       'Sitio web multilingüe (euskera/español) para Besaide Mendizale Elkartea. Construido con Astro y Keystatic CMS, con enrutado i18n, componentes accesibles y navegación sin JavaScript.',
     'projects.colortools_desc':
@@ -188,13 +189,13 @@ export const ui = {
     'projects.jon_nested_menu_desc':
       'Librería de menús MUI anidados para Reagent/ClojureScript y React: desplegables, menú contextual con clic derecho, iconos por elemento, etiquetas personalizadas y navegación por teclado. Publicada en Clojars y npm.',
     'projects.norwegian_singles_desc':
-      'Generador de planes de entrenamiento de alta eficiencia basado en la metodología Norwegian Singles. Construido con Astro y React.',
+      'Generador de planes de entrenamiento basado en la metodología Norwegian Singles. Construido con Astro y React.',
     'projects.newton_desc':
       'Guía educativa sobre interpolación polinómica: Newton, Lagrange, baricéntrico y splines cúbicos en Python, con una demo interactiva de Newton en JavaScript. Explora los nodos de Chebyshev, el fenómeno de Runge y benchmarks.',
 
     'contact.title': 'Escríbeme',
     'contact.text':
-      'Desarrollador de software en Urnieta, País Vasco (Euskal Herria). Disponible para conexiones profesionales y discusiones técnicas.',
+      'Programador en Urnieta, Gipuzkoa. Disponible para proyectos web locales, desarrollo en Clojure y charlas técnicas.',
     'contact.email': 'Correo',
     'contact.github': 'GitHub',
     'contact.linkedin': 'LinkedIn',
@@ -226,13 +227,13 @@ export const ui = {
       'Pull requests aceptados en clj-kondo, Calva, Logseq, Kit y otras herramientas de Clojure: linters, soporte de editores y mejoras de experiencia.',
     'contributions.hero.title': 'Contribuciones open source',
     'contributions.hero.subtitle':
-      'Construyendo mejores herramientas y experiencias para desarrolladores a través de contribuciones significativas a proyectos open source',
+      'Pull requests aceptados en linters de Clojure, extensiones de editor y herramientas de desarrollo.',
     'contributions.stats.merged': 'Contribuciones Fusionadas',
     'contributions.stats.merged.desc':
-      'Mejoras de código listas para producción',
+      'Pull requests aceptados en repositorios',
     'contributions.stats.projects': 'Proyectos',
     'contributions.stats.projects.desc':
-      'Herramientas open source ampliamente utilizadas',
+      'Repositorios de Clojure y herramientas de desarrollo',
     'contributions.stats.technologies': 'Tecnologías',
     'contributions.section.projects': 'Proyectos',
     'contributions.section.timeline': 'Línea de Tiempo de Contribuciones',
@@ -282,11 +283,11 @@ export const ui = {
     'experience.present': 'Orain',
     'experience.role': 'Software Ingeniaria',
     'experience.ubikare_desc':
-      'Naiha garatzen, Clojure, ClojureScript eta Datomic erabiliz soratutako osasun plataforma bat. Sektoreko datuetan oinarritutako aplikazioak garatzen ditugu.',
+      'Naiha garatzen dut, Clojure, ClojureScript eta Datomic erabiliz sortutako osasun plataforma bat.',
     'experience.highlight1':
       'Naiha hasieratik bukaerara eraikitzen: datu-eredutik interfazera.',
     'experience.highlight2':
-      'Osasun sektorerako sistema sendoak eta datuetan oinarritutakoak diseinatzen.',
+      'COVID-19aren Espainiako ZIU Sarearen zentro anitzeko ikerketa klinikorako datu-azpiegitura sostengatzen.',
     'experience.highlight3':
       'Taldeak erabiltzen dituen kode irekiko tresnak hobetzen.',
 
@@ -304,9 +305,9 @@ export const ui = {
     'projects.naiha_desc':
       'Ubikaren garatzen dudan osasun plataforma: aplikazioa bera, Clojure, ClojureScript eta Datomic-ekin. naiha.io produktuaren webgunea da, enpresak egina.',
     'projects.laguntza_desc':
-      'Fisioterapia klinika profesionalaren webgunea. Eleaniztuna (euskera/gaztelania) Leaflet mapa interaktiboekin, GSAP animazioekin eta irisgarritasun-lehentasunezko diseinuarekin.',
+      'Fisioterapia klinika baten webgunea. Elebiduna (euskara/gaztelania), Leaflet mapa interaktiboekin, GSAP animazioekin eta diseinu irisgarriarekin.',
     'projects.besaide_desc':
-      'Besaide Mendizale Elkartearen webgune eleaniztuna (euskara/gaztelania). Astro eta Keystatic CMS-rekin eraikia, i18n bideratzearekin, irisgarritasunean oinarritutako osagaiekin eta JavaScript gabeko nabigazioarekin.',
+      'Besaide Mendizale Elkartearen webgune elebiduna (euskara/gaztelania). Astro eta Keystatic CMS-rekin eraikia, i18n bideratzearekin, osagai irisgarriekin eta JavaScript gabeko nabigazioarekin.',
     'projects.colortools_desc':
       'Clojure eta ClojureScript-erako kolore liburutegia: bihurketa, paletak, gai irisgarriak eta WCAG kontrastea, demo interaktiboarekin.',
     'projects.jon_nested_menu_desc':
@@ -318,7 +319,7 @@ export const ui = {
 
     'contact.title': 'Nire harremanetarako datuak',
     'contact.text':
-      'Software garatzailea Urnietan, Euskal Herrian. Konexio profesionaletarako eta eztabaida teknikoetarako eskuragarri.',
+      'Programatzailea Urnietan, Gipuzkoan. Eskuragarri tokiko web proiektuetarako, Clojure lanetarako eta elkarrizketa teknikoetarako.',
     'contact.email': 'Emaila:',
     'contact.github': 'GitHub:',
     'contact.linkedin': 'LinkedIn:',
@@ -349,13 +350,12 @@ export const ui = {
       'clj-kondo, Calva, Logseq, Kit eta beste Clojure tresna batzuetan onartutako pull requestak: linterrak, editoreen euskarria eta hobekuntzak.',
     'contributions.hero.title': 'Kode irekiko ekarpenak',
     'contributions.hero.subtitle':
-      'Garatzaile-tresna eta esperientzia hobeak eraikitzen kode irekiko proiektuetara ekapen esanguratsuak eginez',
+      'Clojure linterretan, editore-gehigarrietan eta garatzaile-tresnetan onartutako pull requestak.',
     'contributions.stats.merged': 'Bateratutako Ekarpenak',
-    'contributions.stats.merged.desc':
-      'Produkziora prest dauden kode-hobekuntzak',
+    'contributions.stats.merged.desc': 'Onartutako pull requestak',
     'contributions.stats.projects': 'Proiektuak',
     'contributions.stats.projects.desc':
-      'Erabili asko diren kode irekiko tresnak',
+      'Clojure eta garatzaile-tresnen biltegiak',
     'contributions.stats.technologies': 'Teknologiak',
     'contributions.section.projects': 'Proiektuak',
     'contributions.section.timeline': 'Ekarpenen Denbora-lerroa',
