@@ -87,6 +87,8 @@ export const ui = {
     'contact.form.sending': 'Sending…',
     'contact.form.success': 'Message sent successfully!',
     'contact.form.error': 'Error sending message. Please try again.',
+    'contact.map.label': 'Location map',
+    'contact.map.markerLabel': 'Show location',
 
     'footer.rights': 'All rights reserved.',
     'footer.backToTop': 'Back to top',
@@ -209,6 +211,8 @@ export const ui = {
     'contact.form.success': '¡Mensaje enviado correctamente!',
     'contact.form.error':
       'Error al enviar el mensaje. Por favor, inténtalo de nuevo.',
+    'contact.map.label': 'Mapa de ubicación',
+    'contact.map.markerLabel': 'Mostrar ubicación',
 
     'footer.rights': 'Todos los derechos reservados.',
     'footer.backToTop': 'Volver arriba',
@@ -332,6 +336,8 @@ export const ui = {
     'contact.form.sending': 'Bidaltzen…',
     'contact.form.success': 'Mezua ondo bidali da!',
     'contact.form.error': 'Errorea mezua bidaltzean. Saiatu berriro.',
+    'contact.map.label': 'Kokapen mapa',
+    'contact.map.markerLabel': 'Erakutsi kokapena',
 
     'footer.rights': 'Eskubide guztiak erreserbatuta.',
     'footer.backToTop': 'Gora itzuli',

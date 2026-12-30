@@ -1,6 +1,7 @@
 ---
 import 'leaflet/dist/leaflet.css';
 import { location, company } from '@/settings';
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
 
 export interface Props {
   latitude?: number;
@@ -17,11 +18,18 @@ const {
   tileLayer,
   markerComponent,
 } = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const mapLabel = t('contact.map.label');
+const markerLabel = `${t('contact.map.markerLabel')}: ${company}${location.city ? `, ${location.city}` : ''}`;
 ---
 
 <div class="map-container">
   <leaflet-map
     class="leaflet-map"
+    role="region"
+    aria-label={mapLabel}
     data-latitude={latitude}
     data-longitude={longitude}
     data-zoom={zoom}
@@ -30,6 +38,7 @@ const {
       markerComponent ||
       `<div style=\"font-family: var(--font-main); padding: 4px;\"><strong>${company}</strong><br>${location.city}</div>`
     }
+    data-marker-label={markerLabel}
     data-company={company}
     data-city={location.city}
   > </leaflet-map>
@@ -89,7 +98,7 @@ const {
       // Custom marker icon
       const myIcon = L.divIcon({
         className: 'custom-marker',
-        html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-primary"><path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" /></svg>`,
+        html: `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-primary"><path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" /></svg>`,
         iconSize: [40, 40],
         iconAnchor: [20, 40],
         popupAnchor: [0, -40],
@@ -103,17 +112,45 @@ const {
         el.setAttribute('tabindex', '0');
         const ariaCompany = this.dataset.company || '';
         const ariaCity = this.dataset.city || '';
-        el.setAttribute(
-          'aria-label',
-          `Show location: ${ariaCompany}${ariaCity ? ', ' + ariaCity : ''}`,
-        );
+        const markerLabel =
+          this.dataset.markerLabel ||
+          `Show location: ${ariaCompany}${ariaCity ? ', ' + ariaCity : ''}`;
+        el.setAttribute('aria-label', markerLabel);
         el.addEventListener('keydown', (event) => {
           if (event.key === 'Enter' || event.key === ' ') {
-            marker.openPopup();
+            marker.togglePopup();
             event.preventDefault();
+          } else if (event.key === 'Escape' && marker.isPopupOpen()) {
+            marker.closePopup();
+            event.preventDefault();
+            el.focus();
           }
         });
       }
+
+      this.addEventListener(
+        'keydown',
+        (event) => {
+          if (event.key === 'Escape' && marker.isPopupOpen()) {
+            marker.closePopup();
+            event.preventDefault();
+            el?.focus();
+          }
+        },
+        true,
+      );
+
+      const zoomControls = this.querySelectorAll<HTMLAnchorElement>(
+        '.leaflet-control-zoom-in, .leaflet-control-zoom-out',
+      );
+      zoomControls.forEach((control) => {
+        control.addEventListener('keydown', (event) => {
+          if (event.key === ' ') {
+            event.preventDefault();
+            control.click();
+          }
+        });
+      });
 
       if (markerComponent) {
         marker.bindPopup(markerComponent);
@@ -165,30 +202,40 @@ const {
   }
 
   :global(.leaflet-popup-content-wrapper) {
-    background: var(--color-card-bg);
-    color: var(--color-text);
+    background: var(--ground-raised);
+    color: var(--ink);
     backdrop-filter: blur(8px);
     border-radius: 0;
     box-shadow: none;
   }
 
   :global(.leaflet-popup-tip) {
-    background: rgba(255, 255, 255, 0.9);
+    background: var(--ground-raised);
+  }
+
+  :global(.leaflet-container a.leaflet-popup-close-button) {
+    color: var(--ink-muted);
+  }
+
+  :global(.leaflet-container a.leaflet-popup-close-button:hover),
+  :global(.leaflet-container a.leaflet-popup-close-button:focus) {
+    color: var(--ink);
   }
 
   :global(.leaflet-bar a) {
-    background: var(--color-card-bg);
-    color: var(--color-text);
+    background-color: var(--ground-raised);
+    color: var(--ink);
     border: 1px solid var(--color-border);
   }
 
-  :global(.leaflet-bar a) {
-    background: var(--color-bg);
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
+  :global(.leaflet-bar a:hover),
+  :global(.leaflet-bar a:focus) {
+    background-color: var(--ground-sunken);
+    color: var(--ink);
   }
 
-  :global([data-theme='dark'] .leaflet-bar a) {
-    background: var(--color-card-bg-solid);
+  :global(.leaflet-bar a.leaflet-disabled) {
+    background-color: var(--ground-sunken);
+    color: var(--ink-subtle);
   }
 </style>
