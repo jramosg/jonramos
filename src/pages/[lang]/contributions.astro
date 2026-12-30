@@ -16,10 +16,6 @@ import ExternalLinkIcon from '@/assets/icons/external-link.svg';
 import ActivityIcon from '@/assets/icons/activity.svg';
 import GitPullRequestIcon from '@/assets/icons/git-pull-request.svg';
 
-import cljKondoLogo from '@/assets/clj-kondo.png';
-import calvaLogo from '@/assets/calva.png';
-import logseqLogo from '@/assets/logseq.png';
-import kitLogo from '@/assets/kit.png';
 import { sortContributionsByDate } from '@/data/contributions';
 
 export async function getStaticPaths() {
@@ -32,14 +28,6 @@ const t = useTranslations(lang);
 
 const stats = getContributionStats();
 const allContributions = getAllContributions();
-
-// Map project names to imported logos
-const projectLogos: Record<string, any> = {
-  'clj-kondo': cljKondoLogo,
-  Calva: calvaLogo,
-  Logseq: logseqLogo,
-  Kit: kitLogo,
-};
 ---
 
 <Layout
@@ -174,9 +162,9 @@ const projectLogos: Record<string, any> = {
             >
               <div class="project-header">
                 <div class="project-title-row">
-                  {projectLogos[project.name] && (
+                  {project.logo && (
                     <Image
-                      src={projectLogos[project.name]}
+                      src={project.logo}
                       alt={`${project.name} logo`}
                       class="project-logo"
                       height={48}
