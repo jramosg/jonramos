@@ -1,5 +1,3 @@
-export const prerender = false;
-
 import { languages } from '@/i18n/ui';
 import { localSlugs } from '@/data/localSlugs';
 import { localUpdated } from '@/data/localWeb';

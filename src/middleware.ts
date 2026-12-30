@@ -1,8 +1,27 @@
 import { defineMiddleware } from 'astro:middleware';
+import { localPath, localSlugs } from './data/localSlugs';
+import type { Langs } from './i18n/ui';
 import { logger } from './logger';
 
+const localSlugValues = new Set(Object.values(localSlugs));
+
 export const onRequest = defineMiddleware(async (context, next) => {
+  if (context.isPrerendered) {
+    return next();
+  }
+
   const path = context.originPathname.replace(/\/$/, '');
+
+  // Redirect mismatched language prefix + local-business slug to that
+  // language's canonical slug (e.g. /en/paginas-web-gipuzkoa -> /en/web-design-gipuzkoa).
+  const segments = path.split('/').filter(Boolean);
+  if (segments.length === 2 && segments[0] in localSlugs) {
+    const lang = segments[0] as Langs;
+    const slug = segments[1];
+    if (localSlugValues.has(slug) && slug !== localSlugs[lang]) {
+      return context.redirect(localPath(lang), 301);
+    }
+  }
 
   // Paths that should not be logged (static assets, health checks, etc.)
   const shouldNotLog =
