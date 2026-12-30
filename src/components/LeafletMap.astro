@@ -28,7 +28,7 @@ const {
     data-tiles={tileLayer}
     data-marker-component={
       markerComponent ||
-      `<div style=\"font-family: var(--font-main); padding: 4px;\"><strong>${company}</strong><br>${location.city}</div>`
+      `<div style=\"font-family: var(--font-sans); padding: 4px;\"><strong>${company}</strong><br>${location.city}</div>`
     }
     data-company={company}
     data-city={location.city}
@@ -132,8 +132,8 @@ const {
     overflow: hidden;
     position: relative;
     box-shadow: none;
-    border: 1px solid var(--color-border);
-    background: var(--color-card-bg);
+    border: 1px solid var(--rule);
+    background: var(--ground-raised);
   }
 
   .leaflet-map {
@@ -150,8 +150,8 @@ const {
   }
 
   :global(.leaflet-map .leaflet-control-attribution) {
-    background: color-mix(in srgb, var(--color-bg) 75%, transparent);
-    color: var(--color-text);
+    background: color-mix(in srgb, var(--ground) 75%, transparent);
+    color: var(--ink);
     font-size: 10px;
   }
 
@@ -160,13 +160,13 @@ const {
   }
 
   :global(.custom-marker) {
-    color: var(--color-primary);
+    color: var(--link);
     filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
   }
 
   :global(.leaflet-popup-content-wrapper) {
-    background: var(--color-card-bg);
-    color: var(--color-text);
+    background: var(--ground-raised);
+    color: var(--ink);
     backdrop-filter: blur(8px);
     border-radius: 0;
     box-shadow: none;
@@ -177,18 +177,12 @@ const {
   }
 
   :global(.leaflet-bar a) {
-    background: var(--color-card-bg);
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
-  }
-
-  :global(.leaflet-bar a) {
-    background: var(--color-bg);
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
+    background: var(--ground);
+    color: var(--ink);
+    border: 1px solid var(--rule);
   }
 
   :global([data-theme='dark'] .leaflet-bar a) {
-    background: var(--color-card-bg-solid);
+    background: var(--ground-raised);
   }
 </style>
