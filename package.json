@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "format": "pnpm exec prettier . --write",
-    "format:check": "pnpm exec prettier . --check"
+    "format:check": "pnpm exec prettier . --check",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.13",
