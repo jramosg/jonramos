@@ -115,7 +115,7 @@ const t = useTranslations(lang);
 </section>
 
 <script>
-  import { setTheme } from './theme-switcher/theme';
+  import { setTheme, syncThemeToggles } from './theme-switcher/theme';
   import { loadSci, type SciEval } from './repl/sci';
 
   /* ------------------------------------------------------------------ */
@@ -253,14 +253,7 @@ const t = useTranslations(lang);
 
   function applyTheme(name: string): Value {
     setTheme(name);
-    const dark = name === 'dark';
-    for (const id of [
-      'theme-toggle-checkbox',
-      'theme-toggle-mobile-checkbox',
-    ]) {
-      const cb = document.getElementById(id) as HTMLInputElement | null;
-      if (cb) cb.checked = dark;
-    }
+    syncThemeToggles(name === 'dark');
     return new Kw(name);
   }
 

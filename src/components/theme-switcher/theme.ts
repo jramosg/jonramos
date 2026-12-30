@@ -20,6 +20,15 @@ export function getStoredTheme() {
   );
 }
 
+export function syncThemeToggles(isDark: boolean) {
+  for (const id of ['theme-toggle', 'theme-toggle-mobile']) {
+    const button = document.getElementById(id);
+    if (!button) continue;
+    button.setAttribute('aria-pressed', String(isDark));
+    button.classList.toggle('theme-toggle--toggled', isDark);
+  }
+}
+
 export function setTheme(
   theme: Theme = null,
   options: { transition?: boolean } = { transition: true },
@@ -35,9 +44,14 @@ export function setTheme(
     }
   };
 
+  const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches;
+
   if (
     !document.startViewTransition ||
     options.transition === false ||
+    prefersReducedMotion ||
     document.visibilityState !== 'visible'
   ) {
     applyTheme();
