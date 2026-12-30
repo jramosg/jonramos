@@ -51,6 +51,9 @@ jobs:
       - name: Run check
         run: pnpm run check --minimumFailingSeverity hint
 
+      - name: Run copy:check
+        run: pnpm run copy:check
+
   docker-build:
     name: Build production Docker image
     runs-on: ubuntu-latest
