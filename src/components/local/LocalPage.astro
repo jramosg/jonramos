@@ -772,12 +772,8 @@ const faqLd = {
     border: 0;
   }
 
-  .test-row input:focus {
-    outline: none;
-  }
-
   .test-row:focus-within {
-    border-color: var(--line);
+    border-color: var(--focus);
   }
 
   .test-row .btn {
@@ -861,6 +857,7 @@ const faqLd = {
   .wall {
     background: var(--wall);
     color: var(--on-wall);
+    --focus: var(--focus-on-wall);
     overflow: hidden;
   }
 
@@ -1201,12 +1198,8 @@ const faqLd = {
     color: var(--ink-subtle);
   }
 
-  .dock input:focus {
-    outline: none;
-  }
-
   .dock:focus-within {
-    border-color: var(--line);
+    border-color: var(--focus);
   }
 
   .dock button {
