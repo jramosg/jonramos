@@ -1,18 +1,71 @@
 ---
+import { actions, isInputError } from 'astro:actions';
 import { useTranslations, getLangFromUrl } from '@/i18n/utils';
+import { mail } from '@/settings';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+const actionResult = Astro.getActionResult(actions.submitContact);
+const inputErrors =
+  actionResult?.error && isInputError(actionResult.error)
+    ? actionResult.error.fields
+    : {};
+const nameError = inputErrors.name?.[0]
+  ? t('contact.form.validation.name')
+  : '';
+const emailError = inputErrors.email?.[0]
+  ? t('contact.form.validation.email')
+  : '';
+const messageError = inputErrors.message?.[0]
+  ? t('contact.form.validation.message')
+  : '';
+const isSuccess = Boolean(actionResult && !actionResult.error);
+const isError = Boolean(actionResult?.error);
+const isRateLimit = actionResult?.error?.code === 'TOO_MANY_REQUESTS';
+const isValidationError = Boolean(
+  actionResult?.error && isInputError(actionResult.error),
+);
+const statusMessage = isSuccess
+  ? t('contact.form.success')
+  : isValidationError
+    ? t('contact.form.validationError')
+    : isRateLimit
+      ? t('contact.form.rateLimitError')
+      : isError
+        ? t('contact.form.error')
+        : '';
+const showFallback = isError && !isValidationError;
 ---
 
 <form
+  method="POST"
+  action={actions.submitContact}
   class="contact-form"
   id="contact-form"
+  data-mail={mail}
   data-msg-sending={t('contact.form.sending')}
   data-msg-success={t('contact.form.success')}
   data-msg-error={t('contact.form.error')}
+  data-msg-error-fallback={t('contact.form.errorFallback')}
+  data-msg-rate-limit={t('contact.form.rateLimitError')}
+  data-msg-validation={t('contact.form.validationError')}
+  data-msg-validation-name={t('contact.form.validation.name')}
+  data-msg-validation-email={t('contact.form.validation.email')}
+  data-msg-validation-message={t('contact.form.validation.message')}
 >
   <input type="hidden" name="language" value={lang} />
+  <div class="hp-field" aria-hidden="true">
+    <label for="website">Website</label>
+    <input
+      type="text"
+      id="website"
+      name="website"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+
   <div class="form-group">
     <label for="name">{t('contact.form.name')}</label>
     <input
@@ -21,8 +74,19 @@ const t = useTranslations(lang);
       name="name"
       required
       autocomplete="name"
-      class="form-input"
+      class:list={['form-input', { 'is-invalid': Boolean(nameError) }]}
+      aria-invalid={nameError ? 'true' : undefined}
+      aria-describedby={nameError ? 'name-error' : undefined}
     />
+    <p
+      class="field-error"
+      id="name-error"
+      data-field-error="name"
+      role="alert"
+      hidden={!nameError}
+    >
+      {nameError}
+    </p>
   </div>
 
   <div class="form-group">
@@ -33,8 +97,19 @@ const t = useTranslations(lang);
       name="email"
       required
       autocomplete="email"
-      class="form-input"
+      class:list={['form-input', { 'is-invalid': Boolean(emailError) }]}
+      aria-invalid={emailError ? 'true' : undefined}
+      aria-describedby={emailError ? 'email-error' : undefined}
     />
+    <p
+      class="field-error"
+      id="email-error"
+      data-field-error="email"
+      role="alert"
+      hidden={!emailError}
+    >
+      {emailError}
+    </p>
   </div>
 
   <div class="form-group">
@@ -44,8 +119,23 @@ const t = useTranslations(lang);
       name="message"
       rows="4"
       required
-      class="form-input textarea"
+      class:list={[
+        'form-input',
+        'textarea',
+        { 'is-invalid': Boolean(messageError) },
+      ]}
+      aria-invalid={messageError ? 'true' : undefined}
+      aria-describedby={messageError ? 'message-error' : undefined}
     ></textarea>
+    <p
+      class="field-error"
+      id="message-error"
+      data-field-error="message"
+      role="alert"
+      hidden={!messageError}
+    >
+      {messageError}
+    </p>
   </div>
 
   <button type="submit" class="submit-btn btn btn-paint">
@@ -53,52 +143,229 @@ const t = useTranslations(lang);
   </button>
 
   <div
-    class="form-status"
+    class:list={[
+      'form-status',
+      {
+        show: isSuccess || isError,
+        success: isSuccess,
+        error: isError,
+      },
+    ]}
     id="form-status"
-    role="status"
-    aria-live="polite"
-  ></div>
+    role={isError ? 'alert' : 'status'}
+    aria-live={isError ? 'assertive' : 'polite'}
+  >
+    {statusMessage && <p class="form-status-message">{statusMessage}</p>}
+    {showFallback && <p class="form-status-fallback">
+      {t('contact.form.errorFallback')}{' '}
+      <a href={`mailto:${mail}`} class="u-link">{mail}</a>.
+    </p>}
+  </div>
 </form>
 
 <script>
-  import { actions } from 'astro:actions';
+  import { actions, isInputError } from 'astro:actions';
 
-  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const form = document.getElementById(
+    'contact-form',
+  ) as HTMLFormElement | null;
   const status = document.getElementById('form-status');
+  const FIELDS = ['name', 'email', 'message'] as const;
+  type FieldName = (typeof FIELDS)[number];
 
   if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = form.querySelector('.submit-btn');
-      const originalText = btn?.innerHTML;
-      const { msgSending, msgSuccess, msgError } = form.dataset;
+    let hideTimer: number | undefined;
 
-      if (btn) {
-        btn.innerHTML = `<span class="loader"></span> ${msgSending}`;
-        (btn as HTMLButtonElement).disabled = true;
+    const getFieldInput = (field: FieldName) =>
+      form.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+        `[name="${field}"]`,
+      );
+
+    const getFieldErrorEl = (field: FieldName) =>
+      form.querySelector<HTMLElement>(`[data-field-error="${field}"]`);
+
+    const clearFieldError = (field: FieldName) => {
+      const input = getFieldInput(field);
+      const errorEl = getFieldErrorEl(field);
+      if (input) {
+        input.classList.remove('is-invalid');
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+      }
+      if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+      }
+    };
+
+    const clearAllFieldErrors = () => {
+      FIELDS.forEach(clearFieldError);
+    };
+
+    const setFieldError = (field: FieldName, message: string) => {
+      const input = getFieldInput(field);
+      const errorEl = getFieldErrorEl(field);
+      if (input) {
+        input.classList.add('is-invalid');
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', `${field}-error`);
+      }
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.hidden = false;
+      }
+    };
+
+    const clearStatus = () => {
+      if (!status) return;
+      status.className = 'form-status';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      status.replaceChildren();
+    };
+
+    const renderStatus = (
+      kind: 'success' | 'error',
+      message: string,
+      showFallback: boolean,
+    ) => {
+      if (!status) return;
+      status.replaceChildren();
+      status.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+      status.setAttribute(
+        'aria-live',
+        kind === 'error' ? 'assertive' : 'polite',
+      );
+
+      const messageEl = document.createElement('p');
+      messageEl.className = 'form-status-message';
+      messageEl.textContent = message;
+      status.appendChild(messageEl);
+
+      const mailAddress = form.dataset.mail;
+      const fallbackText = form.dataset.msgErrorFallback;
+      if (showFallback && mailAddress) {
+        const fallbackEl = document.createElement('p');
+        fallbackEl.className = 'form-status-fallback';
+        if (fallbackText) {
+          fallbackEl.append(`${fallbackText} `);
+        }
+        const link = document.createElement('a');
+        link.href = `mailto:${mailAddress}`;
+        link.className = 'u-link';
+        link.textContent = mailAddress;
+        fallbackEl.appendChild(link);
+        fallbackEl.append('.');
+        status.appendChild(fallbackEl);
       }
 
-      const formData = new FormData(form);
-      const { error } = await actions.submitContact(formData);
+      status.className = `form-status ${kind} show`;
+    };
 
-      if (status) {
+    FIELDS.forEach((field) => {
+      getFieldInput(field)?.addEventListener('input', () => {
+        clearFieldError(field);
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (hideTimer !== undefined) {
+        window.clearTimeout(hideTimer);
+        hideTimer = undefined;
+      }
+
+      clearAllFieldErrors();
+      clearStatus();
+
+      const btn = form.querySelector<HTMLButtonElement>('.submit-btn');
+      const originalText = btn?.innerHTML;
+      const {
+        msgSending,
+        msgSuccess,
+        msgError,
+        msgRateLimit,
+        msgValidation,
+        msgValidationName,
+        msgValidationEmail,
+        msgValidationMessage,
+      } = form.dataset;
+
+      const localizedFieldMessages: Record<FieldName, string | undefined> = {
+        name: msgValidationName,
+        email: msgValidationEmail,
+        message: msgValidationMessage,
+      };
+
+      if (btn) {
+        btn.innerHTML = `<span class="loader"></span> ${msgSending ?? 'Sending…'}`;
+        btn.disabled = true;
+      }
+
+      try {
+        const formData = new FormData(form);
+        const { error } = await actions.submitContact(formData);
+
         if (error) {
-          status.textContent = msgError ?? 'Error sending message.';
-          status.className = 'form-status error show';
+          if (isInputError(error)) {
+            let firstInvalid: HTMLInputElement | HTMLTextAreaElement | null =
+              null;
+            for (const field of FIELDS) {
+              const fieldErrors = error.fields[field];
+              if (fieldErrors && fieldErrors.length > 0) {
+                setFieldError(
+                  field,
+                  localizedFieldMessages[field] || fieldErrors[0],
+                );
+                if (!firstInvalid) {
+                  firstInvalid = getFieldInput(field);
+                }
+              }
+            }
+            renderStatus(
+              'error',
+              msgValidation ??
+                'Please check the highlighted fields and try again.',
+              false,
+            );
+            firstInvalid?.focus();
+          } else if (error.code === 'TOO_MANY_REQUESTS') {
+            renderStatus(
+              'error',
+              msgRateLimit ??
+                'Too many attempts. Please wait a few minutes or email me directly.',
+              true,
+            );
+          } else {
+            renderStatus(
+              'error',
+              msgError ?? 'Error sending message. Please try again.',
+              true,
+            );
+          }
         } else {
-          status.textContent = msgSuccess ?? 'Message sent!';
-          status.className = 'form-status success show';
+          renderStatus(
+            'success',
+            msgSuccess ?? 'Message sent successfully!',
+            false,
+          );
           form.reset();
+          hideTimer = window.setTimeout(() => {
+            clearStatus();
+            hideTimer = undefined;
+          }, 5000);
         }
-
-        if (btn && originalText) {
+      } catch {
+        renderStatus(
+          'error',
+          msgError ?? 'Error sending message. Please try again.',
+          true,
+        );
+      } finally {
+        if (btn && originalText !== undefined) {
           btn.innerHTML = originalText;
-          (btn as HTMLButtonElement).disabled = false;
+          btn.disabled = false;
         }
-
-        setTimeout(() => {
-          status.className = 'form-status';
-        }, 3000);
       }
     });
   }
@@ -108,6 +375,17 @@ const t = useTranslations(lang);
   .contact-form {
     display: grid;
     gap: 1.25rem;
+    position: relative;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .form-group {
@@ -138,6 +416,17 @@ const t = useTranslations(lang);
   .form-input:focus {
     outline: none;
     border-color: var(--ink);
+  }
+
+  .form-input.is-invalid {
+    border-color: #b42318;
+  }
+
+  .field-error {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #b42318;
   }
 
   .textarea {
@@ -175,6 +464,21 @@ const t = useTranslations(lang);
     border-color: #b42318;
     color: var(--ink);
     background: rgba(180, 35, 24, 0.08);
+  }
+
+  :global(.form-status-message) {
+    margin: 0;
+  }
+
+  :global(.form-status-fallback) {
+    margin: 0.45rem 0 0;
+    font-weight: 400;
+    font-size: 0.95rem;
+  }
+
+  :global(.form-status-fallback a) {
+    font-weight: 600;
+    overflow-wrap: anywhere;
   }
 
   :global(.loader) {
