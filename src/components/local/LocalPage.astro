@@ -98,15 +98,49 @@ const faqLd = {
         {c.h1.map((l) => <span>{l}</span>)}
       </h1>
 
-      <p class="towns-line">
-        <span class="towns-lead">{c.townsLead}</span>
-        <span class="town-slot" aria-hidden="true">
-          <span class="town" data-town={JSON.stringify(rotating)}
-            >{rotating[0]}</span
+      <div class="towns-row" data-towns-row>
+        <p class="towns-line">
+          <span class="towns-lead">{c.townsLead}</span>
+          <span class="town-slot" aria-hidden="true">
+            <span class="town" data-town={JSON.stringify(rotating)}
+              >{rotating[0]}</span
+            >
+          </span>
+          <span class="visually-hidden">{towns.join(', ')}</span>
+        </p>
+        <button
+          type="button"
+          class="town-toggle"
+          aria-pressed="false"
+          data-town-toggle
+          data-pause={c.townsPause}
+          data-play={c.townsPlay}
+        >
+          <svg
+            class="town-toggle-icon icon-pause"
+            viewBox="0 0 12 12"
+            width="12"
+            height="12"
+            aria-hidden="true"
           >
-        </span>
-        <span class="visually-hidden">{towns.join(', ')}</span>
-      </p>
+            <rect x="2" y="1.5" width="3" height="9" fill="currentColor"></rect>
+            <rect x="7" y="1.5" width="3" height="9" fill="currentColor"></rect>
+          </svg>
+          <svg
+            class="town-toggle-icon icon-play"
+            viewBox="0 0 12 12"
+            width="12"
+            height="12"
+            aria-hidden="true"
+          >
+            <polygon
+              points="2.5,1.5 10.5,6 2.5,10.5"
+              fill="currentColor"
+            ></polygon>
+          </svg>
+          <span data-town-toggle-label>{c.townsPause}</span>
+        </button>
+      </div>
 
       <div class="hero-foot">
         <p class="lede">{c.lede}</p>
@@ -251,7 +285,7 @@ const faqLd = {
   <section class="wall" aria-labelledby="steps-title" data-wall>
     <div class="wall-inner">
       <h2 id="steps-title" class="h2 wall-title">{c.stepsTitle}</h2>
-      <ol class="track">
+      <ol class="track" tabindex="0" aria-labelledby="steps-title">
         {c.steps.map((step, i) => <li class="cuadro">
           <span class="num" aria-hidden="true">
             {i + 1}
@@ -332,17 +366,82 @@ const faqLd = {
 
   /* Town names rotate under the headline. */
   const town = document.querySelector<HTMLElement>('[data-town]');
+  const townsRow = document.querySelector<HTMLElement>('[data-towns-row]');
+  const townsLine = document.querySelector<HTMLElement>('.towns-line');
+  const townToggle =
+    document.querySelector<HTMLButtonElement>('[data-town-toggle]');
   if (town && !reduce && town.dataset.town) {
     const names: string[] = JSON.parse(town.dataset.town ?? '[]');
+    const toggleLabel = townToggle?.querySelector<HTMLElement>(
+      '[data-town-toggle-label]',
+    );
+    const pauseText = townToggle?.dataset.pause ?? '';
+    const playText = townToggle?.dataset.play ?? '';
     let i = 0;
-    setInterval(() => {
-      if (document.hidden) return;
+    let timer: number | undefined;
+    let userPaused = false;
+    let hoverPaused = false;
+    let focusPaused = false;
+
+    const isPaused = () => userPaused || hoverPaused || focusPaused;
+
+    const advance = () => {
+      if (document.hidden || isPaused()) return;
       i = (i + 1) % names.length;
       town.classList.remove('in');
       void town.offsetWidth;
       town.textContent = names[i];
       town.classList.add('in');
-    }, 1900);
+    };
+
+    const syncTimer = () => {
+      if (isPaused()) {
+        if (timer !== undefined) {
+          clearInterval(timer);
+          timer = undefined;
+        }
+      } else if (timer === undefined) {
+        timer = window.setInterval(advance, 1900);
+      }
+    };
+
+    townToggle?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      townToggle.setAttribute('aria-pressed', String(userPaused));
+      if (toggleLabel)
+        toggleLabel.textContent = userPaused ? playText : pauseText;
+      if (!userPaused) {
+        hoverPaused = false;
+        focusPaused = false;
+      }
+      syncTimer();
+    });
+
+    const hoverTarget = townsLine ?? townsRow;
+    hoverTarget?.addEventListener('mouseenter', () => {
+      hoverPaused = true;
+      syncTimer();
+    });
+    hoverTarget?.addEventListener('mouseleave', () => {
+      hoverPaused = false;
+      syncTimer();
+    });
+    hoverTarget?.addEventListener('focusin', () => {
+      focusPaused = true;
+      syncTimer();
+    });
+    hoverTarget?.addEventListener('focusout', (e) => {
+      if (
+        e.relatedTarget instanceof Node &&
+        hoverTarget.contains(e.relatedTarget)
+      ) {
+        return;
+      }
+      focusPaused = false;
+      syncTimer();
+    });
+
+    syncTimer();
   }
 
   /* The sentence inks in word by word with the scroll, and the prompt
@@ -577,17 +676,77 @@ const faqLd = {
     color: var(--on-wall);
   }
 
+  .towns-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin: clamp(1rem, 2.5vw, 1.5rem) 0 0;
+  }
+
   .towns-line {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0 0.35em;
-    margin: clamp(1rem, 2.5vw, 1.5rem) 0 0;
+    margin: 0;
     font-size: clamp(1.8rem, min(5.5vw, 7.5svh), 4.6rem);
     font-weight: 800;
     font-stretch: var(--cond);
     line-height: 1;
     color: var(--on-wall-muted);
+  }
+
+  .town-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.75rem;
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 650;
+    line-height: 1.1;
+    color: var(--on-wall);
+    background: transparent;
+    border: 2px solid var(--on-wall-muted);
+    border-radius: 2px;
+    cursor: pointer;
+    transition:
+      background-color 160ms var(--ease),
+      border-color 160ms var(--ease),
+      color 160ms var(--ease);
+  }
+
+  .town-toggle:hover,
+  .town-toggle[aria-pressed='true'] {
+    background: var(--paint);
+    border-color: var(--paint);
+    color: var(--on-paint);
+  }
+
+  .town-toggle:focus-visible {
+    outline: 3px solid var(--paint);
+    outline-offset: 3px;
+  }
+
+  .town-toggle-icon {
+    flex-shrink: 0;
+  }
+
+  .town-toggle .icon-play,
+  .town-toggle[aria-pressed='true'] .icon-pause {
+    display: none;
+  }
+
+  .town-toggle[aria-pressed='true'] .icon-play {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .town-toggle {
+      display: none;
+    }
   }
 
   .town-slot {
@@ -885,6 +1044,11 @@ const faqLd = {
     margin-inline: auto;
   }
 
+  .track:focus-visible {
+    outline: 3px solid var(--paint);
+    outline-offset: -3px;
+  }
+
   .cuadro {
     display: grid;
     grid-template-columns: 5.5rem 1fr;
@@ -929,12 +1093,15 @@ const faqLd = {
       display: flex;
       max-width: none;
       margin: 0;
+      padding-bottom: 1rem;
       overflow-x: auto;
-      scrollbar-width: none;
+      scrollbar-width: thin;
+      scrollbar-color: var(--paint) var(--wall-deep);
     }
 
     .wall:global(.is-pinned) .track {
       overflow: visible;
+      padding-bottom: 0;
       width: max-content;
       will-change: transform;
     }
@@ -959,6 +1126,40 @@ const faqLd = {
     .num {
       font-size: clamp(14rem, 30vh, 22rem);
       margin-left: -0.05em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wall-inner {
+        min-height: auto;
+      }
+
+      .track {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+        gap: 2.5rem clamp(2rem, 3.5vw, 3.5rem);
+        width: 100%;
+        max-width: var(--max-width);
+        margin-inline: auto;
+        padding-bottom: 0;
+        overflow-x: visible;
+      }
+
+      .cuadro {
+        width: auto;
+        margin-right: 0;
+        padding: 1.5rem 0 0;
+        border-right: 0;
+        border-top: 4px solid var(--paint);
+      }
+
+      .cuadro:last-child {
+        margin-right: 0;
+      }
+
+      .num {
+        font-size: clamp(5rem, 10vw, 8rem);
+        margin-left: 0;
+      }
     }
   }
 
