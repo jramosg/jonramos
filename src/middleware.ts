@@ -45,19 +45,17 @@ export const onRequest = defineMiddleware(async (context, next) => {
     const status = response.status;
 
     // Log successful requests (except filtered paths)
-    if (!shouldNotLog) {
-      logger.info('Request completed: %O', {
-        method,
-        url: path,
-        status,
-        duration: `${duration}ms`,
-        ip,
-        userAgent: userAgent.substring(0, 100), // Truncate long user agents
-      });
-    }
+    logger.info('Request completed: %O', {
+      method,
+      url: path,
+      status,
+      duration: `${duration}ms`,
+      ip,
+      userAgent: userAgent.substring(0, 100), // Truncate long user agents
+    });
 
     // Log slow requests (>1 second)
-    if (duration > 1000 && !shouldNotLog) {
+    if (duration > 1000) {
       logger.warn('Slow request detected: %O', {
         method,
         url: path,
@@ -68,7 +66,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
 
     // Log client errors (4xx)
-    if (status >= 400 && status < 500 && !shouldNotLog) {
+    if (status >= 400 && status < 500) {
       logger.warn('Client error: %O', {
         method,
         url: path,
@@ -79,7 +77,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
 
     // Log server errors (5xx)
-    if (status >= 500 && !shouldNotLog) {
+    if (status >= 500) {
       logger.error('Server error: %O', {
         method,
         url: path,

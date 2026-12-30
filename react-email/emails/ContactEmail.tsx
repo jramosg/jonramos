@@ -31,7 +31,6 @@ const translations = {
     messageLabel: 'Mensaje',
     footer:
       'Este mensaje fue enviado desde el formulario de contacto de tu portafolio.',
-    viewProfile: 'Ver perfil del remitente',
   },
   eu: {
     preview: 'Kontaktu mezu berria',
@@ -41,7 +40,6 @@ const translations = {
     emailLabel: 'Posta elektronikoa',
     messageLabel: 'Mezua',
     footer: 'Mezu hau zure portfolioko kontaktu formulariotik bidali da.',
-    viewProfile: 'Ikusi bidaltzailearen profila',
   },
   en: {
     preview: 'New contact message',
@@ -51,7 +49,6 @@ const translations = {
     emailLabel: 'Email',
     messageLabel: 'Message',
     footer: 'This message was sent from your portfolio contact form.',
-    viewProfile: 'View sender profile',
   },
 };
 
