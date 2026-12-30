@@ -15,6 +15,7 @@ interface Crumb {
 }
 
 interface Props {
+  lang?: Lang;
   title?: string;
   description?: string;
   /** Path under public/, e.g. /og/local-es.jpg. Defaults to the
@@ -30,7 +31,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const lang = getLangFromUrl(Astro.url);
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const {
   title = t('meta.title'),

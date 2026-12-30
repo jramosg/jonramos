@@ -18,6 +18,11 @@ export function getAnchorUrl(lang: string, hash: string): string {
  * @returns The correct URL
  */
 export function getNavigationUrl(lang: string, href: string): string {
+  // Keep in-page top anchor on the active page
+  if (href === '#top') {
+    return href;
+  }
+
   // If it's an anchor link (starts with #), convert it to point to home page
   if (href.startsWith('#')) {
     const hash = href.substring(1);

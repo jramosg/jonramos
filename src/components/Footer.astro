@@ -1,10 +1,15 @@
 ---
+import type { Langs } from '@/i18n/ui';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { buymeacoffee, github, linkedin, mail } from '@/settings';
 import { getNavigationUrl } from '@/utils/navigation';
 import { localPath } from '@/data/localSlugs';
 
-const lang = getLangFromUrl(Astro.url);
+interface Props {
+  lang?: Langs;
+}
+
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const currentYear = new Date().getFullYear();
 
@@ -52,7 +57,7 @@ const socials = [
           {social.label}
         </a>)}
       </nav>
-      <a href={getNavigationUrl(lang, '#home')} class="top">
+      <a href="#top" class="top">
         {t('footer.backToTop')}
       </a>
     </div>

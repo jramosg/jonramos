@@ -1,11 +1,16 @@
 ---
 import LanguagePicker from './LanguagePicker.astro';
+import type { Langs } from '@/i18n/ui';
 import { getLangFromUrl, useTranslations } from '@/i18n/utils';
 import ThemeSwitcher from './theme-switcher/ThemeSwitcher.astro';
 import { getNavigationUrl } from '@/utils/navigation';
 import { localPath } from '@/data/localSlugs';
 
-const lang = getLangFromUrl(Astro.url);
+interface Props {
+  lang?: Langs;
+}
+
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 // `spy` links point at sections of the home page and light up while
@@ -73,7 +78,7 @@ const onHome = here === `/${lang}`;
     </ul>
 
     <div class="tools">
-      <LanguagePicker />
+      <LanguagePicker lang={lang} />
       <ThemeSwitcher />
     </div>
 
@@ -101,7 +106,7 @@ const onHome = here === `/${lang}`;
       </li>)}
     </ul>
     <div class="drawer-tools">
-      <LanguagePicker />
+      <LanguagePicker lang={lang} />
       <ThemeSwitcher id="theme-toggle-mobile" />
     </div>
   </div>

@@ -5,13 +5,14 @@ import BaseLayout from './BaseLayout.astro';
 import Navbar from '@/components/Navbar.astro';
 
 type Props = ComponentProps<typeof BaseLayout>;
+const { lang } = Astro.props;
 ---
 
 <BaseLayout {...Astro.props}>
   <slot name="head" slot="head" />
-  <Navbar />
+  <Navbar lang={lang} />
   <main id="main-content" tabindex="-1">
     <slot />
   </main>
-  <Footer />
+  <Footer lang={lang} />
 </BaseLayout>

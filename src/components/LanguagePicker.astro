@@ -1,19 +1,26 @@
 ---
-import { languages } from '@/i18n/ui';
+import { languages, type Langs } from '@/i18n/ui';
 import { getLangFromUrl, getLangPath } from '@/i18n/utils';
 import { localAlternates, localSlugs } from '@/data/localSlugs';
 
-const lang = getLangFromUrl(Astro.url);
+interface Props {
+  lang?: Langs;
+}
+
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const currentUrl = Astro.url;
+const isNotFound = Astro.response.status === 404;
 
 // Pages whose slug changes per language link straight to each version
 // instead of bouncing through a redirect.
 const slug = currentUrl.pathname.split('/')[2] ?? '';
 const onLocalPage = Object.values(localSlugs).includes(slug);
-const hrefFor = (code: string) =>
-  onLocalPage
+const hrefFor = (code: string) => {
+  if (isNotFound) return `/${code}`;
+  return onLocalPage
     ? localAlternates[code as keyof typeof localAlternates]
     : getLangPath(currentUrl, code);
+};
 ---
 
 <div class="language-picker">
@@ -22,11 +29,35 @@ const hrefFor = (code: string) =>
     class={`lang-link ${lang === langCode ? 'active' : ''}`}
     hreflang={langCode}
     lang={langCode}
+    data-lang={langCode}
     aria-current={lang === langCode ? 'true' : undefined}
   >
     {label}
   </a>)}
 </div>
+
+<script>
+  const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
+
+  document
+    .querySelectorAll<HTMLAnchorElement>('.language-picker .lang-link')
+    .forEach((link) => {
+      link.addEventListener('click', () => {
+        const targetLang = link.dataset.lang;
+        if (targetLang) {
+          document.cookie = `site-lang=${encodeURIComponent(targetLang)}; Path=/; Max-Age=${ONE_YEAR_SECONDS}; SameSite=Lax`;
+        }
+
+        const hash = window.location.hash;
+        if (hash) {
+          const baseHref = (link.getAttribute('href') ?? '').split('#')[0];
+          if (baseHref) {
+            link.setAttribute('href', `${baseHref}${hash}`);
+          }
+        }
+      });
+    });
+</script>
 
 <style>
   .language-picker {
