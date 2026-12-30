@@ -1,0 +1,90 @@
+---
+interface Props {
+  id: string;
+  variant?: 'banner' | 'inline';
+  class?: string;
+}
+
+const { id, variant = 'banner', class: className } = Astro.props;
+---
+
+<div
+  class:list={['form-status-root', `form-status-${variant}`, className]}
+  data-form-status
+>
+  <p
+    id={`${id}-status`}
+    class="form-status-region form-status-polite"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    data-status
+  ></p>
+  <p
+    id={`${id}-alert`}
+    class="form-status-region form-status-alert"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+    data-alert
+  ></p>
+</div>
+
+<style>
+  .form-status-root {
+    --status-error-border: #b42318;
+    --status-error-bg: rgba(180, 35, 24, 0.08);
+    --status-error-ink: #b42318;
+    position: relative;
+  }
+
+  :global([data-theme='dark']) .form-status-root {
+    --status-error-border: #f97066;
+    --status-error-bg: rgba(249, 112, 102, 0.14);
+    --status-error-ink: #fda29b;
+  }
+
+  .form-status-region {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* Keep empty live regions mounted in the accessibility tree instead of
+     toggling display: none, which causes screen readers to miss updates. */
+  .form-status-region:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .form-status-banner .form-status-region:not(:empty) {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--rule-strong);
+    color: var(--ink);
+    background: var(--ground-sunken);
+  }
+
+  .form-status-banner .form-status-polite[data-tone='success']:not(:empty) {
+    border-color: var(--link);
+    background: var(--accent-soft);
+  }
+
+  .form-status-banner .form-status-alert:not(:empty) {
+    border-color: var(--status-error-border);
+    background: var(--status-error-bg);
+  }
+
+  .form-status-inline .form-status-polite:not(:empty) {
+    color: var(--ink-muted);
+  }
+
+  .form-status-inline .form-status-alert:not(:empty) {
+    color: var(--status-error-ink);
+  }
+</style>
