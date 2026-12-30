@@ -1,0 +1,18 @@
+---
+export const prerender = false;
+
+import LegalPage from '@/components/legal/LegalPage.astro';
+import { getLangFromUrl } from '@/i18n/utils';
+import { legalPath } from '@/data/legalSlugs';
+
+// Each language has its own slug for this page. Reached through another
+// language prefix (e.g. /es/<this slug>), send the visitor to that
+// language's slug.
+const lang = getLangFromUrl(Astro.url);
+const canonicalPath = legalPath(lang);
+if (Astro.url.pathname.replace(/\/$/, '') !== canonicalPath) {
+  return Astro.redirect(canonicalPath, 301);
+}
+---
+
+<LegalPage lang="eu" />

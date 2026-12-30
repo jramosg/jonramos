@@ -3,6 +3,7 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { buymeacoffee, github, linkedin, mail } from '@/settings';
 import { getNavigationUrl } from '@/utils/navigation';
 import { localPath } from '@/data/localSlugs';
+import { legalPath } from '@/data/legalSlugs';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -43,6 +44,10 @@ const socials = [
     </nav>
     <div class="row">
       <p class="small">&copy; {currentYear} Jon Ramos. Urnieta, Gipuzkoa.</p>
+      <nav class="legal-links" aria-label={t('footer.legalLinks')}>
+        <a href={legalPath(lang, 'legal-notice')}>{t('footer.legalNotice')}</a>
+        <a href={legalPath(lang, 'privacy')}>{t('footer.privacyPolicy')}</a>
+      </nav>
       <nav class="socials" aria-label="Social links">
         {socials.map((social) => <a
           href={social.href}
@@ -116,18 +121,21 @@ const socials = [
     color: var(--on-wall-muted);
   }
 
+  .legal-links,
   .socials {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.25rem;
   }
 
+  .legal-links a,
   .socials a,
   .top {
     color: var(--on-wall);
     font-weight: 600;
   }
 
+  .legal-links a:hover,
   .socials a:hover,
   .top:hover {
     text-decoration: underline;

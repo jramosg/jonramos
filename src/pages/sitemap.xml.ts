@@ -3,6 +3,8 @@ export const prerender = false;
 import { languages } from '@/i18n/ui';
 import { localSlugs } from '@/data/localSlugs';
 import { localUpdated } from '@/data/localWeb';
+import { legalSlugs } from '@/data/legalSlugs';
+import { legalUpdated } from '@/data/legal';
 import type { APIContext } from 'astro';
 
 export async function GET(context: APIContext) {
@@ -66,6 +68,20 @@ export async function GET(context: APIContext) {
       changefreq: 'monthly',
       priority: 0.9,
       alternateRefs: localAlternates,
+    });
+  });
+
+  // Legal notice & privacy policy: a different slug per language
+  const legalAlternates = Object.entries(legalSlugs)
+    .map(([l, slug]) => ({ hreflang: l, href: `${site}${l}/${slug}` }))
+    .concat([{ hreflang: 'x-default', href: `${site}es/${legalSlugs.es}` }]);
+  Object.entries(legalSlugs).forEach(([l, slug]) => {
+    urls.push({
+      loc: `${site}${l}/${slug}`,
+      lastmod: legalUpdated,
+      changefreq: 'yearly',
+      priority: 0.4,
+      alternateRefs: legalAlternates,
     });
   });
 

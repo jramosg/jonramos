@@ -1,8 +1,14 @@
 ---
 import { useTranslations, getLangFromUrl } from '@/i18n/utils';
+import { legalPath } from '@/data/legalSlugs';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const legalNoticeHref = legalPath(lang, 'legal-notice');
+const privacyHref = legalPath(lang, 'privacy');
+const legalLabel = t('footer.legalNotice');
+const privacyLabel = t('footer.privacyPolicy');
+const consentLink = t('contact.form.consent.link');
 ---
 
 <form
@@ -11,6 +17,7 @@ const t = useTranslations(lang);
   data-msg-sending={t('contact.form.sending')}
   data-msg-success={t('contact.form.success')}
   data-msg-error={t('contact.form.error')}
+  data-msg-consent-required={t('contact.form.consent.required')}
 >
   <input type="hidden" name="language" value={lang} />
   <div class="form-group">
@@ -48,6 +55,33 @@ const t = useTranslations(lang);
     ></textarea>
   </div>
 
+  <aside class="rgpd-box" aria-labelledby="rgpd-box-title">
+    <p id="rgpd-box-title" class="rgpd-title">
+      {t('contact.form.rgpd.title')}
+    </p>
+    <p class="rgpd-line">{t('contact.form.rgpd.controllerPurpose')}</p>
+    <p class="rgpd-line">{t('contact.form.rgpd.basisRights')}</p>
+    <!-- prettier-ignore -->
+    <p class="rgpd-line">
+      {t('contact.form.rgpd.moreInfoBefore')}<a href={legalNoticeHref} class="u-link">{legalLabel}</a>{t('contact.form.rgpd.moreInfoBetween')}<a href={privacyHref} class="u-link">{privacyLabel}</a>{t('contact.form.rgpd.moreInfoAfter')}
+    </p>
+  </aside>
+
+  <div class="consent-group">
+    <input
+      type="checkbox"
+      id="privacy-consent"
+      name="consent"
+      value="true"
+      required
+      class="consent-checkbox"
+    />
+    <!-- prettier-ignore -->
+    <label for="privacy-consent" class="consent-label">
+      {t('contact.form.consent.before')}<a href={privacyHref} class="u-link">{consentLink}</a>{t('contact.form.consent.after')}
+    </label>
+  </div>
+
   <button type="submit" class="submit-btn btn btn-paint">
     <span class="btn-text">{t('contact.form.send')}</span>
   </button>
@@ -61,17 +95,44 @@ const t = useTranslations(lang);
 </form>
 
 <script>
-  import { actions } from 'astro:actions';
+  import { actions, isInputError } from 'astro:actions';
 
   const form = document.getElementById('contact-form') as HTMLFormElement;
   const status = document.getElementById('form-status');
+  const consentInput = document.getElementById(
+    'privacy-consent',
+  ) as HTMLInputElement | null;
 
   if (form) {
+    const consentRequiredMsg =
+      form.dataset.msgConsentRequired ??
+      'Please accept the privacy policy before sending your message.';
+
+    if (consentInput) {
+      consentInput.addEventListener('invalid', () => {
+        if (consentInput.validity.valueMissing) {
+          consentInput.setCustomValidity(consentRequiredMsg);
+        }
+      });
+      consentInput.addEventListener('change', () => {
+        consentInput.setCustomValidity('');
+      });
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('.submit-btn');
       const originalText = btn?.innerHTML;
       const { msgSending, msgSuccess, msgError } = form.dataset;
+
+      if (consentInput && !consentInput.checked) {
+        if (status) {
+          status.textContent = consentRequiredMsg;
+          status.className = 'form-status error show';
+        }
+        consentInput.focus();
+        return;
+      }
 
       if (btn) {
         btn.innerHTML = `<span class="loader"></span> ${msgSending}`;
@@ -83,7 +144,11 @@ const t = useTranslations(lang);
 
       if (status) {
         if (error) {
-          status.textContent = msgError ?? 'Error sending message.';
+          const isConsentError =
+            isInputError(error) && Boolean(error.fields.consent);
+          status.textContent = isConsentError
+            ? consentRequiredMsg
+            : (msgError ?? 'Error sending message.');
           status.className = 'form-status error show';
         } else {
           status.textContent = msgSuccess ?? 'Message sent!';
@@ -107,7 +172,7 @@ const t = useTranslations(lang);
 <style>
   .contact-form {
     display: grid;
-    gap: 1.25rem;
+    gap: 1.15rem;
   }
 
   .form-group {
@@ -143,6 +208,54 @@ const t = useTranslations(lang);
   .textarea {
     min-height: 9rem;
     resize: vertical;
+  }
+
+  .rgpd-box {
+    padding: 0.75rem 0.95rem;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--ink);
+    border-radius: 2px;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .rgpd-title {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .rgpd-line {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--ink-muted);
+  }
+
+  .consent-group {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.65rem;
+  }
+
+  .consent-checkbox {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--wall);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+
+  .consent-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink);
+    cursor: pointer;
   }
 
   .submit-btn {

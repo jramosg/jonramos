@@ -10,9 +10,17 @@ export const server = {
       email: z.email('Invalid email'),
       message: z.string().min(1, 'Message is required'),
       language: z.enum(['es', 'eu', 'en']).default('en'),
+      consent: z.enum(['on', 'true'], {
+        error: 'Privacy policy consent is required',
+      }),
     }),
-    handler: async (input) => {
-      const emailResult = await sendContactEmail(input);
+    handler: async ({ name, email, message, language }) => {
+      const emailResult = await sendContactEmail({
+        name,
+        email,
+        message,
+        language,
+      });
 
       if (!emailResult.success) {
         throw new ActionError({
