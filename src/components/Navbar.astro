@@ -46,8 +46,8 @@ const onHome = here === `/${lang}`;
 ---
 
 <header class="header" role="banner">
-  <nav class="bar" aria-label="Main navigation">
-    <a href={`/${lang}`} class="wordmark" aria-label="Jon Ramos, home">
+  <nav class="bar" aria-label={t('a11y.mainNav')}>
+    <a href={`/${lang}`} class="wordmark" aria-label={t('a11y.homeLink')}>
       Jon Ramos
     </a>
 
@@ -83,7 +83,7 @@ const onHome = here === `/${lang}`;
       aria-expanded="false"
       aria-controls="drawer"
     >
-      <span class="menu-label">Menu</span>
+      <span class="menu-label">{t('nav.menu')}</span>
     </button>
   </nav>
 

@@ -43,7 +43,7 @@ const socials = [
     </nav>
     <div class="row">
       <p class="small">&copy; {currentYear} Jon Ramos. Urnieta, Gipuzkoa.</p>
-      <nav class="socials" aria-label="Social links">
+      <nav class="socials" aria-label={t('a11y.socialLinks')}>
         {socials.map((social) => <a
           href={social.href}
           target="_blank"

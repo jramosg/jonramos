@@ -38,7 +38,10 @@ const projectLogos: Record<string, any> = {
       <p class="sub">{t('contributions.home.subtitle')}</p>
     </header>
 
-    <div class="tally" aria-label="Contribution statistics">
+    <section class="tally" aria-labelledby="contributions-stats-heading">
+      <h3 id="contributions-stats-heading" class="visually-hidden">
+        {t('a11y.contributionStats')}
+      </h3>
       <p>
         <strong>{stats.totalContributions}</strong>
         {t('contributions.stats.contributions')}
@@ -47,7 +50,7 @@ const projectLogos: Record<string, any> = {
         <strong>{stats.totalProjects}</strong>
         {t('contributions.stats.projects')}
       </p>
-    </div>
+    </section>
 
     <ul class="projects" itemscope itemtype="https://schema.org/ItemList">
       <meta itemprop="name" content="Open Source Contributions" />

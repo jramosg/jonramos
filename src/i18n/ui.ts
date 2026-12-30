@@ -17,6 +17,7 @@ export const ui = {
     'nav.projects': 'Projects',
     'nav.contributions': 'Contributions',
     'nav.contact': 'Contact',
+    'nav.menu': 'Menu',
 
     'hero.greeting': "Hello, I'm",
     'hero.title': 'Software engineer in Urnieta, Gipuzkoa',
@@ -127,6 +128,16 @@ export const ui = {
     'contributions.filter.search': 'Search contributions...',
     'contributions.card.showMore': 'Show {count} more',
     'contributions.card.showLess': 'Show less',
+
+    'a11y.mainNav': 'Main navigation',
+    'a11y.homeLink': 'Jon Ramos, home',
+    'a11y.socialLinks': 'Social links',
+    'a11y.replInput': 'Clojure REPL. Type (help) and press Enter.',
+    'a11y.locationMap': 'Location map',
+    'a11y.mapMarkerPrefix': 'Show location',
+    'a11y.contributionStats': 'Contribution statistics',
+    'a11y.searchContributions': 'Search contributions',
+    'a11y.repositoryLink': 'Repository: {project}',
   },
   es: {
     'meta.title': 'Jon Ramos — Programador y desarrollador web en Gipuzkoa',
@@ -138,6 +149,7 @@ export const ui = {
     'nav.projects': 'Proyectos',
     'nav.contributions': 'Contribuciones',
     'nav.contact': 'Contacto',
+    'nav.menu': 'Menú',
 
     'hero.greeting': 'Hola, soy',
     'hero.title': 'Programador en Urnieta, Gipuzkoa',
@@ -251,6 +263,16 @@ export const ui = {
     'contributions.filter.search': 'Buscar contribuciones...',
     'contributions.card.showMore': 'Ver {count} más',
     'contributions.card.showLess': 'Ver menos',
+
+    'a11y.mainNav': 'Navegación principal',
+    'a11y.homeLink': 'Jon Ramos, inicio',
+    'a11y.socialLinks': 'Enlaces sociales',
+    'a11y.replInput': 'REPL de Clojure. Escribe (help) y pulsa Enter.',
+    'a11y.locationMap': 'Mapa de ubicación',
+    'a11y.mapMarkerPrefix': 'Mostrar ubicación',
+    'a11y.contributionStats': 'Estadísticas de contribuciones',
+    'a11y.searchContributions': 'Buscar contribuciones',
+    'a11y.repositoryLink': 'Repositorio: {project}',
   },
   eu: {
     'meta.title': 'Jon Ramos — Programatzailea eta web garatzailea Gipuzkoan',
@@ -262,6 +284,7 @@ export const ui = {
     'nav.projects': 'Proiektuak',
     'nav.contributions': 'Ekarpenak',
     'nav.contact': 'Kontaktua',
+    'nav.menu': 'Menua',
 
     'hero.greeting': 'Kaixo!',
     'hero.title': 'Programatzailea Urnietan, Gipuzkoan',
@@ -374,6 +397,16 @@ export const ui = {
     'contributions.filter.search': 'Bilatu ekarpenak...',
     'contributions.card.showMore': 'Ikusi {count} gehiago',
     'contributions.card.showLess': 'Ikusi gutxiago',
+
+    'a11y.mainNav': 'Nabigazio nagusia',
+    'a11y.homeLink': 'Jon Ramos, hasiera',
+    'a11y.socialLinks': 'Esteka sozialak',
+    'a11y.replInput': 'Clojure REPL-a. Idatzi (help) eta sakatu Enter.',
+    'a11y.locationMap': 'Kokapenaren mapa',
+    'a11y.mapMarkerPrefix': 'Erakutsi kokapena',
+    'a11y.contributionStats': 'Ekarpenen estatistikak',
+    'a11y.searchContributions': 'Bilatu ekarpenak',
+    'a11y.repositoryLink': 'Biltegia: {project}',
   },
 } as const;
 

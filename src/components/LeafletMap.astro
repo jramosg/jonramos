@@ -1,6 +1,10 @@
 ---
 import 'leaflet/dist/leaflet.css';
 import { location, company } from '@/settings';
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 
 export interface Props {
   latitude?: number;
@@ -32,6 +36,7 @@ const {
     }
     data-company={company}
     data-city={location.city}
+    data-marker-label-prefix={t('a11y.mapMarkerPrefix')}
   > </leaflet-map>
 </div>
 
@@ -103,9 +108,11 @@ const {
         el.setAttribute('tabindex', '0');
         const ariaCompany = this.dataset.company || '';
         const ariaCity = this.dataset.city || '';
+        const markerPrefix = this.dataset.markerLabelPrefix || '';
+        const locationLabel = `${ariaCompany}${ariaCity ? ', ' + ariaCity : ''}`;
         el.setAttribute(
           'aria-label',
-          `Show location: ${ariaCompany}${ariaCity ? ', ' + ariaCity : ''}`,
+          markerPrefix ? `${markerPrefix}: ${locationLabel}` : locationLabel,
         );
         el.addEventListener('keydown', (event) => {
           if (event.key === 'Enter' || event.key === ' ') {
