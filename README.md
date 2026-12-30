@@ -60,10 +60,11 @@ Node 22+ (see `.nvmrc`).
 
 ```sh
 docker build -t jonramos:latest .
+mkdir -p logs && chown 1000:1000 logs
 docker compose up -d
 ```
 
-Logs land in `./logs` (override with `LOG_DIR`): `info.log`, `warn.log`, `error.log`. Stop with `docker compose down`.
+The container runs as the unprivileged `node` user (`1000:1000`) with a read-only root filesystem and dropped capabilities. Ensure the host `./logs` directory is writable by UID/GID `1000:1000` before starting (including on production servers using an admin-managed compose file). Logs land in `./logs` (override with `LOG_DIR`): `info.log`, `warn.log`, `error.log`. Stop with `docker compose down`.
 
 ## Brand images
 
