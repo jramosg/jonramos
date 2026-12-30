@@ -3,10 +3,15 @@ export const prerender = false;
 
 import LocalPage from '@/components/local/LocalPage.astro';
 import { getLangFromUrl } from '@/i18n/utils';
-import { localPath } from '@/data/localSlugs';
+import { localPath, localSlugs } from '@/data/localSlugs';
+
+const slug = Astro.params.slug;
+if (!slug || !Object.values(localSlugs).includes(slug)) {
+  return Astro.rewrite('/404');
+}
 
 // Each language has its own slug for this page. Reached through another
-// language prefix (e.g. /en/<this slug>), send the visitor to that
+// language prefix (e.g. /en/<other slug>), send the visitor to that
 // language's slug.
 const lang = getLangFromUrl(Astro.url);
 const canonicalPath = localPath(lang);
@@ -15,4 +20,4 @@ if (Astro.url.pathname.replace(/\/$/, '') !== canonicalPath) {
 }
 ---
 
-<LocalPage lang="eu" />
+<LocalPage lang={lang} />
