@@ -8,4 +8,3 @@ export const location = {
   lng: -2.0022654,
 };
 export const company = 'Jon Ramos';
-export const url = 'https://jonramos.dev';
