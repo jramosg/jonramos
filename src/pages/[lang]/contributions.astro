@@ -6,7 +6,11 @@ import {
   getAllContributions,
   getContributionStats,
 } from '@/data/contributions';
-import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import {
+  englishLangAttrs,
+  getLangFromUrl,
+  useTranslations,
+} from '@/i18n/utils';
 import { languages } from '@/i18n/ui';
 
 import SearchIcon from '@/assets/icons/search.svg';
@@ -29,6 +33,7 @@ export async function getStaticPaths() {
 }
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const enAttrs = englishLangAttrs(lang);
 
 const stats = getContributionStats();
 const allContributions = getAllContributions();
@@ -73,7 +78,7 @@ const projectLogos: Record<string, any> = {
 
     <section class="stats-section" aria-labelledby="stats-heading">
       <h2 id="stats-heading" class="visually-hidden">
-        Contribution statistics
+        {t('contributions.stats.heading')}
       </h2>
       <div class="container">
         <div class="stats-grid" role="list">
@@ -184,11 +189,16 @@ const projectLogos: Record<string, any> = {
                     />
                   )}
                   <h3 class="project-name">{project.name}</h3>
-                  {project.stats?.category && <span class="project-category">
+                  {project.stats?.category && <span
+                    class="project-category"
+                    {...enAttrs}
+                  >
                     {project.stats.category}
                   </span>}
                 </div>
-                <p class="project-description">{project.description}</p>
+                <p class="project-description" {...enAttrs}>
+                  {project.description}
+                </p>
                 <div class="project-meta">
                   <div class="tech-stack">
                     {project.technology.map((tech) => <span class="tech-badge"
@@ -237,7 +247,7 @@ const projectLogos: Record<string, any> = {
                     </div>
                     <div class="contribution-content">
                       <div class="contribution-header-row">
-                        <h5 class="contribution-title">
+                        <h5 class="contribution-title" {...enAttrs}>
                           {contribution.title}
                         </h5>
                         <time class="contribution-date">
@@ -250,10 +260,13 @@ const projectLogos: Record<string, any> = {
                           )}
                         </time>
                       </div>
-                      <p class="contribution-description">
+                      <p class="contribution-description" {...enAttrs}>
                         {contribution.description}
                       </p>
-                      {contribution.impact && <div class="contribution-impact">
+                      {contribution.impact && <div
+                        class="contribution-impact"
+                        {...enAttrs}
+                      >
                         <ActivityIcon width={16} height={16} />
                         <span>{contribution.impact}</span>
                       </div>}
@@ -318,7 +331,7 @@ const projectLogos: Record<string, any> = {
                   day: 'numeric',
                 })}
               </time>
-              <h3 class="timeline-title">{contribution.title}</h3>
+              <h3 class="timeline-title" {...enAttrs}>{contribution.title}</h3>
               <div class="timeline-project">
                 <a
                   href={`#${contribution.projectName.toLowerCase()}`}

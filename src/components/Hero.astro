@@ -1,12 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import jonRamosImg from '../assets/jonramos.webp';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import {
+  englishLangAttrs,
+  getLangFromUrl,
+  useTranslations,
+} from '../i18n/utils';
 import { getNavigationUrl } from '@/utils/navigation';
 import { localPath } from '@/data/localSlugs';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const enAttrs = englishLangAttrs(lang);
 ---
 
 <section
@@ -93,7 +98,12 @@ const t = useTranslations(lang);
         <span class="repl-expr">(def jon (software-engineer))</span>
       </p>
       <p class="repl-line repl-result" aria-hidden="true">#'user/jon</p>
-      <div class="repl-history" id="repl-history" aria-live="polite"></div>
+      <div
+        class="repl-history"
+        id="repl-history"
+        aria-live="polite"
+        {...enAttrs}
+      ></div>
       <p class="repl-line repl-input-line">
         <span class="repl-prompt" aria-hidden="true">user=&gt;</span>
         <input
