@@ -2,12 +2,26 @@
 export const prerender = false;
 
 import { resolveLanguage } from '@/utils/languageResolver';
+import { readPrerenderedHome } from '@/utils/prerenderedHome';
 
 const lang = resolveLanguage(Astro);
 
 if (lang) {
-  return Astro.rewrite(lang);
-} else {
-  return Astro.redirect('/404');
+  if (import.meta.env.DEV) {
+    return Astro.rewrite(`/${lang}`);
+  }
+
+  const html = await readPrerenderedHome(lang);
+  if (html !== null) {
+    return new Response(html, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        Vary: 'Accept-Language',
+      },
+    });
+  }
 }
+
+return Astro.redirect('/404');
 ---
