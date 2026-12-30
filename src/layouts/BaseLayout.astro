@@ -199,7 +199,7 @@ const page = isHome
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && (
       <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -214,10 +214,14 @@ const page = isHome
       crossorigin
     />
 
-    <link rel="alternate" hreflang="en" href={altHref('en')} />
-    <link rel="alternate" hreflang="es" href={altHref('es')} />
-    <link rel="alternate" hreflang="eu" href={altHref('eu')} />
-    <link rel="alternate" hreflang="x-default" href={altHref(xDefault)} />
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="en" href={altHref('en')} />
+        <link rel="alternate" hreflang="es" href={altHref('es')} />
+        <link rel="alternate" hreflang="eu" href={altHref('eu')} />
+        <link rel="alternate" hreflang="x-default" href={altHref(xDefault)} />
+      </>
+    )}
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -281,11 +285,13 @@ const page = isHome
       is:inline
       set:html={JSON.stringify(website)}
     />
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={JSON.stringify(page)}
-    />
+    {!noindex && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(page)}
+      />
+    )}
     <Fragment
       set:html={`<style>
       @font-face {

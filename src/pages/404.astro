@@ -2,12 +2,13 @@
 export const prerender = false;
 
 import Layout from '@/layouts/Layout.astro';
-import { getLangFromUrl } from '@/i18n/utils';
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
 import { localPath } from '@/data/localSlugs';
 
 Astro.response.status = 404;
 
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const copy = {
   es: {
     title: 'Página no encontrada',
@@ -39,6 +40,12 @@ const copy = {
       <div class="actions">
         <a href={`/${lang}`} class="btn btn-paint">{copy.home}</a>
         <a href={localPath(lang)} class="btn btn-on-wall">{copy.local}</a>
+        <a href={`/${lang}/contributions`} class="btn btn-on-wall">
+          {t('nav.contributions')}
+        </a>
+        <a href={`/${lang}/#contact`} class="btn btn-on-wall">
+          {t('nav.contact')}
+        </a>
       </div>
     </div>
   </section>

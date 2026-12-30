@@ -5,6 +5,12 @@ import ThemeSwitcher from './theme-switcher/ThemeSwitcher.astro';
 import { getNavigationUrl } from '@/utils/navigation';
 import { localPath } from '@/data/localSlugs';
 
+interface Props {
+  fallbackToHome?: boolean;
+}
+
+const { fallbackToHome = false } = Astro.props;
+
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
@@ -73,7 +79,7 @@ const onHome = here === `/${lang}`;
     </ul>
 
     <div class="tools">
-      <LanguagePicker />
+      <LanguagePicker fallbackToHome={fallbackToHome} />
       <ThemeSwitcher />
     </div>
 
@@ -101,7 +107,7 @@ const onHome = here === `/${lang}`;
       </li>)}
     </ul>
     <div class="drawer-tools">
-      <LanguagePicker />
+      <LanguagePicker fallbackToHome={fallbackToHome} />
       <ThemeSwitcher id="theme-toggle-mobile" />
     </div>
   </div>
