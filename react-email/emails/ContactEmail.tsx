@@ -34,7 +34,7 @@ const translations = {
       `[${inquiryLabel}] Nuevo mensaje de contacto (${sourceLabel})`,
     subject: (inquiryLabel: string, name: string, sourceLabel: string) =>
       `[${inquiryLabel}] Nueva consulta de ${name} (${sourceLabel})`,
-    heading: 'Nuevo Mensaje',
+    heading: 'Nuevo mensaje',
     subheading: 'Has recibido una nueva consulta a través de tu portafolio.',
     inquiryTypeLabel: 'Tipo de consulta',
     sourcePageLabel: 'Página de origen',
@@ -61,7 +61,7 @@ const translations = {
       `[${inquiryLabel}] Kontaktu mezu berria (${sourceLabel})`,
     subject: (inquiryLabel: string, name: string, sourceLabel: string) =>
       `[${inquiryLabel}] Kontsulta berria: ${name} (${sourceLabel})`,
-    heading: 'Mezu Berria',
+    heading: 'Mezu berria',
     subheading: 'Kontsulta berri bat jaso duzu zure portfolioaren bidez.',
     inquiryTypeLabel: 'Kontsulta mota',
     sourcePageLabel: 'Jatorriko orria',
@@ -87,7 +87,7 @@ const translations = {
       `[${inquiryLabel}] New contact message (${sourceLabel})`,
     subject: (inquiryLabel: string, name: string, sourceLabel: string) =>
       `[${inquiryLabel}] New inquiry from ${name} (${sourceLabel})`,
-    heading: 'New Message',
+    heading: 'New message',
     subheading: 'You have received a new inquiry via your portfolio.',
     inquiryTypeLabel: 'Inquiry type',
     sourcePageLabel: 'Source page',
