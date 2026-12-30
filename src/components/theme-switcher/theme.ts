@@ -24,21 +24,24 @@ export function setTheme(
   theme: Theme = null,
   options: { transition?: boolean } = { transition: true },
 ) {
+  const nextTheme = theme ?? getStoredTheme();
+  const currentTheme = document.firstElementChild?.getAttribute('data-theme');
+
   const applyTheme = () => {
     if (theme) {
       localStorage.setItem('theme', theme);
     }
     const doc = document.firstElementChild;
-    theme = theme ?? getStoredTheme();
-    if (theme && doc) {
-      doc.setAttribute('data-theme', theme);
+    if (nextTheme && doc) {
+      doc.setAttribute('data-theme', nextTheme);
     }
   };
 
   if (
     !document.startViewTransition ||
     options.transition === false ||
-    document.visibilityState !== 'visible'
+    document.visibilityState !== 'visible' ||
+    nextTheme === currentTheme
   ) {
     applyTheme();
   } else {
