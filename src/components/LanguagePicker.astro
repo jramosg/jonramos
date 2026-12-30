@@ -2,6 +2,7 @@
 import { languages } from '@/i18n/ui';
 import { getLangFromUrl, getLangPath } from '@/i18n/utils';
 import { localAlternates, localSlugs } from '@/data/localSlugs';
+import { legalAlternates, legalSlugs } from '@/data/legalSlugs';
 
 const lang = getLangFromUrl(Astro.url);
 const currentUrl = Astro.url;
@@ -10,10 +11,13 @@ const currentUrl = Astro.url;
 // instead of bouncing through a redirect.
 const slug = currentUrl.pathname.split('/')[2] ?? '';
 const onLocalPage = Object.values(localSlugs).includes(slug);
+const onLegalPage = Object.values(legalSlugs).includes(slug);
 const hrefFor = (code: string) =>
   onLocalPage
     ? localAlternates[code as keyof typeof localAlternates]
-    : getLangPath(currentUrl, code);
+    : onLegalPage
+      ? legalAlternates[code as keyof typeof legalAlternates]
+      : getLangPath(currentUrl, code);
 ---
 
 <div class="language-picker">

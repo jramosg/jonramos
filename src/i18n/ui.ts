@@ -87,10 +87,27 @@ export const ui = {
     'contact.form.sending': 'Sending...',
     'contact.form.success': 'Message sent successfully!',
     'contact.form.error': 'Error sending message. Please try again.',
+    'contact.form.rgpd.title': 'Basic data protection information (GDPR)',
+    'contact.form.rgpd.controllerPurpose':
+      'Controller: Jon Ramos (Urnieta, Gipuzkoa) · Purpose: Reply to your inquiry by email (Resend).',
+    'contact.form.rgpd.basisRights':
+      'Legal basis: Your consent · Rights: Access, rectification, and erasure.',
+    'contact.form.rgpd.moreInfoBefore': 'More details in the ',
+    'contact.form.rgpd.moreInfoBetween': ' and ',
+    'contact.form.rgpd.moreInfoAfter': '.',
+    'contact.form.consent.before': 'I have read and accept the ',
+    'contact.form.consent.link': 'Privacy policy',
+    'contact.form.consent.after':
+      ' and the processing of my data to respond to my inquiry.',
+    'contact.form.consent.required':
+      'Please accept the privacy policy before sending your message.',
 
     'footer.rights': 'All rights reserved.',
     'footer.backToTop': 'Back to top',
     'footer.siteLinks': 'Site',
+    'footer.legalLinks': 'Legal',
+    'footer.legalNotice': 'Legal notice',
+    'footer.privacyPolicy': 'Privacy policy',
     'contributions.home.subtitle':
       'Building and improving developer tools through open source',
     'themeSwitcher.toggleTheme': 'Toggle theme',
@@ -209,10 +226,28 @@ export const ui = {
     'contact.form.success': '¡Mensaje enviado correctamente!',
     'contact.form.error':
       'Error al enviar el mensaje. Por favor, inténtalo de nuevo.',
+    'contact.form.rgpd.title':
+      'Información básica sobre protección de datos (RGPD)',
+    'contact.form.rgpd.controllerPurpose':
+      'Responsable: Jon Ramos (Urnieta, Gipuzkoa) · Finalidad: Responder a tu consulta por correo (Resend).',
+    'contact.form.rgpd.basisRights':
+      'Legitimación: Tu consentimiento · Derechos: Acceso, rectificación y supresión.',
+    'contact.form.rgpd.moreInfoBefore': 'Más información en el ',
+    'contact.form.rgpd.moreInfoBetween': ' y la ',
+    'contact.form.rgpd.moreInfoAfter': '.',
+    'contact.form.consent.before': 'He leído y acepto la ',
+    'contact.form.consent.link': 'Política de privacidad',
+    'contact.form.consent.after':
+      ' y el tratamiento de mis datos para responder a mi consulta.',
+    'contact.form.consent.required':
+      'Debes aceptar la política de privacidad antes de enviar el mensaje.',
 
     'footer.rights': 'Todos los derechos reservados.',
     'footer.backToTop': 'Volver arriba',
     'footer.siteLinks': 'Secciones',
+    'footer.legalLinks': 'Información legal',
+    'footer.legalNotice': 'Aviso legal',
+    'footer.privacyPolicy': 'Política de privacidad',
     'contributions.home.subtitle':
       'Construyendo y mejorando herramientas para desarrolladores a través del open source',
     'themeSwitcher.toggleTheme': 'Cambiar tema',
@@ -332,10 +367,28 @@ export const ui = {
     'contact.form.sending': 'Bidaltzen...',
     'contact.form.success': 'Mezua ondo bidali da!',
     'contact.form.error': 'Errorea mezua bidaltzean. Saiatu berriro.',
+    'contact.form.rgpd.title':
+      'Datuen babesari buruzko oinarrizko informazioa (DBEO)',
+    'contact.form.rgpd.controllerPurpose':
+      'Arduraduna: Jon Ramos (Urnieta, Gipuzkoa) · Helburua: Zure kontsultari posta elektronikoz erantzutea (Resend).',
+    'contact.form.rgpd.basisRights':
+      'Legitimazioa: Zure baimena · Eskubideak: Sarbidea, zuzenketa eta ezabatzea.',
+    'contact.form.rgpd.moreInfoBefore': 'Informazio gehiago ',
+    'contact.form.rgpd.moreInfoBetween': ' eta ',
+    'contact.form.rgpd.moreInfoAfter': ' ataletan.',
+    'contact.form.consent.before': '',
+    'contact.form.consent.link': 'Pribatutasun politika',
+    'contact.form.consent.after':
+      ' irakurri eta onartzen dut, baita nire datuak kontsultari erantzuteko tratatzea ere.',
+    'contact.form.consent.required':
+      'Mezua bidali aurretik pribatutasun politika onartu behar duzu.',
 
     'footer.rights': 'Eskubide guztiak erreserbatuta.',
     'footer.backToTop': 'Gora itzuli',
     'footer.siteLinks': 'Atalak',
+    'footer.legalLinks': 'Lege informazioa',
+    'footer.legalNotice': 'Lege oharra',
+    'footer.privacyPolicy': 'Pribatutasun politika',
     'contributions.home.subtitle':
       'Garatzaileentzako tresnak eraikitzen eta hobetzen kode irekiaren bidez',
     'themeSwitcher.toggleTheme': 'Gaia aldatu',

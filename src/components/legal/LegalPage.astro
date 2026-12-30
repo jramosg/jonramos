@@ -1,0 +1,304 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { legalCopy, legalUpdated } from '@/data/legal';
+import { legalAlternates, legalPath } from '@/data/legalSlugs';
+import { company, mail, url } from '@/settings';
+import { getNavigationUrl } from '@/utils/navigation';
+import type { Langs } from '@/i18n/ui';
+
+interface Props {
+  lang: Langs;
+}
+
+const { lang } = Astro.props;
+const c = legalCopy[lang];
+
+const configuredTaxId = (process.env.LEGAL_TAX_ID ?? '').trim();
+const configuredPostalAddress = (process.env.LEGAL_POSTAL_ADDRESS ?? '').trim();
+
+const taxIdDisplay = configuredTaxId || c.legalNotice.fields.taxIdFallback;
+const addressDisplay =
+  configuredPostalAddress || c.legalNotice.fields.addressFallback;
+
+const formattedDate = new Intl.DateTimeFormat(
+  lang === 'eu' ? 'eu-ES' : lang === 'es' ? 'es-ES' : 'en-GB',
+  {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  },
+).format(new Date(`${legalUpdated}T00:00:00Z`));
+---
+
+<Layout
+  title={c.metaTitle}
+  description={c.metaDescription}
+  alternates={legalAlternates}
+  xDefault="es"
+  breadcrumb={[{ name: c.breadcrumb, path: legalPath(lang) }]}
+>
+  <header class="legal-hero on-wall">
+    <div class="container hero-inner">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1 class="hero-title">{c.title}</h1>
+      <p class="hero-intro">{c.intro}</p>
+      <p class="hero-meta">
+        {c.updatedLabel}:{' '}
+        <time datetime={legalUpdated}>{formattedDate}</time>
+      </p>
+      <nav class="toc" aria-label={c.tocLabel}>
+        <a href="#legal-notice" class="toc-link">{c.toc.legalNotice}</a>
+        <a href="#privacy" class="toc-link">{c.toc.privacy}</a>
+        <a href="#analytics" class="toc-link">{c.toc.analytics}</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="legal-body">
+    <div class="container legal-stack">
+      <section
+        id="legal-notice"
+        class="legal-section"
+        aria-labelledby="legal-notice-title"
+      >
+        <h2 id="legal-notice-title" class="section-title">
+          {c.legalNotice.heading}
+        </h2>
+        <p class="lead">{c.legalNotice.intro}</p>
+
+        <dl class="facts">
+          <div class="fact-row">
+            <dt>{c.legalNotice.fields.ownerLabel}</dt>
+            <dd>{company}</dd>
+          </div>
+          <div class="fact-row">
+            <dt>{c.legalNotice.fields.taxIdLabel}</dt>
+            <dd>{taxIdDisplay}</dd>
+          </div>
+          <div class="fact-row">
+            <dt>{c.legalNotice.fields.addressLabel}</dt>
+            <dd>{addressDisplay}</dd>
+          </div>
+          <div class="fact-row">
+            <dt>{c.legalNotice.fields.emailLabel}</dt>
+            <dd>
+              <a href={`mailto:${mail}`} class="u-link">{mail}</a>
+            </dd>
+          </div>
+          <div class="fact-row">
+            <dt>{c.legalNotice.fields.domainLabel}</dt>
+            <dd>
+              <a href={url} class="u-link">{url}</a>
+            </dd>
+          </div>
+          <div class="fact-row">
+            <dt>{c.legalNotice.fields.activityLabel}</dt>
+            <dd>{c.legalNotice.fields.activityValue}</dd>
+          </div>
+        </dl>
+
+        {c.legalNotice.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </section>
+
+      <section
+        id="privacy"
+        class="legal-section"
+        aria-labelledby="privacy-title"
+      >
+        <h2 id="privacy-title" class="section-title">{c.privacy.heading}</h2>
+        <p class="lead">{c.privacy.intro}</p>
+
+        <dl class="facts">
+          {c.privacy.items.map((item) => <div class="fact-row">
+            <dt>{item.term}</dt>
+            <dd>{item.detail}</dd>
+          </div>)}
+        </dl>
+
+        <div class="callout">
+          <h3 class="callout-title">{c.privacy.rightsTitle}</h3>
+          <p>{c.privacy.rightsBody}</p>
+          <!-- prettier-ignore -->
+          <p class="callout-last">
+            {c.privacy.aepdBefore}<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" class="u-link">{c.privacy.aepdLinkText}</a>{c.privacy.aepdAfter}
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="analytics"
+        class="legal-section"
+        aria-labelledby="analytics-title"
+      >
+        <h2 id="analytics-title" class="section-title">
+          {c.analytics.heading}
+        </h2>
+        <p class="lead">{c.analytics.intro}</p>
+        <p class="script-note">{c.analytics.scriptNote}</p>
+
+        <dl class="facts">
+          {c.analytics.points.map((point) => <div class="fact-row">
+            <dt>{point.term}</dt>
+            <dd>{point.detail}</dd>
+          </div>)}
+        </dl>
+
+        <p>{c.analytics.closing}</p>
+      </section>
+
+      <div class="legal-actions">
+        <a href={getNavigationUrl(lang, '#contact')} class="btn btn-paint">
+          {c.backToContact}
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .legal-hero {
+    background: var(--wall);
+    color: var(--on-wall);
+    padding: clamp(5rem, 11vw, 7.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 6px solid var(--paint);
+  }
+
+  .hero-inner {
+    max-width: 56rem;
+    margin-inline: auto;
+  }
+
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--paint);
+  }
+
+  .hero-title {
+    font-size: var(--step-4);
+    color: var(--on-wall);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-intro {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--on-wall-muted);
+    max-width: 58ch;
+    margin-bottom: 1rem;
+  }
+
+  .hero-meta {
+    font-size: var(--step--1);
+    color: var(--on-wall-muted);
+    margin-bottom: 1.75rem;
+  }
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(243, 245, 244, 0.25);
+  }
+
+  .toc-link {
+    font-weight: 600;
+    color: var(--on-wall);
+    text-decoration: underline;
+    text-decoration-color: var(--paint);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-thickness 160ms var(--ease);
+  }
+
+  .toc-link:hover {
+    text-decoration-thickness: 4px;
+  }
+
+  .legal-body {
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .legal-stack {
+    max-width: 56rem;
+    display: grid;
+    gap: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .legal-section {
+    padding-top: 2rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .section-title {
+    font-size: var(--step-3);
+    margin-bottom: 1.25rem;
+  }
+
+  .lead {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    max-width: var(--measure);
+  }
+
+  .script-note {
+    font-size: var(--step--1);
+    color: var(--ink-subtle);
+    max-width: var(--measure);
+  }
+
+  .facts {
+    margin: 1.5rem 0 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .fact-row {
+    display: grid;
+    grid-template-columns: minmax(11rem, 15rem) 1fr;
+    gap: 0.4rem 1.5rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .fact-row dt {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .fact-row dd {
+    margin: 0;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .callout {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--ink);
+    border-radius: 2px;
+  }
+
+  .callout-title {
+    font-size: 1.35rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .callout-last {
+    margin-bottom: 0;
+  }
+
+  .legal-actions {
+    padding-top: 1rem;
+  }
+
+  @media (max-width: 700px) {
+    .fact-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
