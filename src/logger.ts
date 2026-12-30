@@ -1,7 +1,6 @@
 import pino from 'pino';
 import path from 'path';
 import fs from 'fs';
-import { Transform } from 'stream';
 
 const isProduction = import.meta.env.PROD;
 const logLevel = process.env.LOG_LEVEL || (isProduction ? 'info' : 'debug');
@@ -34,34 +33,39 @@ const logger = (() => {
     console.error('Unable to create or write to log directory:', logDir, err);
   }
 
-  const infoStream = fs.createWriteStream(path.join(logDir, 'info.log'));
-  const warnStream = fs.createWriteStream(path.join(logDir, 'warn.log'));
-  const errorStream = fs.createWriteStream(path.join(logDir, 'error.log'));
-
-  const splitter = new Transform({
-    transform(chunk, _enc, cb) {
-      try {
-        const log = JSON.parse(chunk.toString());
-        if (log.level >= 50) {
-          errorStream.write(chunk);
-        } else if (log.level === 40) {
-          warnStream.write(chunk);
-        } else if (log.level === 30) {
-          infoStream.write(chunk);
-        }
-      } catch (e) {
-        // If not JSON, ignore
-      }
-      cb();
+  const streams: pino.StreamEntry[] = [
+    {
+      level: 'info',
+      stream: pino.destination({
+        dest: path.join(logDir, 'info.log'),
+        sync: false,
+        mkdir: true,
+      }),
     },
-  });
+    {
+      level: 'warn',
+      stream: pino.destination({
+        dest: path.join(logDir, 'warn.log'),
+        sync: false,
+        mkdir: true,
+      }),
+    },
+    {
+      level: 'error',
+      stream: pino.destination({
+        dest: path.join(logDir, 'error.log'),
+        sync: false,
+        mkdir: true,
+      }),
+    },
+  ];
 
   return pino(
     {
       level: logLevel,
       timestamp: () => `,"timestamp":"${new Date().toISOString()}"`,
     },
-    splitter,
+    pino.multistream(streams, { dedupe: true }),
   );
 })();
 
