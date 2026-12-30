@@ -425,7 +425,7 @@ const t = useTranslations(lang);
       }
     };
 
-    const clip = (s: string) => (s.length > 280 ? s.slice(0, 280) + '…' : s);
+    const clip = (s: string) => (s.length > 280 ? s.slice(0, 280) + '...' : s);
     const fail = (err: unknown) =>
       addLine(
         'repl-err',
@@ -480,7 +480,7 @@ const t = useTranslations(lang);
         if (!sci) {
           busy = true;
           const slow = setTimeout(
-            () => addLine('repl-out', ';; loading Clojure…'),
+            () => addLine('repl-out', ';; loading Clojure...'),
             250,
           );
           await warmUp();
