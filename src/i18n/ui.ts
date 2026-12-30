@@ -13,12 +13,10 @@ export const ui = {
       'Software engineer in Urnieta, Gipuzkoa. Fast websites for local businesses around Donostia, and web applications in Clojure and ClojureScript.',
 
     'nav.home': 'Home',
-    'nav.experience': 'Experience',
     'nav.projects': 'Projects',
     'nav.contributions': 'Contributions',
     'nav.contact': 'Contact',
 
-    'hero.greeting': "Hello, I'm",
     'hero.title': 'Software engineer in Urnieta, Gipuzkoa',
     'hero.description':
       "I build fast websites for local businesses in Gipuzkoa and complex web applications in Clojure. Right now I'm building Naiha, a healthcare platform, at",
@@ -29,9 +27,6 @@ export const ui = {
       'This is a real Clojure REPL. Type (help) and press Enter.',
     'nav.local': 'Business websites',
     'nav.work': 'Software',
-    'hero.viewWork': 'View Work',
-    'hero.contactMe': 'Contact Me',
-    'hero.available': 'Open to new projects',
 
     'experience.title': 'Experience',
     'experience.present': 'Present',
@@ -49,13 +44,11 @@ export const ui = {
     'publications.intro':
       'Through my work at Ubikare, I contributed to the technology and data infrastructure supporting multicenter clinical research carried out by the COVID-19 Spanish ICU Network.',
     'publications.association': 'COVID-19 Spanish ICU Network, with Ubikare',
-    'publications.link': 'Open in PMC',
     'publications.listLabel': 'Scientific publications',
 
     'projects.title': 'Selected projects',
     'projects.subtitle':
       "A selection of projects I've built and contributed to",
-    'projects.featured': 'Featured',
     'projects.naiha_desc':
       "The healthcare platform I build at Ubikare: the application itself, in Clojure, ClojureScript and Datomic. naiha.io is the product's website, made by the company.",
     'projects.laguntza_desc':
@@ -88,16 +81,11 @@ export const ui = {
     'contact.form.success': 'Message sent successfully!',
     'contact.form.error': 'Error sending message. Please try again.',
 
-    'footer.rights': 'All rights reserved.',
     'footer.backToTop': 'Back to top',
     'footer.siteLinks': 'Site',
     'contributions.home.subtitle':
       'Building and improving developer tools through open source',
     'themeSwitcher.toggleTheme': 'Toggle theme',
-    'email.membership.subject.membership': 'Membership Application',
-    'email.membership.subject.federation': 'Federation Application',
-    'email.membership.subject.membership-and-federation':
-      'Membership and Federation Application',
 
     'contributions.page.title': 'Open source contributions | Jon Ramos',
     'contributions.page.description':
@@ -109,14 +97,12 @@ export const ui = {
     'contributions.stats.merged.desc': 'Production-ready code improvements',
     'contributions.stats.projects': 'Projects',
     'contributions.stats.projects.desc': 'Widely-used open source tools',
-    'contributions.stats.technologies': 'Technologies',
     'contributions.section.projects': 'Projects',
     'contributions.section.timeline': 'Contribution Timeline',
     'contributions.section.subtitle':
       'Contributing to {projects} projects with {contributions}',
     'contributions.card.contributions': 'Contribution',
     'contributions.card.contributions_plural': 'Contributions',
-    'contributions.card.more': 'more',
     'contributions.card.repository': 'Repository',
     'contributions.card.website': 'Website',
     'contributions.card.viewPR': 'View Pull Request',
@@ -134,12 +120,10 @@ export const ui = {
       'Programador en Urnieta (Gipuzkoa). Páginas web rápidas para negocios de Donostia y alrededores, y aplicaciones web en Clojure y ClojureScript.',
 
     'nav.home': 'Inicio',
-    'nav.experience': 'Experiencia',
     'nav.projects': 'Proyectos',
     'nav.contributions': 'Contribuciones',
     'nav.contact': 'Contacto',
 
-    'hero.greeting': 'Hola, soy',
     'hero.title': 'Programador en Urnieta, Gipuzkoa',
     'hero.description':
       'Hago páginas web rápidas para negocios de Gipuzkoa y aplicaciones web complejas en Clojure. Ahora mismo construyo Naiha, una plataforma sanitaria, en',
@@ -150,9 +134,6 @@ export const ui = {
       'Esto es un REPL de Clojure de verdad. Escribe (help) y pulsa Enter.',
     'nav.local': 'Webs para negocios',
     'nav.work': 'Software',
-    'hero.viewWork': 'Ver Trabajos',
-    'hero.contactMe': 'Contáctame',
-    'hero.available': 'Abierto a nuevos proyectos',
 
     'experience.title': 'Experiencia',
     'experience.present': 'Presente',
@@ -170,13 +151,11 @@ export const ui = {
     'publications.intro':
       'A través de mi trabajo en Ubikare, contribuí a la tecnología y la infraestructura de datos que respaldaron la investigación clínica multicéntrica realizada por la Red de UCI Española para COVID-19.',
     'publications.association': 'Red española de UCI COVID-19, con Ubikare',
-    'publications.link': 'Abrir en PMC',
     'publications.listLabel': 'Publicaciones científicas',
 
     'projects.title': 'Proyectos seleccionados',
     'projects.subtitle':
       'Una selección de proyectos que he construido y en los que he contribuido',
-    'projects.featured': 'Destacado',
     'projects.naiha_desc':
       'La plataforma sanitaria que desarrollo en Ubikare: la aplicación en sí, con Clojure, ClojureScript y Datomic. naiha.io es la web del producto, hecha por la empresa.',
     'projects.laguntza_desc':
@@ -210,16 +189,11 @@ export const ui = {
     'contact.form.error':
       'Error al enviar el mensaje. Por favor, inténtalo de nuevo.',
 
-    'footer.rights': 'Todos los derechos reservados.',
     'footer.backToTop': 'Volver arriba',
     'footer.siteLinks': 'Secciones',
     'contributions.home.subtitle':
       'Construyendo y mejorando herramientas para desarrolladores a través del open source',
     'themeSwitcher.toggleTheme': 'Cambiar tema',
-    'email.membership.subject.membership': 'Solicitud de Membresía',
-    'email.membership.subject.federation': 'Solicitud de Federación',
-    'email.membership.subject.membership-and-federation':
-      'Solicitud de Membresía y Federación',
 
     'contributions.page.title': 'Contribuciones open source | Jon Ramos',
     'contributions.page.description':
@@ -233,14 +207,12 @@ export const ui = {
     'contributions.stats.projects': 'Proyectos',
     'contributions.stats.projects.desc':
       'Herramientas open source ampliamente utilizadas',
-    'contributions.stats.technologies': 'Tecnologías',
     'contributions.section.projects': 'Proyectos',
     'contributions.section.timeline': 'Línea de Tiempo de Contribuciones',
     'contributions.section.subtitle':
       'Contribuyendo a {projects} proyectos con {contributions} contribuciones',
     'contributions.card.contributions': 'Contribución',
     'contributions.card.contributions_plural': 'Contribuciones',
-    'contributions.card.more': 'más',
     'contributions.card.repository': 'Repositorio',
     'contributions.card.website': 'Sitio Web',
     'contributions.card.viewPR': 'Ver Pull Request',
@@ -258,12 +230,10 @@ export const ui = {
       'Programatzailea Urnietan (Gipuzkoa). Web orri azkarrak Donostia inguruko negozioentzat, eta web aplikazioak Clojure eta ClojureScript-en.',
 
     'nav.home': 'Hasiera',
-    'nav.experience': 'Esperientzia',
     'nav.projects': 'Proiektuak',
     'nav.contributions': 'Ekarpenak',
     'nav.contact': 'Kontaktua',
 
-    'hero.greeting': 'Kaixo!',
     'hero.title': 'Programatzailea Urnietan, Gipuzkoan',
     'hero.description':
       'Web orri azkarrak egiten ditut Gipuzkoako negozioentzat, eta web aplikazio konplexuak Clojuren. Gaur egun Naiha eraikitzen ari naiz, osasun plataforma bat,',
@@ -274,9 +244,6 @@ export const ui = {
       'Benetako Clojure REPL bat da. Idatzi (help) eta sakatu Enter.',
     'nav.local': 'Negozioentzako webak',
     'nav.work': 'Softwarea',
-    'hero.viewWork': 'Lanak Ikusi',
-    'hero.contactMe': 'Kontaktatu',
-    'hero.available': 'Proiektu berrietarako prest',
 
     'experience.title': 'Esperientzia',
     'experience.present': 'Orain',
@@ -295,12 +262,10 @@ export const ui = {
       'Ubikareko lanaren bidez, COVID-19aren Espainiako ZIU Sareak egindako zentro anitzeko ikerketa klinikoa babestu zuten teknologia- eta datu-azpiegituretan lagundu nuen.',
     'publications.association':
       'COVID-19aren Espainiako ZIU Sarea, Ubikarerekin',
-    'publications.link': 'Ireki PMC-n',
     'publications.listLabel': 'Argitalpen zientifikoak',
 
     'projects.title': 'Nire proiektuak',
     'projects.subtitle': 'Eraiki eta lagundu ditudan proiektuen aukeraketa bat',
-    'projects.featured': 'Nabarmendua',
     'projects.naiha_desc':
       'Ubikaren garatzen dudan osasun plataforma: aplikazioa bera, Clojure, ClojureScript eta Datomic-ekin. naiha.io produktuaren webgunea da, enpresak egina.',
     'projects.laguntza_desc':
@@ -333,16 +298,11 @@ export const ui = {
     'contact.form.success': 'Mezua ondo bidali da!',
     'contact.form.error': 'Errorea mezua bidaltzean. Saiatu berriro.',
 
-    'footer.rights': 'Eskubide guztiak erreserbatuta.',
     'footer.backToTop': 'Gora itzuli',
     'footer.siteLinks': 'Atalak',
     'contributions.home.subtitle':
       'Garatzaileentzako tresnak eraikitzen eta hobetzen kode irekiaren bidez',
     'themeSwitcher.toggleTheme': 'Gaia aldatu',
-    'email.membership.subject.membership': 'Bazkidetza Eskaera',
-    'email.membership.subject.federation': 'Federazio Eskaera',
-    'email.membership.subject.membership-and-federation':
-      'Bazkidetza eta Federazio Eskaera',
 
     'contributions.page.title': 'Kode irekiko ekarpenak | Jon Ramos',
     'contributions.page.description':
@@ -356,14 +316,12 @@ export const ui = {
     'contributions.stats.projects': 'Proiektuak',
     'contributions.stats.projects.desc':
       'Erabili asko diren kode irekiko tresnak',
-    'contributions.stats.technologies': 'Teknologiak',
     'contributions.section.projects': 'Proiektuak',
     'contributions.section.timeline': 'Ekarpenen Denbora-lerroa',
     'contributions.section.subtitle':
       '{projects} proiekturi laguntzen {contributions} ekarpenekin',
     'contributions.card.contributions': 'Ekarpena',
     'contributions.card.contributions_plural': 'Ekarpenak',
-    'contributions.card.more': 'gehiago',
     'contributions.card.repository': 'Biltegia',
     'contributions.card.website': 'Webgunea',
     'contributions.card.viewPR': 'Pull Request-a Ikusi',
