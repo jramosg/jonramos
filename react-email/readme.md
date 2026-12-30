@@ -1,8 +1,8 @@
-# React Email Starter
+# React Email starter
 
 A live preview right in your browser so you don't need to keep sending real emails during development.
 
-## Getting Started
+## Getting started
 
 First, install the dependencies:
 
